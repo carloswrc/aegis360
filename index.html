@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aegis 360 | Ecosistema para vehículos en Colombia</title>
+<link rel="icon" type="image/png" href="icono-aegis360.png">
+<meta property="og:image" content="logo-aegis360.png">
+<meta name="description" content="Aegis 360: tu garaje digital para carros, motos y scooters. Alertas inteligentes de mantenimiento, SOAT y seguros, agendamiento de servicios, combustibles y carga eléctrica, OBD2 + GPS y botón de siniestro conectado con tu aseguradora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --line:#24304d;
+    --text:#e8edf7; --muted:#9aa8c3; --accent:#ff7a1a; --ok:#22c55e; --warn:#f5b301; --bad:#ef4444; --blue:#3b82f6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;line-height:1.2}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .logo{font-family:Sora;font-weight:800;font-size:1.3rem;letter-spacing:-.5px;white-space:nowrap}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:20px;font-size:.88rem;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.93rem;border:none;cursor:pointer;transition:.2s;text-align:center;font-family:inherit}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{filter:brightness(1.1)}
+  .btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
+  .btn-ghost:hover{border-color:var(--muted)}
+  .btn-sos{background:var(--bad);color:#fff}
+  .btn-sm{padding:7px 12px;font-size:.8rem;border-radius:8px}
+  .hero{padding:84px 0 64px;background:radial-gradient(ellipse at 70% 0%,rgba(255,122,26,.18),transparent 60%),radial-gradient(ellipse at 10% 80%,rgba(59,130,246,.12),transparent 55%)}
+  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:var(--muted);margin-bottom:22px}
+  .tag b{color:var(--ok)}
+  .hero h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800;max-width:820px;letter-spacing:-1px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{font-size:1.12rem;color:var(--muted);max-width:680px;margin:22px 0 32px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .chips-hero{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .chips-hero span{font-size:.8rem;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:99px}
+  section{padding:76px 0}
+  .alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .kicker{color:var(--accent);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:10px}
+  h2{font-size:clamp(1.7rem,3.4vw,2.35rem);margin-bottom:14px}
+  .lead{color:var(--muted);max-width:700px;margin-bottom:40px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .card .ico{font-size:1.7rem;margin-bottom:12px}
+  .card h3{font-size:1.05rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.93rem}
+  .note{font-size:.8rem;color:var(--muted);margin-top:12px}
+  .demo-badge{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.5px;padding:3px 9px;border-radius:6px;background:rgba(59,130,246,.18);color:#93c5fd;margin-left:8px;vertical-align:middle}
+  /* forms */
+  label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+  input,select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .fgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .fsec{font-size:.78rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin:18px 0 10px;font-weight:600}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  /* garage */
+  .garage{display:grid;gap:22px;grid-template-columns:380px 1fr;align-items:start}
+  .summary{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat b{font-family:Sora;font-size:1.5rem;display:block}
+  .stat span{font-size:.78rem;color:var(--muted)}
+  .vlist{display:grid;gap:16px}
+  .veh{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .veh-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .veh-h h4{font-size:1.05rem}
+  .veh-h small{color:var(--muted);font-size:.8rem;display:block}
+  .score{min-width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Sora;font-weight:800;font-size:1.05rem;border:4px solid}
+  .items{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.84rem}
+  .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex-shrink:0}
+  .item b{display:block;font-size:.86rem}
+  .item span{color:var(--muted)}
+  .ai{margin-top:14px;padding:14px;border-radius:12px;background:linear-gradient(135deg,rgba(255,122,26,.1),rgba(59,130,246,.08));border:1px solid var(--line)}
+  .ai h5{font-family:Sora;font-size:.85rem;margin-bottom:8px}
+  .ai li{font-size:.86rem;color:var(--muted);margin:5px 0 5px 18px}
+  .ai li strong{color:var(--text)}
+  .veh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+  /* two col */
+  .two{display:grid;gap:24px;grid-template-columns:1fr 1fr;align-items:start}
+  .list{display:grid;gap:10px;margin-top:14px}
+  .row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.86rem}
+  .row small{color:var(--muted);display:block}
+  .pill{font-size:.72rem;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:600}
+  .pill.ok{background:rgba(34,197,94,.15);color:#86efac}
+  .pill.warn{background:rgba(245,179,1,.15);color:#fcd34d}
+  .pill.bad{background:rgba(239,68,68,.15);color:#fca5a5}
+  .pill.info{background:rgba(59,130,246,.18);color:#93c5fd}
+  /* fuel */
+  .radios{display:flex;gap:8px;margin:12px 0 18px}
+  .radios button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-weight:600;cursor:pointer;font-family:inherit}
+  .radios button.on{border-color:var(--accent);background:rgba(255,122,26,.12);color:var(--accent)}
+  .brand-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{padding:6px 12px;border-radius:99px;border:1px solid var(--line);font-size:.8rem;color:var(--muted);cursor:pointer;background:transparent;font-family:inherit}
+  .chip:hover{border-color:var(--accent);color:var(--text)}
+  .fuel{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px}
+  .fuel b{font-size:.92rem}
+  .fuel small{color:var(--muted);display:block;font-size:.78rem}
+  .unit{font-size:.75rem;padding:3px 9px;border-radius:7px;background:rgba(59,130,246,.15);color:#93c5fd;white-space:nowrap}
+  #fuelStatus{font-size:.85rem;color:var(--ok);min-height:1.3em;margin-top:8px}
+  /* sos */
+  .sos-wrap{display:grid;gap:24px;grid-template-columns:1fr 1fr;align-items:center}
+  .sos-big{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#ff5a5a,#c81e1e);border:6px solid rgba(239,68,68,.35);color:#fff;font-family:Sora;font-weight:800;font-size:1.3rem;cursor:pointer;box-shadow:0 0 0 12px rgba(239,68,68,.12);margin:0 auto;display:block}
+  .sos-big:hover{transform:scale(1.03)}
+  .ficha{font-size:.86rem}
+  .ficha div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .ficha div span:first-child{color:var(--muted)}
+  /* plans */
+  .plans{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column}
+  .plan.pop{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .plan .tagp{align-self:flex-start;font-size:.7rem;padding:4px 10px;border-radius:99px;background:rgba(255,122,26,.15);color:var(--accent);margin-bottom:10px;font-weight:600}
+  .plan h3{font-size:1.2rem}
+  .plan .for{color:var(--muted);font-size:.86rem;margin:4px 0 14px}
+  .plan .price{font-family:Sora;font-size:1rem;margin-bottom:16px}
+  .plan .price small{display:block;color:var(--muted);font-family:Inter;font-size:.76rem;font-weight:400}
+  .plan ul{list-style:none;display:grid;gap:8px;margin-bottom:20px;flex:1;align-content:start}
+  .plan li{padding-left:22px;position:relative;font-size:.87rem;color:var(--muted)}
+  .plan li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:700}
+  .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+  .step{padding:20px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+  .step.now{border-color:var(--accent)}
+  .step .n{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .step.now .n{color:var(--accent)}
+  .step h3{font-size:.98rem;margin:6px 0}
+  .step p{font-size:.86rem;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.84rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--card);border:1px solid var(--accent);padding:12px 20px;border-radius:12px;font-size:.9rem;transition:.3s;z-index:50;max-width:90vw}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media (max-width:980px){
+    .links{display:none}
+    .garage,.two,.sos-wrap{grid-template-columns:1fr}
+    .summary{grid-template-columns:repeat(2,1fr)}
+    section{padding:58px 0}
+  }
+
+  /* tabs */
+  .tabbar{position:sticky;top:64px;z-index:19;background:rgba(17,26,46,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .tabbar .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabbar .wrap::-webkit-scrollbar{display:none}
+  .tabbar button{flex-shrink:0;background:transparent;border:none;border-bottom:3px solid transparent;color:var(--muted);padding:14px 14px 11px;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .tabbar button:hover{color:var(--text)}
+  .tabbar button.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .tabbar .badge{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--bad);color:#fff;font-size:.7rem;line-height:18px;text-align:center}
+  [data-tab]{display:none}
+  [data-tab].show{display:block}
+  /* analysis */
+  .an-top{display:grid;gap:20px;grid-template-columns:260px 1fr;align-items:center}
+  .gauge{width:200px;height:200px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;position:relative}
+  .gauge-in{width:160px;height:160px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gauge-in b{font-family:Sora;font-size:2.6rem;line-height:1}
+  .gauge-in span{font-size:.8rem;color:var(--muted);margin-top:6px}
+  .verdict{font-size:1.08rem;line-height:1.7}
+  .verdict strong{color:var(--text)}
+  .an-grid{display:grid;gap:20px;grid-template-columns:1fr 1fr;margin-top:22px}
+  .prio{display:grid;gap:10px}
+  .prio .p{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:11px;background:var(--bg);border:1px solid var(--line);border-left:4px solid}
+  .prio .p b{display:block;font-size:.9rem}
+  .prio .p span{font-size:.84rem;color:var(--muted)}
+  .prio .num{font-family:Sora;font-weight:800;font-size:.85rem;min-width:22px;color:var(--muted)}
+  .vrep{padding:18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px}
+  .vrep h4{font-size:.98rem;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+  .vrep p{font-size:.88rem;color:var(--muted);margin-top:6px}
+  .vrep p strong{color:var(--text)}
+  .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;border-radius:99px}
+  table.fleet{width:100%;border-collapse:collapse;font-size:.86rem}
+  table.fleet th{text-align:left;color:var(--muted);font-weight:600;font-size:.76rem;text-transform:uppercase;letter-spacing:.6px;padding:10px 8px;border-bottom:1px solid var(--line)}
+  table.fleet td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tl{display:grid;gap:8px}
+  .tl div{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.85rem}
+  .tl small{color:var(--muted)}
+  .scan{display:flex;align-items:center;gap:12px;padding:30px;justify-content:center;color:var(--muted)}
+  .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:sp 0.8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  @media (max-width:980px){.an-top,.an-grid{grid-template-columns:1fr}.tl div{grid-template-columns:1fr}}
+
+  /* demo en vivo */
+  .tour{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(255,122,26,.14),rgba(59,130,246,.1));border:1px solid var(--line);margin-bottom:16px}
+  .tour h3{font-size:1.05rem;margin-bottom:4px}
+  .tour p{color:var(--muted);font-size:.92rem;max-width:720px}
+  .dots{display:flex;gap:6px;margin-bottom:8px}
+  .dots i{width:28px;height:5px;border-radius:9px;background:var(--line)}
+  .dots i.on{background:var(--accent)}
+  .roles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .roles button{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-weight:600;font-size:.84rem;cursor:pointer}
+  .roles button.on{border-color:var(--accent);color:var(--accent);background:rgba(255,122,26,.1)}
+  .live{display:grid;gap:16px;grid-template-columns:1.45fr 1fr}
+  #mapa{height:540px;border-radius:16px;border:1px solid var(--line);background:#0e1626;z-index:1}
+  .rp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;height:540px;overflow-y:auto}
+  .rp h4{font-size:.98rem;margin-bottom:10px}
+  .vrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:8px;font-size:.84rem;cursor:pointer}
+  .vrow small{color:var(--muted);display:block}
+  .vrow.alerta{border-color:var(--warn)}
+  .vrow.sin{border-color:var(--bad)}
+  .feed{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-height:220px;overflow-y:auto}
+  .feed div{font-size:.84rem;padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+  .feed time{color:var(--muted);font-variant-numeric:tabular-nums;min-width:62px}
+  .mk{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+  .mk-inc{width:22px;height:22px;border-radius:50%;background:var(--bad);border:3px solid #fff;position:relative}
+  .mk-inc::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:3px solid var(--bad);animation:pulse 1.4s ease-out infinite}
+  @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
+  .tlx{display:grid;gap:6px;margin-top:10px}
+  .tlx div{display:flex;gap:10px;align-items:center;font-size:.84rem;color:var(--muted)}
+  .tlx div.ok{color:var(--text)}
+  .tlx b{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0}
+  .tlx div.ok b{background:var(--ok);border-color:var(--ok);color:#06210f}
+  .tlx time{margin-left:auto;font-size:.75rem}
+  .countdown{font-family:Sora;font-size:2.2rem;color:var(--bad);text-align:center;margin:8px 0}
+  .leaflet-container{font-family:Inter,sans-serif}
+  .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)}
+  .leaflet-popup-content{font-size:.82rem;margin:10px 12px}
+  @media (max-width:980px){.live{grid-template-columns:1fr}#mapa{height:380px}.rp{height:auto;max-height:520px}}
+
+  /* aliados y tienda */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .filters button{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-family:inherit;font-weight:600;font-size:.82rem;cursor:pointer}
+  .filters button.on{border-color:var(--accent);color:var(--accent);background:rgba(255,122,26,.1)}
+  .biz{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+  .bz{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .bz-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px}
+  .sv .btn{white-space:nowrap}
+  .bz-h h4{font-size:1rem}
+  .bz small{color:var(--muted)}
+  .vt{display:flex;gap:4px;margin:8px 0 12px;font-size:1.05rem}
+  .sv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.86rem}
+  .sv b{white-space:nowrap}
+  .prods{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .pr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column}
+  .pr .img{height:110px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:3rem;margin-bottom:12px}
+  .pr h4{font-size:.92rem;margin-bottom:4px}
+  .pr p{font-size:.8rem;color:var(--muted);flex:1}
+  .pr .pp{font-family:Sora;font-weight:700;margin:10px 0}
+  .shop{display:grid;gap:22px;grid-template-columns:1fr 320px;align-items:start}
+  .cart{position:sticky;top:130px}
+  .qty{display:flex;align-items:center;gap:6px}
+  .qty button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+  .modal{position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+  .modal.show{display:flex}
+  .modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(480px,100%);max-height:90vh;overflow-y:auto}
+  .pays{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:10px 0 16px}
+  .pays label{display:flex;gap:8px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text);font-size:.88rem;margin:0}
+  .pays input{width:auto}
+  .code{font-family:Sora;font-size:1.5rem;letter-spacing:2px;text-align:center;padding:14px;border:2px dashed var(--accent);border-radius:12px;margin:14px 0;color:var(--accent)}
+  @media (max-width:980px){.shop{grid-template-columns:1fr}.cart{position:static}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Aegis<span>360</span></a>
+
+    <button class="btn btn-primary btn-sm" onclick="irTab('analisis')">🤖 Analizar mi garaje</button>
+  </div>
+</nav>
+<div class="tabbar"><div class="wrap" id="tabs">
+  <button data-go="inicio">🏠 Inicio</button>
+  <button data-go="demo">🎬 Demo en vivo</button>
+  <button data-go="garaje">🚗 Mi garaje</button>
+  <button data-go="analisis">🤖 Análisis IA<span class="badge" id="tabBadge" style="display:none"></span></button>
+  <button data-go="servicios">🔧 Talleres y servicios</button>
+  <button data-go="tienda">🛒 Tienda</button>
+  <button data-go="seguros">🛡️ Seguros</button>
+  <button data-go="energia">⛽ Combustible y carga</button>
+  <button data-go="planes">💳 Planes y OBD2</button>
+  <button data-go="siniestro">🚨 Siniestro</button>
+</div></div>
+
+<header class="hero" data-tab="inicio">
+  <div class="wrap">
+    <span class="tag"><b>●</b> Versión beta · Bogotá, Colombia</span>
+    <h1>Tu garaje digital: todos tus vehículos, <em>protegidos 360°.</em></h1>
+    <p>Registra tus carros, motos y scooters, y Aegis 360 te avisa cuándo cambiar el aceite o las llantas, cuándo vence el SOAT o la póliza, agenda tus servicios, te ofrece seguros a tu medida y, si tienes un siniestro, te conecta con tu aseguradora en un toque.</p>
+    <div class="cta">
+      <a href="#demo" class="btn btn-primary">🎬 Ver demo de 2 minutos</a>
+      <a href="#garaje" class="btn btn-ghost">🚗 Armar mi garaje</a>
+      <a href="#analisis" class="btn btn-ghost">🤖 Ver análisis IA</a>
+      <a href="#siniestro" class="btn btn-ghost">🚨 Ver botón de siniestro</a>
+    </div>
+    <div class="chips-hero">
+      <span>Carros</span><span>Motos</span><span>Bicicletas</span><span>Scooters</span><span>Eléctricos e híbridos</span><span>Camiones</span><span>Flotas</span>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="problema" data-tab="inicio">
+  <div class="wrap">
+    <div class="kicker">El problema</div>
+    <h2>Cuidar un vehículo en Colombia es fragmentado</h2>
+    <p class="lead">Fechas en la cabeza, papeles en la guantera, una app para cada cosa y la aseguradora difícil de contactar justo cuando más se necesita.</p>
+    <div class="grid">
+      <div class="card"><div class="ico">📅</div><h3>Vencimientos olvidados</h3><p>SOAT, revisión técnico-mecánica y pólizas que se vencen sin aviso y traen multas o dejan al conductor desprotegido.</p></div>
+      <div class="card"><div class="ico">🔧</div><h3>Mantenimiento tardío</h3><p>Aceite y llantas se cambian tarde: más consumo, más emisiones y más riesgo en la vía.</p></div>
+      <div class="card"><div class="ico">📞</div><h3>Siniestros sin respuesta</h3><p>En un accidente o robo, reportar a la aseguradora y explicar dónde estás es lento y confuso.</p></div>
+      <div class="card"><div class="ico">🧩</div><h3>Todo por separado</h3><p>Talleres, combustible, carga eléctrica, seguros y pagos viven en plataformas que no se hablan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GARAJE ============ -->
+<section data-tab="demo" id="demo">
+  <div class="wrap">
+    <div class="kicker">Demo en vivo · Bogotá <span class="demo-badge">SIMULACIÓN</span></div>
+    <h2>Una flota, un siniestro y una aseguradora conectada</h2>
+    <p class="lead" style="margin-bottom:22px">Recorrido de 2 minutos en 4 pasos. Puedes cambiar de rol cuando quieras para ver lo mismo desde cada lado. Los vehículos, personas y pólizas son ficticios.</p>
+    <div class="tour">
+      <div><div class="dots" id="dDots"><i></i><i></i><i></i><i></i></div><h3 id="dTit"></h3><p id="dTxt"></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" onclick="demoReset()">↺ Reiniciar demo</button><button class="btn btn-primary btn-sm" id="dNext" onclick="demoSiguiente()">Empezar ▶</button></div>
+    </div>
+    <div class="roles"><span style="font-size:.8rem;color:var(--muted)">Entrar como:</span>
+      <button data-rol="flota">🏢 Dueño de flota</button>
+      <button data-rol="conductor">🧑 Conductor</button>
+      <button data-rol="aseguradora">🛡️ Aseguradora</button>
+      <button data-rol="taller">🔧 Taller</button>
+    </div>
+    <div class="live">
+      <div id="mapa"></div>
+      <div class="rp" id="rolPanel"></div>
+    </div>
+    <div class="feed"><h4 style="font-size:.9rem;margin-bottom:6px">📡 Actividad en vivo</h4><div id="feed" style="display:block;border:none;padding:0"></div></div>
+  </div>
+</section>
+
+<section data-tab="garaje" id="garaje">
+  <div class="wrap">
+    <div class="kicker">Mi garaje · perfil multi-vehículo <span class="demo-badge">DEMO FUNCIONAL</span></div>
+    <h2>Registra tus vehículos y recibe alertas inteligentes</h2>
+    <p class="lead">Agrega cada vehículo con sus datos de mantenimiento y documentos. El asistente Aegis calcula su estado, te dice qué hacer y cuándo hay un riesgo. Los datos se guardan solo en tu navegador.</p>
+
+    <div class="summary">
+      <div class="stat"><b id="sVeh">0</b><span>Vehículos</span></div>
+      <div class="stat"><b id="sOk" style="color:var(--ok)">0</b><span>Al día</span></div>
+      <div class="stat"><b id="sWarn" style="color:var(--warn)">0</b><span>Por vencer</span></div>
+      <div class="stat"><b id="sBad" style="color:var(--bad)">0</b><span>Vencidos / en riesgo</span></div>
+    </div>
+
+    <div class="garage">
+      <form class="panel" id="vehForm" autocomplete="off">
+        <h3 style="font-size:1.05rem">➕ Agregar vehículo</h3>
+        <div class="fsec">Datos del vehículo</div>
+        <div class="fgrid">
+          <div><label>Tipo</label>
+            <select id="fTipo">
+              <option value="carro">🚗 Carro</option>
+              <option value="moto">🏍️ Moto</option>
+              <option value="scooter">🛴 Scooter eléctrico</option>
+              <option value="electrico">⚡ Carro eléctrico / híbrido</option>
+              <option value="bici">🚲 Bicicleta</option>
+              <option value="camion">🚚 Camión / carga</option>
+            </select></div>
+          <div><label>Marca y modelo</label><input id="fNombre" placeholder="Ej: Mazda 2 2020" required></div>
+          <div><label>Placa</label><input id="fPlaca" placeholder="ABC123" maxlength="7"></div>
+          <div><label>Kilometraje actual</label><input id="fKm" type="number" min="0" placeholder="45000"></div>
+        </div>
+        <div class="fsec">Mantenimiento</div>
+        <div class="fgrid">
+          <div id="wrapAceite"><label>Último cambio de aceite</label><input id="fAceiteFecha" type="date"></div>
+          <div id="wrapAceiteKm"><label>Km en ese cambio</label><input id="fAceiteKm" type="number" min="0" placeholder="40000"></div>
+          <div><label>Llantas instaladas desde</label><input id="fLlantasFecha" type="date"></div>
+          <div><label>Km al instalar llantas</label><input id="fLlantasKm" type="number" min="0" placeholder="20000"></div>
+          <div><label>Último mantenimiento general</label><input id="fMantFecha" type="date"></div>
+        </div>
+        <div class="fsec">Documentos y seguros</div>
+        <div class="fgrid">
+          <div><label>SOAT vence</label><input id="fSoat" type="date"></div>
+          <div><label>Técnico-mecánica vence</label><input id="fRtm" type="date"></div>
+          <div><label>Póliza todo riesgo</label>
+            <select id="fPoliza"><option value="no">No tengo</option><option value="si">Sí tengo</option></select></div>
+          <div><label>Póliza vence</label><input id="fPolizaFecha" type="date"></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:18px" type="submit">Guardar vehículo</button>
+        <p class="note">Los intervalos de mantenimiento son referencias generales; el de tu vehículo está en el manual del fabricante.</p>
+      </form>
+
+      <div>
+        <div class="vlist" id="vlist"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="cargarEjemplo()">Cargar vehículos de ejemplo</button>
+          <button class="btn btn-ghost btn-sm" onclick="borrarTodo()">Vaciar garaje</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section data-tab="analisis" id="analisis">
+  <div class="wrap">
+    <div class="kicker">Análisis automático <span class="demo-badge">DEMO FUNCIONAL</span></div>
+    <h2>¿Cómo está tu vehículo, o tu flota, hoy?</h2>
+    <p class="lead">El asistente Aegis revisa todos los vehículos de tu garaje, calcula su estado, predice los próximos cambios según tu ritmo de uso y te dice qué hacer primero.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin:-16px 0 26px">
+      <button class="btn btn-primary btn-sm" onclick="analizar(true)">🔄 Analizar de nuevo</button>
+      <a class="btn btn-ghost btn-sm" href="#garaje">✏️ Editar mi garaje</a>
+    </div>
+    <div id="anOut"></div>
+    <p class="note" style="margin-top:20px">En esta demo el análisis usa reglas de mantenimiento y los datos que registras. En la versión completa se alimenta en tiempo real con el dispositivo OBD2 + GPS (kilometraje, códigos de falla, batería, forma de conducir) y modelos de IA.</p>
+  </div>
+</section>
+
+<section data-tab="servicios" id="servicios" class="alt">
+  <div class="wrap">
+    <div class="kicker">Talleres y servicios aliados <span class="demo-badge">DEMO</span></div>
+    <h2>Agenda y paga por adelantado en talleres, lavaderos y centros de diagnóstico</h2>
+    <p class="lead">Un ecosistema para toda clase de vehículos: carros, motos, bicicletas, scooters, eléctricos y camiones. Elige el aliado, agenda la hora y paga desde la app. Al marcar el servicio como hecho, tu garaje se actualiza solo.</p>
+    <div class="filters" id="fVeh"></div>
+    <div class="filters" id="fCat"></div>
+    <div class="biz" id="bizList"></div>
+    <div class="two" style="margin-top:28px">
+      <div class="panel"><h3 style="font-size:1.05rem">📅 Mis citas</h3><div class="list" id="citas"></div></div>
+      <form class="panel" id="bizForm" autocomplete="off">
+        <h3 style="font-size:1.05rem">🏪 ¿Tienes un negocio? Regístralo</h3>
+        <p class="note" style="margin-top:4px">Talleres, lavaderos, centros de diagnóstico, montallantas y tiendas pueden vincularse para recibir citas y pagos anticipados.</p>
+        <div class="fgrid" style="margin-top:12px">
+          <div><label>Nombre del negocio</label><input id="bNom" required placeholder="Ej: Taller San José"></div>
+          <div><label>Tipo</label><select id="bCat"></select></div>
+          <div><label>Localidad</label><input id="bLoc" placeholder="Ej: Suba" required></div>
+          <div><label>Servicio principal</label><input id="bServ" placeholder="Ej: Cambio de aceite" required></div>
+          <div><label>Precio (COP)</label><input id="bPrecio" type="number" min="0" step="1000" placeholder="60000" required></div>
+        </div>
+        <label style="margin-top:12px">Vehículos que atiende</label>
+        <div class="filters" id="bTipos" style="margin-bottom:0"></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" type="submit">Vincular mi negocio</button>
+      </form>
+    </div>
+    <p class="note">Negocios, servicios y precios de ejemplo. En la demo no se procesa ningún pago real.</p>
+  </div>
+</section>
+
+<section data-tab="tienda" id="tienda">
+  <div class="wrap">
+    <div class="kicker">Tienda Aegis · marketplace <span class="demo-badge">DEMO</span></div>
+    <h2>Todo para tu vehículo y para ti</h2>
+    <p class="lead">Cascos, accesorios, repuestos y equipos de seguridad de tiendas aliadas. Recomendamos productos según los vehículos de tu garaje.</p>
+    <div class="shop">
+      <div>
+        <div id="recos"></div>
+        <div class="filters" id="fTienda"></div>
+        <div class="prods" id="prodList"></div>
+      </div>
+      <div class="panel cart"><h3 style="font-size:1.05rem">🛒 Carrito</h3><div id="cartBox" class="list"></div></div>
+    </div>
+    <p class="note">Productos y precios de ejemplo. Los cascos y elementos de protección deben cumplir la norma técnica vigente en Colombia.</p>
+  </div>
+</section>
+
+<section data-tab="seguros" id="seguros">
+  <div class="wrap">
+    <div class="kicker">Seguros <span class="demo-badge">DEMO</span></div>
+    <h2>Cotiza SOAT, todo riesgo o micro-seguros mensuales</h2>
+    <p class="lead">Aegis 360 usa los datos de tu garaje para pedir la cotización y te recuerda la renovación. Los seguros los emiten aseguradoras aliadas, que definen las coberturas y los precios.</p>
+    <div class="two">
+      <form class="panel" id="segForm">
+        <div class="fgrid">
+          <div><label>Vehículo</label><select id="sVehSel"></select></div>
+          <div><label>Tipo de seguro</label>
+            <select id="sTipo">
+              <option value="soat">SOAT (obligatorio)</option>
+              <option value="todo">Póliza todo riesgo</option>
+              <option value="micro">Micro-seguro mensual</option>
+              <option value="uso">Seguro por uso (con OBD2 + GPS)</option>
+            </select></div>
+          <div><label>Uso del vehículo</label>
+            <select id="sUso"><option>Particular</option><option>Trabajo / domicilios</option><option>Servicio público</option></select></div>
+          <div><label>Ciudad</label><input id="sCiudad" value="Bogotá"></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:16px" type="submit">Solicitar cotización</button>
+        <div id="segRes" class="list"></div>
+      </form>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card"><div class="ico">📄</div><h3>SOAT</h3><p>Recordatorio antes del vencimiento y renovación desde la app.</p></div>
+        <div class="card"><div class="ico">🛡️</div><h3>Todo riesgo</h3><p>Compara opciones de aseguradoras aliadas con los datos de tu vehículo.</p></div>
+        <div class="card"><div class="ico">🧩</div><h3>Micro-seguros</h3><p>Coberturas pequeñas pagadas mes a mes: robo de moto, asistencia, accidentes personales.</p></div>
+        <div class="card"><div class="ico">📡</div><h3>Por uso</h3><p>Con OBD2 + GPS, quien conduce bien y menos puede acceder a mejores condiciones.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENERGIA ============ -->
+<section data-tab="energia" id="energia" class="alt">
+  <div class="wrap">
+    <div class="kicker">Combustible y carga eléctrica</div>
+    <h2>Encuentra la estación o el cargador más cercano</h2>
+    <p class="lead">Elige el radio y abre en Google Maps las estaciones o puntos de carga cercanos a tu ubicación. En la siguiente fase podrás comprar y pagar combustible por galón, GNV por m³ y carga eléctrica por kWh desde la app.</p>
+    <div class="two">
+      <div class="panel">
+        <h3 style="font-size:1.02rem">Radio de búsqueda</h3>
+        <div class="radios">
+          <button data-z="13" class="on" type="button">5 km</button>
+          <button data-z="12" type="button">10 km</button>
+          <button data-z="11" type="button">15 km</button>
+        </div>
+        <div class="fgrid">
+          <button class="btn btn-primary" type="button" onclick="buscarMapa('gasolinera')">⛽ Gasolineras</button>
+          <button class="btn btn-primary" type="button" style="background:var(--blue)" onclick="buscarMapa('estación de carga vehículos eléctricos')">⚡ Carga eléctrica</button>
+        </div>
+        <div id="fuelStatus"></div>
+        <p class="note">Por marca o tipo:</p>
+        <div class="brand-row">
+          <button class="chip" onclick="buscarMapa('Terpel')">Terpel</button>
+          <button class="chip" onclick="buscarMapa('Primax')">Primax</button>
+          <button class="chip" onclick="buscarMapa('Biomax')">Biomax</button>
+          <button class="chip" onclick="buscarMapa('Texaco')">Texaco</button>
+          <button class="chip" onclick="buscarMapa('Mobil')">Mobil</button>
+          <button class="chip" onclick="buscarMapa('estación GNV')">GNV</button>
+          <button class="chip" onclick="buscarMapa('electrolinera')">Electrolineras</button>
+        </div>
+        <p class="note">Tu ubicación solo se usa en tu navegador para abrir el mapa.</p>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:1.02rem;margin-bottom:14px">Lo que podrás pagar en la app</h3>
+        <div class="fuel"><div><b>Gasolina corriente</b><small>Mayoría de vehículos</small></div><span class="unit">por galón</span></div>
+        <div class="fuel"><div><b>Gasolina extra</b><small>Mayor octanaje</small></div><span class="unit">por galón</span></div>
+        <div class="fuel"><div><b>Diésel (ACPM)</b><small>Diésel y carga</small></div><span class="unit">por galón</span></div>
+        <div class="fuel"><div><b>Gas natural vehicular</b><small>GNV</small></div><span class="unit">por m³</span></div>
+        <div class="fuel"><div><b>Carga eléctrica</b><small>Carros, motos y scooters eléctricos</small></div><span class="unit">por kWh</span></div>
+        <div class="fuel"><div><b>Aceites, filtros y llantas</b><small>Recogida en estación o taller</small></div><span class="unit">por unidad</span></div>
+        <p class="note">Medios de pago previstos: PSE, Nequi, Daviplata, código QR y tarjeta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OBD ============ -->
+<section data-tab="planes" id="obd">
+  <div class="wrap two" style="align-items:center">
+    <div>
+      <div class="kicker">Dispositivo OBD2 + GPS</div>
+      <h2>Tu vehículo conectado, en tiempo real</h2>
+      <p class="lead" style="margin-bottom:22px">Se conecta al puerto OBD2 y envía al garaje la ubicación y los datos del motor, así el kilometraje y las alertas se actualizan solos.</p>
+      <div class="list">
+        <div class="row"><span>📍 <b>Rastreo GPS</b>, historial de rutas y geocercas</span></div>
+        <div class="row"><span>🔧 <b>Diagnóstico</b>: códigos de falla, batería, temperatura</span></div>
+        <div class="row"><span>🤖 <b>Mantenimiento predictivo</b> según el uso real</span></div>
+        <div class="row"><span>🛡️ <b>Seguro por uso</b> con aseguradoras aliadas</span></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="list" style="margin-top:0">
+        <div class="row"><span><b>1. Elige tu plan</b><small>Suscripción mensual con o sin seguro</small></span><span class="pill info">Paso 1</span></div>
+        <div class="row"><span><b>2. Conecta el dispositivo</b><small>Al puerto OBD2, en menos de un minuto</small></span><span class="pill info">Paso 2</span></div>
+        <div class="row"><span><b>3. Vincúlalo a tu garaje</b><small>Por Bluetooth o datos, con GPS activo</small></span><span class="pill info">Paso 3</span></div>
+        <div class="row"><span><b>4. Conduce protegido</b><small>Alertas, diagnóstico y SOS en un solo lugar</small></span><span class="pill info">Paso 4</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLANES ============ -->
+<section data-tab="planes" id="planes" class="alt">
+  <div class="wrap">
+    <div class="kicker">Suscripciones mensuales</div>
+    <h2>Planes de protección vehicular</h2>
+    <p class="lead">Cada plan incluye el garaje digital con alertas. Los planes con dispositivo traen OBD2 + GPS, y los que incluyen seguro se emiten con aseguradoras aliadas.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Garaje</h3><p class="for">Para organizar tus vehículos</p>
+        <div class="price">Gratis<small>Sin dispositivo</small></div>
+        <ul><li>Perfil multi-vehículo</li><li>Alertas de aceite, llantas, SOAT y técnico-mecánica</li><li>Agendamiento de servicios</li><li>Cotización de seguros</li></ul>
+        <a href="#garaje" class="btn btn-ghost">Empezar</a>
+      </div>
+      <div class="plan">
+        <h3>Conecta</h3><p class="for">Tu vehículo en tiempo real</p>
+        <div class="price">Pago mensual<small>Precio de lanzamiento por confirmar</small></div>
+        <ul><li>Todo lo del plan Garaje</li><li>Dispositivo OBD2 + GPS</li><li>Rastreo y diagnóstico</li><li>Kilometraje automático</li></ul>
+        <a href="#contacto" class="btn btn-ghost">Quiero este plan</a>
+      </div>
+      <div class="plan pop">
+        <span class="tagp">Recomendado</span>
+        <h3>Protege</h3><p class="for">Conectividad + micro-seguro mensual</p>
+        <div class="price">Pago mensual<small>Precio de lanzamiento por confirmar</small></div>
+        <ul><li>Todo lo del plan Conecta</li><li>Micro-seguro mensual con aseguradora aliada</li><li>Botón de siniestro conectado</li><li>Asistencia vial 24/7</li></ul>
+        <a href="#contacto" class="btn btn-primary">Quiero este plan</a>
+      </div>
+      <div class="plan">
+        <h3>Familia y Flota</h3><p class="for">Varios vehículos o empresas</p>
+        <div class="price">A la medida<small>Según número de vehículos</small></div>
+        <ul><li>Panel para todos los vehículos</li><li>Reportes de consumo y huella de carbono</li><li>Mantenimiento programado</li><li>Pólizas colectivas con aliados</li></ul>
+        <a href="#contacto" class="btn btn-ghost">Solicitar cotización</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SINIESTRO ============ -->
+<section data-tab="siniestro" id="siniestro">
+  <div class="wrap sos-wrap">
+    <div>
+      <div class="kicker">Botón de siniestro <span class="demo-badge">DEMO</span></div>
+      <h2>Un toque y tu aseguradora ya sabe qué pasó y dónde</h2>
+      <p class="lead" style="margin-bottom:20px">En un choque, robo o varada, el botón arma un reporte con tu ubicación GPS, el vehículo, la póliza y la hora, y lo envía directo a la aseguradora. Se acaban las llamadas repitiendo datos.</p>
+      <div class="fgrid" style="max-width:520px">
+        <div><label>Vehículo</label><select id="sosVeh"></select></div>
+        <div><label>¿Qué pasó?</label>
+          <select id="sosTipo"><option>Choque sin heridos</option><option>Choque con heridos</option><option>Robo</option><option>Varado / falla mecánica</option><option>Daño por tercero</option></select></div>
+      </div>
+      <p class="note">Si hay personas heridas, llama primero a la línea de emergencias <b style="color:var(--text)">123</b>. En esta demo el reporte <b style="color:var(--text)">no se envía</b> a ninguna aseguradora.</p>
+    </div>
+    <div class="panel" style="text-align:center">
+      <button class="sos-big" type="button" onclick="sos()">SOS<br><span style="font-size:.8rem;font-weight:600">SINIESTRO</span></button>
+      <div id="sosRes" style="text-align:left;margin-top:22px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPACTO / RUTA ============ -->
+<section class="alt" id="impacto" data-tab="inicio">
+  <div class="wrap two">
+    <div>
+      <div class="kicker">Impacto ambiental</div>
+      <h2>Menos consumo, menos emisiones</h2>
+      <p class="lead" style="margin-bottom:18px">Aegis 360 nace con enfoque de ingeniería ambiental: un vehículo bien mantenido y bien ruteado contamina menos.</p>
+      <div class="list">
+        <div class="row"><span>✓ Mantenimiento a tiempo que evita consumos excesivos</span></div>
+        <div class="row"><span>✓ Rutas más cortas a la estación o cargador adecuado</span></div>
+        <div class="row"><span>✓ Visibilidad de GNV y movilidad eléctrica</span></div>
+        <div class="row"><span>✓ Base para medir la huella de carbono de conductores y flotas</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="kicker">Hoja de ruta</div>
+      <h2>Dónde estamos</h2>
+      <div class="steps" style="grid-template-columns:1fr 1fr">
+        <div class="step"><div class="n">Fase 1 · completada</div><h3>Concepto y prototipo</h3><p>Diseño del ecosistema y demo web.</p></div>
+        <div class="step now"><div class="n">Fase 2 · actual</div><h3>Validación y beta</h3><p>Pilotos con usuarios, talleres y aliados.</p></div>
+        <div class="step"><div class="n">Fase 3</div><h3>Pagos y seguros</h3><p>Compras, carga eléctrica y pólizas en la app.</p></div>
+        <div class="step"><div class="n">Fase 4</div><h3>OBD2 + GPS e IA</h3><p>Dispositivo conectado y suscripciones.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-tab="inicio" id="contacto" style="text-align:center">
+  <div class="wrap">
+    <div class="kicker">Contacto</div>
+    <h2>Hablemos</h2>
+    <p class="lead" style="margin:0 auto 28px">¿Eres taller, estación de servicio, aseguradora, flota o inversionista? Buscamos aliados para la fase de validación.</p>
+    <a href="https://www.linkedin.com/in/carloswalther" target="_blank" rel="noopener" class="btn btn-primary">💼 Contactar por LinkedIn</a>
+    <p class="note" style="margin-top:24px">Fundador: Carlos Walther Rodríguez Celis, Ingeniero Ambiental y Sanitario</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aegis 360 · Prestige Service Group S.A.S.</span>
+    <span>Bogotá, Colombia</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="payModal"><div class="box" id="payBox"></div></div>
+
+<script>
+/* ---------- almacenamiento ---------- */
+const KEY = 'aegis360_demo_v1';
+let state = { vehiculos: [], citas: [] };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.vehiculos) state = s; } catch (e) {}
+function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+/* ---------- utilidades ---------- */
+const HOY = new Date(); HOY.setHours(0,0,0,0);
+const dias = f => f ? Math.round((new Date(f + 'T00:00:00') - HOY) / 86400000) : null;
+const fmt = f => f ? new Date(f + 'T00:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'}) : '—';
+const mes = n => n===1?'1 mes':n+' meses';
+const iso = d => d.toISOString().slice(0,10);
+const sumar = (n) => { const d = new Date(HOY); d.setDate(d.getDate()+n); return iso(d); };
+const ICON = { carro:'🚗', moto:'🏍️', scooter:'🛴', electrico:'⚡', bici:'🚲', camion:'🚚' };
+const TIPO = { carro:'Carro', moto:'Moto', scooter:'Scooter eléctrico', electrico:'Eléctrico / híbrido', bici:'Bicicleta', camion:'Camión / carga' };
+const SERV = { lavado:'Lavado', aceite:'Cambio de aceite', llantas:'Cambio de llantas', alineacion:'Alineación y balanceo', frenos:'Revisión de frenos', mantenimiento:'Mantenimiento preventivo', bateria:'Revisión de batería' };
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3200); }
+
+/* Intervalos de referencia general (el manual del fabricante manda) */
+const REGLAS = {
+  carro:     { aceiteKm:5000, aceiteMeses:6, llantasKm:40000, llantasAnios:5, mantMeses:12 },
+  moto:      { aceiteKm:2500, aceiteMeses:4, llantasKm:15000, llantasAnios:4, mantMeses:6 },
+  scooter:   { aceiteKm:null, aceiteMeses:null, llantasKm:6000, llantasAnios:3, mantMeses:6 },
+  bici:      { aceiteKm:null, aceiteMeses:null, llantasKm:4000, llantasAnios:3, mantMeses:6 },
+  camion:    { aceiteKm:8000, aceiteMeses:6, llantasKm:60000, llantasAnios:5, mantMeses:6 },
+  electrico: { aceiteKm:null, aceiteMeses:null, llantasKm:40000, llantasAnios:5, mantMeses:12 }
+};
+
+/* ---------- motor de alertas (asistente Aegis) ---------- */
+function evaluar(v){
+  const r = REGLAS[v.tipo], items = [], consejos = [];
+  const km = +v.km || 0;
+  const add = (nombre, nivel, detalle, consejo) => { items.push({nombre, nivel, detalle}); if (consejo) consejos.push({nivel, txt:consejo}); };
+
+  // Documentos
+  const doc = (nombre, fecha, obligatorio) => {
+    if (!fecha) { if (obligatorio) add(nombre,'warn','Sin fecha registrada', `Registra la fecha de vencimiento del <strong>${nombre}</strong> para que te avise a tiempo.`); return; }
+    const d = dias(fecha);
+    if (d < 0) add(nombre,'bad',`Vencido hace ${-d} días`, `<strong>${nombre} vencido.</strong> No circules hasta renovarlo: puedes recibir multa e inmovilización.`);
+    else if (d <= 30) add(nombre,'warn',`Vence en ${d} días (${fmt(fecha)})`, `Tu <strong>${nombre}</strong> vence en ${d} días. Renuévalo desde Seguros.`);
+    else add(nombre,'ok',`Vigente hasta ${fmt(fecha)}`);
+  };
+  if (v.tipo !== 'bici') doc('SOAT', v.soat, v.tipo!=='scooter');
+  if (v.tipo !== 'bici' && v.tipo !== 'scooter') doc('Técnico-mecánica', v.rtm, false);
+  if (v.poliza === 'si') doc('Póliza todo riesgo', v.polizaFecha, true);
+  else add('Póliza todo riesgo','info','Sin póliza', v.tipo==='moto' || v.tipo==='scooter' || v.tipo==='bici'
+      ? 'No tienes póliza: un <strong>micro-seguro mensual</strong> contra robo puede proteger tu vehículo sin pagar todo el año de una vez.'
+      : 'No tienes póliza todo riesgo. Cotiza una o un <strong>micro-seguro mensual</strong> en Seguros.');
+
+  // Aceite
+  if (r.aceiteKm) {
+    if (!v.aceiteFecha && !v.aceiteKm) add('Aceite','warn','Sin registro', 'Registra tu último <strong>cambio de aceite</strong>.');
+    else {
+      const recKm = v.aceiteKm ? km - (+v.aceiteKm) : null;
+      const meses = v.aceiteFecha ? -dias(v.aceiteFecha)/30.4 : null;
+      const pctKm = recKm!=null ? recKm / r.aceiteKm : 0, pctT = meses!=null ? meses / r.aceiteMeses : 0;
+      const pct = Math.max(pctKm, pctT);
+      const det = [recKm!=null?`${recKm.toLocaleString('es-CO')} km`:null, meses!=null?mes(Math.floor(meses)):null].filter(Boolean).join(' · ') + ' desde el cambio';
+      if (pct >= 1) add('Aceite','bad',det, `<strong>Cambio de aceite vencido</strong> (referencia: cada ${r.aceiteKm.toLocaleString('es-CO')} km o ${r.aceiteMeses} meses). Aceite gastado aumenta el desgaste y el consumo.`);
+      else if (pct >= .8) add('Aceite','warn',det, `Te falta poco para el <strong>cambio de aceite</strong>. Agéndalo esta semana.`);
+      else add('Aceite','ok',det);
+    }
+  }
+
+  // Llantas
+  if (!v.llantasFecha && !v.llantasKm) add('Llantas','warn','Sin registro','Registra desde cuándo tienes las <strong>llantas</strong> actuales.');
+  else {
+    const recKm = v.llantasKm ? km - (+v.llantasKm) : null;
+    const anios = v.llantasFecha ? -dias(v.llantasFecha)/365 : null;
+    const pct = Math.max(recKm!=null ? recKm/r.llantasKm : 0, anios!=null ? anios/r.llantasAnios : 0);
+    const det = [recKm!=null?`${recKm.toLocaleString('es-CO')} km`:null, anios!=null?`${anios.toFixed(1)} años`:null].filter(Boolean).join(' · ') + ' de uso';
+    if (pct >= 1) add('Llantas','bad',det, `<strong>Llantas al final de su vida útil.</strong> Revisa la profundidad del labrado: llantas gastadas alargan la frenada, sobre todo con lluvia.`);
+    else if (pct >= .8) add('Llantas','warn',det, 'Tus <strong>llantas</strong> se acercan al cambio. Revisa el labrado y presupuesta el cambio.');
+    else add('Llantas','ok',det);
+  }
+
+  // Mantenimiento general
+  if (v.mantFecha) {
+    const meses = -dias(v.mantFecha)/30.4;
+    if (meses >= r.mantMeses) add('Mantenimiento','bad',`Hace ${mes(Math.floor(meses))}`, `Han pasado ${Math.floor(meses)} meses desde el último <strong>mantenimiento preventivo</strong>. Agéndalo.`);
+    else if (meses >= r.mantMeses*.8) add('Mantenimiento','warn',`Hace ${mes(Math.floor(meses))}`,'Se acerca tu <strong>mantenimiento preventivo</strong>.');
+    else add('Mantenimiento','ok',meses<1?'Este mes':`Hace ${mes(Math.floor(meses))}`);
+  }
+  if (v.tipo==='scooter' || v.tipo==='electrico') add('Batería','info','Revisión recomendada en cada mantenimiento', null);
+  if (v.tipo==='bici') add('Cadena y frenos','info','Revisar y lubricar en cada mantenimiento', 'Mantén la <strong>cadena lubricada y los frenos ajustados</strong>: agenda en un taller de bicicletas aliado.');
+
+  const peso = { ok:0, info:0, warn:12, bad:30 };
+  const score = Math.max(0, 100 - items.reduce((s,i)=>s+peso[i.nivel],0));
+  const peor = items.some(i=>i.nivel==='bad') ? 'bad' : items.some(i=>i.nivel==='warn') ? 'warn' : 'ok';
+  const orden = { bad:0, warn:1, info:2, ok:3 };
+  consejos.sort((a,b)=>orden[a.nivel]-orden[b.nivel]);
+  return { items, consejos, score, peor };
+}
+
+/* ---------- render ---------- */
+const COLOR = { ok:'var(--ok)', warn:'var(--warn)', bad:'var(--bad)', info:'var(--blue)' };
+function render(){
+  const cont = document.getElementById('vlist');
+  let ok=0, warn=0, bad=0;
+  if (!state.vehiculos.length) cont.innerHTML = '<div class="empty">Tu garaje está vacío. Agrega un vehículo o carga los de ejemplo.</div>';
+  else cont.innerHTML = state.vehiculos.map((v,idx) => {
+    const e = evaluar(v);
+    e.peor==='bad'?bad++:e.peor==='warn'?warn++:ok++;
+    const col = e.score>=80?COLOR.ok:e.score>=50?COLOR.warn:COLOR.bad;
+    const estado = e.peor==='bad'?'<span class="pill bad">En riesgo</span>':e.peor==='warn'?'<span class="pill warn">Atención</span>':'<span class="pill ok">Al día</span>';
+    return `<div class="veh">
+      <div class="veh-h">
+        <div><h4>${ICON[v.tipo]} ${esc(v.nombre)} ${estado}</h4><small>${TIPO[v.tipo]}${v.placa?' · '+esc(v.placa.toUpperCase()):''} · ${(+v.km||0).toLocaleString('es-CO')} km</small></div>
+        <div class="score" style="border-color:${col};color:${col}">${e.score}</div>
+      </div>
+      <div class="items">${e.items.map(i=>`<div class="item"><span class="dot" style="background:${COLOR[i.nivel]}"></span><div><b>${i.nombre}</b><span>${i.detalle}</span></div></div>`).join('')}</div>
+      ${e.consejos.length?`<div class="ai"><h5>🤖 Asistente Aegis</h5><ul>${e.consejos.slice(0,4).map(c=>`<li>${c.txt}</li>`).join('')}</ul></div>`:'<div class="ai"><h5>🤖 Asistente Aegis</h5><ul><li>Todo en orden. Te avisaremos antes del próximo vencimiento.</li></ul></div>'}
+      <div class="veh-actions">
+        <a class="btn btn-ghost btn-sm" href="#servicios" onclick="preSel(${idx})">📅 Agendar servicio</a>
+        <a class="btn btn-ghost btn-sm" href="#seguros" onclick="preSel(${idx})">🛡️ Cotizar seguro</a>
+        <button class="btn btn-ghost btn-sm" onclick="actualizarKm(${idx})">✏️ Actualizar km</button>
+        <button class="btn btn-ghost btn-sm" onclick="quitar(${idx})">🗑️ Quitar</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('sVeh').textContent = state.vehiculos.length;
+  document.getElementById('sOk').textContent = ok;
+  document.getElementById('sWarn').textContent = warn;
+  document.getElementById('sBad').textContent = bad;
+
+  const opts = state.vehiculos.length ? state.vehiculos.map((v,i)=>`<option value="${i}">${ICON[v.tipo]} ${esc(v.nombre)}${v.placa?' · '+esc(v.placa.toUpperCase()):''}</option>`).join('') : '<option value="">Primero agrega un vehículo</option>';
+  ['sVehSel','sosVeh'].forEach(id=>{ const s=document.getElementById(id); if (!s) return; const prev=s.value; s.innerHTML=opts; if (prev && s.querySelector(`option[value="${prev}"]`)) s.value=prev; });
+  renderCitas();
+}
+function esc(s){ return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function preSel(i){ ['sVehSel','sosVeh'].forEach(id=>{ const e=document.getElementById(id); if (e) e.value=i; }); FV = state.vehiculos[i] ? state.vehiculos[i].tipo : 'todos'; renderBiz(); }
+
+/* ---------- formulario vehículo ---------- */
+const g = id => document.getElementById(id).value;
+document.getElementById('fTipo').addEventListener('change', e => {
+  const sinAceite = ['scooter','electrico','bici'].includes(e.target.value);
+  document.getElementById('wrapAceite').style.display = sinAceite ? 'none':'';
+  document.getElementById('wrapAceiteKm').style.display = sinAceite ? 'none':'';
+});
+document.getElementById('vehForm').addEventListener('submit', e => {
+  e.preventDefault();
+  state.vehiculos.push({ tipo:g('fTipo'), nombre:g('fNombre').trim(), placa:g('fPlaca').trim(), km:g('fKm'),
+    aceiteFecha:g('fAceiteFecha'), aceiteKm:g('fAceiteKm'), llantasFecha:g('fLlantasFecha'), llantasKm:g('fLlantasKm'),
+    mantFecha:g('fMantFecha'), soat:g('fSoat'), rtm:g('fRtm'), poliza:g('fPoliza'), polizaFecha:g('fPolizaFecha') });
+  guardar(); render(); e.target.reset(); document.getElementById('fTipo').dispatchEvent(new Event('change'));
+  toast('✅ Vehículo agregado a tu garaje');
+});
+function quitar(i){ state.vehiculos.splice(i,1); state.citas = state.citas.filter(c=>c.veh!=i).map(c=>({...c, veh: c.veh>i?c.veh-1:c.veh})); guardar(); render(); }
+function actualizarKm(i){ const n = prompt('Kilometraje actual de ' + state.vehiculos[i].nombre + ':', state.vehiculos[i].km || ''); if (n!==null && n!=='' && !isNaN(n)) { state.vehiculos[i].km = n; guardar(); render(); toast('Kilometraje actualizado'); } }
+function borrarTodo(){ state = { ...state, vehiculos:[], citas:[] }; guardar(); render(); }
+function cargarEjemplo(){
+  state.vehiculos = [
+    { tipo:'carro', nombre:'Mazda 2 2020', placa:'KTR482', km:'48200', aceiteFecha:sumar(-200), aceiteKm:'42500', llantasFecha:sumar(-900), llantasKm:'18000', mantFecha:sumar(-300), soat:sumar(18), rtm:sumar(140), poliza:'si', polizaFecha:sumar(95) },
+    { tipo:'moto', nombre:'Yamaha NMAX 155', placa:'ABC12D', km:'21400', aceiteFecha:sumar(-45), aceiteKm:'20100', llantasFecha:sumar(-500), llantasKm:'9000', mantFecha:sumar(-120), soat:sumar(-6), rtm:sumar(60), poliza:'no', polizaFecha:'' },
+    { tipo:'moto', nombre:'BMW F 850 GS 2024', placa:'KLM85G', km:'12850', aceiteFecha:sumar(-50), aceiteKm:'12100', llantasFecha:sumar(-420), llantasKm:'1200', mantFecha:sumar(-50), soat:sumar(210), rtm:'', poliza:'si', polizaFecha:sumar(210) },
+    { tipo:'scooter', nombre:'Xiaomi Scooter 4 Pro', placa:'', km:'2100', aceiteFecha:'', aceiteKm:'', llantasFecha:sumar(-300), llantasKm:'0', mantFecha:sumar(-60), soat:'', rtm:'', poliza:'no', polizaFecha:'' },
+    { tipo:'bici', nombre:'Trek Marlin 7 (MTB)', placa:'', km:'3400', aceiteFecha:'', aceiteKm:'', llantasFecha:sumar(-700), llantasKm:'200', mantFecha:sumar(-210), soat:'', rtm:'', poliza:'no', polizaFecha:'' }
+  ];
+  state.citas = []; guardar(); render(); renderTienda(); toast('Vehículos de ejemplo cargados');
+}
+
+/* ---------- citas ---------- */
+function renderCitas(){
+  const c = document.getElementById('citas');
+  if (!state.citas.length) { c.innerHTML = '<div class="empty" style="padding:20px">Aún no tienes citas.</div>'; return; }
+  c.innerHTML = state.citas.map((x,i)=>{ const v = state.vehiculos[x.veh]; if (!v) return '';
+    return `<div class="row"><span><b>${esc(x.label || SERV[x.serv])}</b><small>${ICON[v.tipo]} ${esc(v.nombre)} · ${fmt(x.fecha)} · ${x.hora}${x.negocio ? ' · ' + esc(x.negocio) : ''}${x.codigo ? ' · Pagado ' + cop(x.precio) + ' · ' + x.codigo : ''}</small></span>
+      ${x.hecho?'<span class="pill ok">Realizado</span>':`<button class="btn btn-ghost btn-sm" onclick="hecho(${i})">Marcar hecho</button>`}</div>`; }).join('');
+}
+function hecho(i){
+  const c = state.citas[i], v = state.vehiculos[c.veh]; c.hecho = true;
+  const hoy = iso(HOY);
+  if (c.serv==='aceite') { v.aceiteFecha = hoy; v.aceiteKm = v.km; }
+  if (c.serv==='llantas') { v.llantasFecha = hoy; v.llantasKm = v.km; }
+  if (c.serv==='mantenimiento') v.mantFecha = hoy;
+  guardar(); render(); toast('✅ Servicio registrado: el garaje se actualizó');
+}
+
+/* ---------- seguros ---------- */
+document.getElementById('segForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const res = document.getElementById('segRes');
+  if (!state.vehiculos.length) { toast('Primero agrega un vehículo en Mi garaje'); return; }
+  const v = state.vehiculos[+g('sVehSel')], t = document.getElementById('sTipo').selectedOptions[0].text;
+  const faltan = [!v.placa&&'placa', !v.km&&'kilometraje'].filter(Boolean);
+  res.innerHTML = `<div class="row"><span><b>Solicitud de cotización creada</b><small>${t} · ${ICON[v.tipo]} ${esc(v.nombre)} · ${esc(g('sUso'))} · ${esc(g('sCiudad'))}</small></span><span class="pill info">Demo</span></div>
+    <div class="row"><span><small>En la versión completa, las aseguradoras aliadas reciben estos datos de tu garaje y te devuelven opciones de cobertura y precio para comparar y pagar en la app.${faltan.length?' Para cotizar mejor, agrega: '+faltan.join(' y ')+'.':''}</small></span></div>`;
+});
+
+/* ---------- mapas ---------- */
+let zoom = 13;
+document.querySelectorAll('.radios button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.radios button').forEach(x => x.classList.remove('on')); b.classList.add('on'); zoom = b.dataset.z;
+}));
+function buscarMapa(termino){
+  const st = document.getElementById('fuelStatus'), q = encodeURIComponent(termino);
+  if (!navigator.geolocation) { window.open('https://www.google.com/maps/search/' + q + '+Colombia', '_blank'); return; }
+  st.textContent = 'Obteniendo tu ubicación…';
+  navigator.geolocation.getCurrentPosition(
+    p => { st.textContent = '✓ Abriendo resultados cercanos en Google Maps'; window.open(`https://www.google.com/maps/search/${q}/@${p.coords.latitude},${p.coords.longitude},${zoom}z`, '_blank'); },
+    () => { st.textContent = 'Sin ubicación: abriendo búsqueda general.'; window.open('https://www.google.com/maps/search/' + q + '+cerca+de+mí', '_blank'); },
+    { enableHighAccuracy:true, timeout:8000 });
+}
+
+/* ---------- SOS siniestro ---------- */
+function sos(){
+  const res = document.getElementById('sosRes');
+  if (!state.vehiculos.length) { res.innerHTML = '<p class="note">Agrega primero un vehículo en Mi garaje para probar el reporte.</p>'; return; }
+  const v = state.vehiculos[+g('sosVeh')], tipo = g('sosTipo'), hora = new Date().toLocaleString('es-CO');
+  const poliza = v.poliza==='si' ? 'Todo riesgo vigente' + (v.polizaFecha?' hasta '+fmt(v.polizaFecha):'') : 'Sin póliza todo riesgo';
+  const pintar = (ubic, mapa) => {
+    res.innerHTML = `<div class="ficha">
+      <h4 style="font-size:.95rem;margin-bottom:8px">📨 Reporte de siniestro <span class="pill info">Demo: no enviado</span></h4>
+      <div><span>Tipo</span><b>${esc(tipo)}</b></div>
+      <div><span>Vehículo</span><b>${ICON[v.tipo]} ${esc(v.nombre)}${v.placa?' · '+esc(v.placa.toUpperCase()):''}</b></div>
+      <div><span>Seguro</span><b>${poliza}</b></div>
+      <div><span>SOAT</span><b>${v.soat?(dias(v.soat)<0?'Vencido':'Vigente hasta '+fmt(v.soat)):'Sin registro'}</b></div>
+      <div><span>Ubicación</span><b>${ubic}</b></div>
+      <div><span>Fecha y hora</span><b>${hora}</b></div>
+    </div>
+    <div class="cta" style="margin-top:14px">${mapa?`<a class="btn btn-ghost btn-sm" target="_blank" rel="noopener" href="${mapa}">📍 Ver ubicación</a>`:''}<a class="btn btn-sos btn-sm" href="tel:123">📞 Llamar al 123</a></div>
+    <p class="note">${tipo.includes('heridos')?'<b style="color:var(--bad)">Hay heridos: llama al 123 de inmediato.</b> ':''}En la versión completa este reporte llega a la aseguradora junto con fotos del lugar, y el estado de la atención se sigue desde la app.</p>`;
+  };
+  res.innerHTML = '<p class="note">Obteniendo ubicación GPS…</p>';
+  if (!navigator.geolocation) { pintar('No disponible', null); return; }
+  navigator.geolocation.getCurrentPosition(
+    p => { const la=p.coords.latitude.toFixed(5), lo=p.coords.longitude.toFixed(5); pintar(`${la}, ${lo} (±${Math.round(p.coords.accuracy)} m)`, `https://www.google.com/maps?q=${la},${lo}`); },
+    () => pintar('Permiso de ubicación denegado', null), { enableHighAccuracy:true, timeout:8000 });
+}
+
+/* ================= ALIADOS ================= */
+const cop = n => '$' + Math.round(n).toLocaleString('es-CO');
+const CATS = { taller:'🔧 Taller mecánico', motos:'🏍️ Taller de motos', bicis:'🚲 Taller de bicicletas', lavadero:'🚿 Lavadero', diagnostico:'🩺 Centro de diagnóstico', llantas:'🛞 Montallantas', electricos:'⚡ Taller de eléctricos' };
+const NEG0 = [
+  { nom:'Taller Motor Norte', cat:'taller', loc:'Usaquén', tipos:['carro','electrico','camion'], serv:[['Cambio de aceite y filtro',180000,'aceite'],['Mantenimiento preventivo',350000,'mantenimiento'],['Revisión de frenos',90000,'frenos'],['Alineación y balanceo',80000,'alineacion']] },
+  { nom:'Moto Service 80', cat:'motos', loc:'Engativá', tipos:['moto'], serv:[['Cambio de aceite moto',60000,'aceite'],['Mantenimiento general moto',180000,'mantenimiento'],['Cambio de kit de arrastre (mano de obra)',70000,'mantenimiento'],['Revisión de frenos moto',40000,'frenos']] },
+  { nom:'Boxer Moto Garage', cat:'motos', loc:'Chapinero', tipos:['moto'], serv:[['Mantenimiento motos de alta cilindrada',650000,'mantenimiento'],['Diagnóstico electrónico de moto',120000,'diagnostico'],['Cambio de aceite sintético moto',220000,'aceite']] },
+  { nom:'Bici Taller La Ciclovía', cat:'bicis', loc:'Teusaquillo', tipos:['bici','scooter'], serv:[['Mantenimiento general de bicicleta',70000,'mantenimiento'],['Ajuste de frenos y cambios',30000,'frenos'],['Cambio de llanta de bicicleta (mano de obra)',25000,'llantas'],['Revisión de scooter eléctrico',50000,'mantenimiento']] },
+  { nom:'Lavadero Brillo Express', cat:'lavadero', loc:'Suba', tipos:['carro','moto','electrico','camion','bici'], serv:[['Lavado básico de carro',30000,'lavado'],['Lavado completo con aspirado',55000,'lavado'],['Lavado de moto',18000,'lavado'],['Lavado de bicicleta',12000,'lavado']] },
+  { nom:'Centro de Diagnóstico Andino', cat:'diagnostico', loc:'Fontibón', tipos:['carro','moto','electrico','camion'], serv:[['Diagnóstico con escáner OBD2',70000,'diagnostico'],['Revisión previa a la técnico-mecánica',50000,'diagnostico'],['Prueba de batería y sistema de carga',25000,'bateria']] },
+  { nom:'Montallantas El Rin', cat:'llantas', loc:'Kennedy', tipos:['carro','moto','bici','camion'], serv:[['Despinchada',15000,'otro'],['Cambio de llantas (mano de obra)',40000,'llantas'],['Rotación de llantas',30000,'otro']] },
+  { nom:'Volt Garage', cat:'electricos', loc:'Usaquén', tipos:['electrico','scooter'], serv:[['Revisión de batería de alto voltaje',150000,'bateria'],['Mantenimiento de vehículo eléctrico',280000,'mantenimiento']] }
+];
+if (!state.negocios) state.negocios = [];
+if (!state.carrito) state.carrito = {};
+const negocios = () => NEG0.concat(state.negocios);
+let FV = 'todos', FC = 'todas';
+function renderFiltros(){
+  const fv = document.getElementById('fVeh');
+  fv.innerHTML = '<span style="font-size:.8rem;color:var(--muted);align-self:center">Vehículo:</span>' + [['todos','Todos']].concat(Object.keys(TIPO).map(k => [k, ICON[k] + ' ' + TIPO[k]])).map(([k,t]) => `<button class="${FV===k?'on':''}" onclick="FV='${k}';renderBiz()">${t}</button>`).join('');
+  document.getElementById('fCat').innerHTML = '<span style="font-size:.8rem;color:var(--muted);align-self:center">Tipo:</span>' + [['todas','Todos']].concat(Object.entries(CATS)).map(([k,t]) => `<button class="${FC===k?'on':''}" onclick="FC='${k}';renderBiz()">${t}</button>`).join('');
+}
+function renderBiz(){
+  renderFiltros();
+  const L = negocios().map((n, i) => ({ ...n, i })).filter(n => (FV === 'todos' || n.tipos.includes(FV)) && (FC === 'todas' || n.cat === FC));
+  document.getElementById('bizList').innerHTML = L.length ? L.map(n => `<div class="bz">
+    <div class="bz-h"><div><h4>${esc(n.nom)}</h4><small>${CATS[n.cat]} · ${esc(n.loc)}, Bogotá</small></div>${n.nuevo ? '<span class="pill info">Nuevo</span>' : '<span class="pill ok">Aliado</span>'}</div>
+    <div class="vt" title="Vehículos que atiende">${n.tipos.map(t => ICON[t]).join(' ')}</div>
+    ${n.serv.map((sv, k) => `<div class="sv"><span>${esc(sv[0])}</span><span style="display:flex;gap:8px;align-items:center"><b>${cop(sv[1])}</b><button class="btn btn-primary btn-sm" onclick="reservar(${n.i},${k})">Agendar y pagar</button></span></div>`).join('')}
+    <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="buscarMapa('${CATS[n.cat].replace(/^\S+\s/,'')} ${esc(n.loc)} Bogotá')">📍 Ver opciones cerca en Google Maps</button>
+  </div>`).join('') : '<div class="empty">No hay aliados para ese filtro todavía.</div>';
+}
+function reservar(ni, k){
+  const n = negocios()[ni], sv = n.serv[k];
+  const comp = state.vehiculos.map((v, i) => ({ v, i })).filter(x => n.tipos.includes(x.v.tipo));
+  if (!comp.length) { toast(state.vehiculos.length ? 'Ninguno de tus vehículos es atendido por este aliado' : 'Primero agrega un vehículo en Mi garaje'); return; }
+  abrirPago({ titulo:`${sv[0]}`, sub:`${n.nom} · ${n.loc}`, total:sv[1], extra:`
+      <div class="fgrid"><div><label>Vehículo</label><select id="pVeh">${comp.map(x => `<option value="${x.i}">${ICON[x.v.tipo]} ${esc(x.v.nombre)}</option>`).join('')}</select></div>
+      <div><label>Fecha</label><input id="pFecha" type="date" value="${sumar(2)}" min="${iso(HOY)}"></div><div><label>Hora</label><input id="pHora" type="time" value="09:00"></div></div>`,
+    ok: (codigo, f) => {
+      state.citas.push({ veh:+f.pVeh, serv:sv[2], label:sv[0], negocio:n.nom, precio:sv[1], codigo, fecha:f.pFecha, hora:f.pHora, hecho:false });
+      state.citas.sort((a,b)=>(a.fecha+a.hora).localeCompare(b.fecha+b.hora)); guardar(); renderCitas();
+      return `Tu cita en <b>${esc(n.nom)}</b> quedó agendada y pagada. Presenta este código al llegar.`;
+    } });
+}
+document.getElementById('bCat').innerHTML = Object.entries(CATS).map(([k,t]) => `<option value="${k}">${t}</option>`).join('');
+let BT = ['carro','moto'];
+function renderBT(){ document.getElementById('bTipos').innerHTML = Object.keys(TIPO).map(k => `<button type="button" class="${BT.includes(k)?'on':''}" onclick="BT=BT.includes('${k}')?BT.filter(x=>x!=='${k}'):BT.concat('${k}');renderBT()">${ICON[k]} ${TIPO[k]}</button>`).join(''); }
+document.getElementById('bizForm').addEventListener('submit', e => {
+  e.preventDefault(); if (!BT.length) { toast('Elige al menos un tipo de vehículo'); return; }
+  state.negocios.push({ nom:g('bNom').trim(), cat:g('bCat'), loc:g('bLoc').trim(), tipos:[...BT], serv:[[g('bServ').trim(), +g('bPrecio') || 0, 'otro']], nuevo:true });
+  guardar(); FV='todos'; FC='todas'; renderBiz(); e.target.reset(); toast('🏪 Negocio vinculado: ya aparece en el directorio');
+  document.getElementById('bizList').scrollIntoView({ behavior:'smooth' });
+});
+
+/* ================= TIENDA ================= */
+const PROD = [
+  { id:'p1', ic:'🪖', nom:'Casco integral certificado', cat:'moto', d:'Para moto, con visor antiempañante.', p:420000 },
+  { id:'p2', ic:'🪖', nom:'Casco abatible para moto', cat:'moto', d:'Mentonera abatible, ideal para ciudad.', p:520000 },
+  { id:'p3', ic:'🧤', nom:'Guantes de moto con protecciones', cat:'moto', d:'Palma reforzada y nudillos rígidos.', p:95000 },
+  { id:'p4', ic:'🧥', nom:'Impermeable reflectivo', cat:'moto', d:'Chaqueta y pantalón con franjas reflectivas.', p:110000 },
+  { id:'p5', ic:'⛑️', nom:'Casco para bicicleta MTB', cat:'bici', d:'Ventilado, con visera y ajuste trasero.', p:180000 },
+  { id:'p6', ic:'💡', nom:'Kit de luces LED recargables', cat:'bici', d:'Delantera blanca y trasera roja, USB.', p:65000 },
+  { id:'p7', ic:'🔒', nom:'Candado en U', cat:'bici', d:'Acero endurecido para bici o scooter.', p:90000 },
+  { id:'p8', ic:'🧴', nom:'Lubricante para cadena', cat:'bici', d:'Para clima seco o húmedo, 120 ml.', p:28000 },
+  { id:'p9', ic:'🛢️', nom:'Aceite de motor 10W-40 para moto, 1 L', cat:'moto', d:'Semisintético para motor de 4 tiempos.', p:42000 },
+  { id:'p10', ic:'🧰', nom:'Kit de carretera completo', cat:'carro', d:'Gato, cruceta, señales, botiquín y extintor.', p:150000 },
+  { id:'p11', ic:'🔋', nom:'Arrancador portátil de batería', cat:'carro', d:'Arranca carros y motos; funciona como power bank.', p:240000 },
+  { id:'p12', ic:'🧽', nom:'Kit de limpieza para vehículo', cat:'carro', d:'Champú, cera, microfibras y silicona.', p:75000 },
+  { id:'p13', ic:'🔌', nom:'Cargador para scooter eléctrico', cat:'electrico', d:'Compatible con los modelos más comunes.', p:120000 },
+  { id:'p14', ic:'📡', nom:'Dispositivo OBD2 + GPS Aegis', cat:'carro', d:'Conecta tu vehículo al garaje y al asistente.', p:0, plan:true }
+];
+const CATP = { todas:'Todo', moto:'🏍️ Moto', bici:'🚲 Bicicleta y scooter', carro:'🚗 Carro', electrico:'⚡ Eléctricos' };
+let FT = 'todas';
+function renderTienda(){
+  const tipos = new Set(state.vehiculos.map(v => v.tipo)), rec = [];
+  if (tipos.has('moto')) rec.push('p1','p3'); if (tipos.has('bici')) rec.push('p5','p8'); if (tipos.has('scooter')) rec.push('p13','p7'); if (tipos.has('carro') || tipos.has('electrico')) rec.push('p10');
+  document.getElementById('recos').innerHTML = rec.length ? `<div class="ai" style="margin:0 0 18px"><h5>🤖 Recomendado para tu garaje</h5><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${[...new Set(rec)].map(id => { const p = PROD.find(x => x.id === id); return `<button class="btn btn-ghost btn-sm" onclick="agregar('${id}')">${p.ic} ${p.nom} · ${cop(p.p)}</button>`; }).join('')}</div></div>` : '';
+  document.getElementById('fTienda').innerHTML = Object.entries(CATP).map(([k,t]) => `<button class="${FT===k?'on':''}" onclick="FT='${k}';renderTienda()">${t}</button>`).join('');
+  document.getElementById('prodList').innerHTML = PROD.filter(p => FT === 'todas' || p.cat === FT || (FT === 'bici' && ['p13'].includes(p.id))).map(p => `<div class="pr"><div class="img">${p.ic}</div><h4>${p.nom}</h4><p>${p.d}</p>
+    ${p.plan ? `<div class="pp">Incluido en planes</div><a class="btn btn-ghost btn-sm" href="#planes">Ver planes</a>` : `<div class="pp">${cop(p.p)}</div><button class="btn btn-primary btn-sm" onclick="agregar('${p.id}')">Agregar al carrito</button>`}</div>`).join('');
+  renderCarrito();
+}
+function agregar(id){ state.carrito[id] = (state.carrito[id] || 0) + 1; guardar(); renderCarrito(); toast('🛒 Agregado al carrito'); }
+function cambiar(id, d){ state.carrito[id] = (state.carrito[id] || 0) + d; if (state.carrito[id] <= 0) delete state.carrito[id]; guardar(); renderCarrito(); }
+function totalCarrito(){ return Object.entries(state.carrito).reduce((s,[id,q]) => s + PROD.find(p => p.id === id).p * q, 0); }
+function renderCarrito(){
+  const it = Object.entries(state.carrito), box = document.getElementById('cartBox');
+  if (!it.length) { box.innerHTML = '<div class="empty" style="padding:18px">Tu carrito está vacío.</div>'; return; }
+  box.innerHTML = it.map(([id,q]) => { const p = PROD.find(x => x.id === id); return `<div class="row"><span>${p.ic} ${p.nom}<small>${cop(p.p * q)}</small></span><span class="qty"><button onclick="cambiar('${id}',-1)">−</button>${q}<button onclick="cambiar('${id}',1)">+</button></span></div>`; }).join('')
+    + `<div class="row" style="background:transparent;border:none"><b>Total</b><b>${cop(totalCarrito())}</b></div>
+       <label>Entrega</label><select id="entrega"><option>Domicilio en Bogotá</option><option>Recoger en tienda o estación aliada</option></select>
+       <button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="pagarCarrito()">Pagar ${cop(totalCarrito())}</button>`;
+}
+function pagarCarrito(){
+  const n = Object.values(state.carrito).reduce((a,b) => a + b, 0), ent = document.getElementById('entrega').value;
+  abrirPago({ titulo:`Pedido de ${n} producto${n>1?'s':''}`, sub:ent, total:totalCarrito(), ok:(codigo) => { state.carrito = {}; guardar(); renderCarrito(); return `Tu pedido quedó pagado. Entrega: <b>${esc(ent)}</b>. Te avisaremos cuando vaya en camino.`; } });
+}
+
+/* ================= PAGO (simulado) ================= */
+function abrirPago(o){
+  const m = document.getElementById('payModal'), b = document.getElementById('payBox');
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.05rem">💳 Pago anticipado</h3><button class="btn btn-ghost btn-sm" onclick="cerrarPago()">✕</button></div>
+    <p style="margin-top:8px"><b>${esc(o.titulo)}</b><br><small style="color:var(--muted)">${esc(o.sub)}</small></p>
+    ${o.extra ? '<div style="margin-top:12px">' + o.extra + '</div>' : ''}
+    <label style="margin-top:14px">Medio de pago</label>
+    <div class="pays">${['PSE','Nequi','Daviplata','Tarjeta'].map((x,i) => `<label><input type="radio" name="pm" value="${x}" ${i?'':'checked'}> ${x}</label>`).join('')}</div>
+    <div class="row" style="margin-bottom:14px"><b>Total</b><b>${cop(o.total)}</b></div>
+    <button class="btn btn-primary" style="width:100%" id="payGo">Pagar ${cop(o.total)} (simulado)</button>
+    <p class="note">Demo: no se cobra nada ni se piden datos de tu cuenta. En la versión real, el pago se hace con la pasarela del medio que elijas.</p>`;
+  m.classList.add('show');
+  document.getElementById('payGo').onclick = () => {
+    const metodo = b.querySelector('input[name=pm]:checked').value;
+    const vals = {}; b.querySelectorAll('input[id],select[id]').forEach(el => vals[el.id] = el.value);
+    b.innerHTML = `<div class="scan"><div class="spin"></div><span>Procesando pago con ${metodo}…</span></div>`;
+    setTimeout(() => {
+      const codigo = 'AEG-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      const msg = o.ok(codigo, vals);
+      b.innerHTML = `<h3 style="font-size:1.1rem">✅ Pago aprobado (simulado)</h3><p style="color:var(--muted);margin-top:8px">${msg}</p><div class="code">${codigo}</div>
+        <div class="row"><span>Pagado con ${metodo}</span><b>${cop(o.total)}</b></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="cerrarPago()">Listo</button>`;
+      toast('✅ Pago aprobado');
+    }, 1300);
+  };
+}
+function cerrarPago(){ document.getElementById('payModal').classList.remove('show'); }
+document.getElementById('payModal').addEventListener('click', e => { if (e.target.id === 'payModal') cerrarPago(); });
+
+/* ================= DEMO EN VIVO ================= */
+const C_INC = [4.69305, -74.08950]; // Calle 80 con Av. Boyacá (aprox.)
+const FLOTA0 = () => [
+  { id:'v1', ic:'🚗', col:'#3b82f6', nombre:'Mazda 2', placa:'KTR482', cond:'Laura M.', loc:'Teusaquillo', score:84, ruta:[[4.6760,-74.0790],[4.6550,-74.0805],[4.6330,-74.0830],[4.6120,-74.0880]] },
+  { id:'v2', ic:'🏍️', col:'#ff7a1a', nombre:'Yamaha NMAX', placa:'ABC12D', cond:'Andrés R.', loc:'Engativá', score:76, ruta:[[4.6795,-74.0590],[4.6835,-74.0680],[4.6880,-74.0780],[4.6910,-74.0850],C_INC], tope:.72 },
+  { id:'v3', ic:'🚚', col:'#a855f7', nombre:'Chevrolet NHR', placa:'TSK901', cond:'Camilo T.', loc:'Fontibón', score:63, ruta:[[4.6290,-74.0760],[4.6420,-74.0980],[4.6560,-74.1210],[4.6700,-74.1360]] },
+  { id:'v4', ic:'⚡', col:'#22c55e', nombre:'Renault Kwid E-Tech', placa:'EVX220', cond:'Diana S.', loc:'Usaquén', score:92, ruta:[[4.6700,-74.0560],[4.6950,-74.0510],[4.7200,-74.0470],[4.7480,-74.0430]] },
+  { id:'v5', ic:'🛻', col:'#06b6d4', nombre:'Toyota Hilux', placa:'HLX554', cond:'Felipe G.', loc:'Kennedy', score:88, ruta:[[4.6480,-74.1120],[4.6330,-74.1210],[4.6200,-74.1300],[4.6080,-74.1400]] },
+  { id:'v6', ic:'🏍️', col:'#eab308', nombre:'BMW F 850 GS 2024', placa:'KLM85G', cond:'Sofía V.', loc:'Suba', score:90, ruta:[[4.7020,-74.0700],[4.7180,-74.0750],[4.7350,-74.0820],[4.7470,-74.0880]] },
+  { id:'v7', ic:'🚲', col:'#f472b6', nombre:'Trek Marlin 7', placa:'Bici', cond:'Mateo L.', loc:'Teusaquillo', score:80, ruta:[[4.6420,-74.0790],[4.6470,-74.0880],[4.6510,-74.0960],[4.6560,-74.1030]] }
+];
+const PASOS = [
+  { t:'Recorrido de 2 minutos', x:'Pulsa Empezar. Verás a un dueño de flota con carros, motos, un camión y una bicicleta en Bogotá, una falla detectada por el OBD2, un choque de moto en la Calle 80 y cómo la aseguradora recibe el caso con la ubicación exacta.', b:'Empezar ▶' },
+  { t:'1 · La flota en tiempo real', x:'El dueño de la flota ve sus 7 vehículos en el mapa (carros, motos, camión, eléctrico y bicicleta): ubicación GPS, localidad, velocidad y puntaje de salud que calcula el asistente Aegis. Toca un vehículo en la lista para ubicarlo.', b:'Siguiente: una falla ▶', rol:'flota' },
+  { t:'2 · El OBD2 detecta una falla y el asistente actúa', x:'El camión de Fontibón reporta el código P0217 (sobrecalentamiento del motor). El asistente le pide al conductor detenerse, avisa al dueño y agenda una revisión en un taller aliado cercano. Mira el rol Taller.', b:'Siguiente: un siniestro ▶', rol:'taller' },
+  { t:'3 · Choque en la Calle 80: el SOS se activa solo', x:'La moto de Andrés sufre un impacto en la Calle 80 con Av. Boyacá. Aegis lo detecta, le da unos segundos para cancelar si fue una falsa alarma y envía el reporte con su ubicación GPS. Es la vista del conductor.', b:'Siguiente: la aseguradora ▶', rol:'conductor' },
+  { t:'4 · La aseguradora recibe el caso completo', x:'Sin llamadas repitiendo datos: la aseguradora ve en el mapa dónde fue el siniestro, la póliza, el vehículo y la velocidad antes del impacto. Asigna ajustador y grúa, y todos siguen el avance en vivo.', b:'Ver resumen ▶', rol:'aseguradora' },
+  { t:'✅ Fin del recorrido', x:'Desde el impacto hasta el ajustador en sitio, todo quedó registrado con hora y ubicación. Puedes seguir explorando los roles o reiniciar la demo. Recuerda: es una simulación con datos ficticios.', b:'Reiniciar ↺' }
+];
+let map = null, D = null, LOOP = null, LEAF = null;
+
+function cargarLeaflet(){
+  if (LEAF) return LEAF;
+  LEAF = new Promise(res => {
+    if (window.L) return res(true);
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.appendChild(css);
+    const js = document.createElement('script'); js.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    js.onload = () => res(true); js.onerror = () => res(false); document.head.appendChild(js);
+  });
+  return LEAF;
+}
+const reloj = () => new Date().toLocaleTimeString('es-CO', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+const segs = () => Math.round((Date.now() - D.t0) / 1000);
+function feed(txt, nivel){ D.feed.unshift({ h: reloj(), txt, nivel }); renderFeed(); }
+function renderFeed(){ document.getElementById('feed').innerHTML = D.feed.map(f => `<div><time>${f.h}</time><span style="color:${f.nivel ? COLOR[f.nivel] : 'var(--text)'}">${f.txt}</span></div>`).join('') || '<div><span style="color:var(--muted)">Esperando eventos…</span></div>'; }
+function lerp(r, t){ const n = r.length - 1, x = Math.min(Math.max(t, 0), 1) * n, i = Math.min(Math.floor(x), n - 1), f = x - i; return [r[i][0] + (r[i+1][0] - r[i][0]) * f, r[i][1] + (r[i+1][1] - r[i][1]) * f]; }
+const icono = (ic, col) => L.divIcon({ className:'', html:`<div class="mk" style="background:${col}">${ic}</div>`, iconSize:[34,34], iconAnchor:[17,17] });
+
+async function demoInit(){
+  if (D) { setTimeout(() => map && map.invalidateSize(), 50); return; }
+  D = { paso:0, rol:'flota', feed:[], t0:Date.now(), flota:FLOTA0().map((v,i) => ({ ...v, t:(i*0.17)%0.6, dir:1, vel:0, parado:false, mk:null })), falla:false, cita:null, sin:null, aj:null, gr:null };
+  renderFeed(); demoPaso(0);
+  const ok = await cargarLeaflet();
+  if (ok && !map) {
+    map = L.map('mapa', { zoomControl:true, attributionControl:true }).setView([4.665, -74.09], 12);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom:19, attribution:'© OpenStreetMap · © CARTO' }).addTo(map);
+  } else if (!ok) document.getElementById('mapa').innerHTML = '<div class="empty" style="margin:20px">No se pudo cargar el mapa (sin conexión). El resto de la demo funciona.</div>';
+  if (map) D.flota.forEach(v => { v.mk = L.marker(lerp(v.ruta, v.t), { icon: icono(v.ic, v.col) }).addTo(map).bindPopup(''); });
+  clearInterval(LOOP); LOOP = setInterval(tick, 500);
+}
+function demoReset(){
+  clearInterval(LOOP);
+  if (map) { map.eachLayer(l => { if (!(l instanceof L.TileLayer)) map.removeLayer(l); }); map.setView([4.665, -74.09], 12); }
+  D = null; demoInit();
+}
+function demoSiguiente(){ if (D.paso >= PASOS.length - 1) return demoReset(); demoPaso(D.paso + 1); }
+function demoPaso(n){
+  D.paso = n; const P = PASOS[n];
+  document.getElementById('dTit').textContent = P.t; document.getElementById('dTxt').textContent = P.x; document.getElementById('dNext').textContent = P.b;
+  document.querySelectorAll('#dDots i').forEach((d, i) => d.classList.toggle('on', i < n));
+  if (P.rol) D.rol = P.rol;
+  if (n === 1) { feed('🏢 Dueño de flota conectado: 7 vehículos transmitiendo GPS (y OBD2 los motorizados)'); map && map.setView([4.665, -74.09], 12); }
+  if (n === 2) eventoFalla();
+  if (n === 3) eventoChoque();
+  if (n === 4) eventoAseguradora();
+  if (n === 5) feed('✅ Recorrido terminado: caso documentado de principio a fin', 'ok');
+  renderRol();
+}
+function eventoFalla(){
+  if (D.falla) return; const v = D.flota[2]; D.falla = true; v.parado = true; v.score = 41;
+  feed(`⚠️ OBD2 · ${v.nombre} ${v.placa}: código P0217, sobrecalentamiento del motor`, 'warn');
+  setTimeout(() => feed(`🤖 Asistente: aviso a ${v.cond} para detenerse en zona segura y apagar el motor`, 'info'), 900);
+  setTimeout(() => { D.cita = { taller:'Taller aliado · Fontibón', hora: new Date(Date.now() + 45*60000).toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}) }; feed(`📅 Cita automática: revisión de refrigeración en ${D.cita.taller} a las ${D.cita.hora}`, 'ok'); renderRol(); }, 2000);
+  if (map) map.flyTo(lerp(v.ruta, v.t), 14, { duration:1.2 });
+}
+function eventoChoque(){
+  if (D.sin) return; const v = D.flota[1];
+  D.sin = { estado:0, cuenta:5, hitos:[], vel:38, v };
+  v.tope = 1; v.dir = 1; v.forzar = true;
+  if (map) map.flyTo(C_INC, 15, { duration:1.5 });
+}
+function hito(i, txt){ if (!D.sin.hitos[i]) { D.sin.hitos[i] = reloj(); D.sin.estado = Math.max(D.sin.estado, i); feed(txt, i >= 5 ? 'ok' : (i <= 1 ? 'bad' : 'info')); } }
+function eventoAseguradora(){
+  if (!D.sin || D.sin.hitos[1] == null) { setTimeout(eventoAseguradora, 800); return; }
+  hito(2, '🛡️ Aseguradora: caso SIN-2026-0481 recibido con ubicación, póliza y datos del vehículo');
+  setTimeout(() => { hito(3, '👷 Ajustador asignado: sale desde Chapinero'); D.aj = { pos:[4.6555,-74.0620], dest:C_INC, t:0, mk: map ? L.marker([4.6555,-74.0620], { icon: icono('👷','#64748b') }).addTo(map).bindTooltip('Ajustador') : null }; renderRol(); }, 1500);
+  setTimeout(() => { hito(4, '🚛 Grúa despachada desde Álamos'); D.gr = { pos:[4.6990,-74.1150], dest:C_INC, t:0, mk: map ? L.marker([4.6990,-74.1150], { icon: icono('🚛','#475569') }).addTo(map).bindTooltip('Grúa') : null }; if (map) map.flyToBounds([[4.6555,-74.0620],[4.6990,-74.1150],C_INC], { padding:[40,40], duration:1.2 }); renderRol(); }, 3000);
+}
+
+function tick(){
+  if (!D) return;
+  D.flota.forEach(v => {
+    if (!v.parado) {
+      const tope = v.tope ?? 1, paso = v.forzar ? 0.07 : 0.006 + (v.id.charCodeAt(1) % 3) * 0.002;
+      v.t += paso * v.dir;
+      if (v.t >= tope) { v.t = tope; if (v.forzar) { v.parado = true; v.forzar = false; impacto(v); } else v.dir = -1; }
+      if (v.t <= 0) { v.t = 0; v.dir = 1; }
+      v.vel = v.forzar ? 38 : 22 + ((Date.now() / 1000 + v.id.charCodeAt(1)) % 30 | 0);
+    } else v.vel = 0;
+    if (v.mk) { v.mk.setLatLng(lerp(v.ruta, v.t)); v.mk.setPopupContent(`<b>${v.ic} ${v.nombre} · ${v.placa}</b><br>${v.cond} · ${v.loc}<br>${v.vel} km/h · salud ${v.score}/100`); }
+  });
+  [D.aj, D.gr].forEach((u, k) => {
+    if (!u || u.t >= 1) return;
+    u.t = Math.min(1, u.t + (k ? 0.035 : 0.05));
+    const p = [u.pos[0] + (u.dest[0] - u.pos[0]) * u.t, u.pos[1] + (u.dest[1] - u.pos[1]) * u.t];
+    if (u.mk) u.mk.setLatLng(p);
+    if (u.t >= 1) { if (!k) hito(5, '📍 Ajustador en el sitio del siniestro'); else hito(6, '🚛 Grúa en el sitio: vehículo remitido a taller aliado'); }
+  });
+  if (D.sin && D.sin.estado === 0 && D.sin.hitos[0] && D.sin.cuenta > 0) {
+    D.sin.cuenta -= 0.5;
+    if (D.sin.cuenta <= 0) { hito(1, `📨 Reporte enviado a la aseguradora: ${D.sin.v.placa} · Calle 80 con Av. Boyacá, Engativá`); }
+  }
+  renderRol(true);
+}
+function impacto(v){
+  v.score = 30; v.vel = 0;
+  hito(0, `💥 Impacto detectado · ${v.nombre} ${v.placa} · Calle 80 con Av. Boyacá (Engativá)`);
+  if (map) { D.sin.mk = L.marker(C_INC, { icon: L.divIcon({ className:'', html:'<div class="mk-inc"></div>', iconSize:[22,22], iconAnchor:[11,11] }) }).addTo(map).bindPopup('<b>🚨 Siniestro</b><br>Calle 80 con Av. Boyacá<br>Engativá, Bogotá').openPopup(); }
+}
+
+/* ---- paneles por rol ---- */
+const HITOS = ['Impacto detectado','Reporte enviado a la aseguradora','Caso recibido por la aseguradora','Ajustador asignado','Grúa despachada','Ajustador en el sitio','Grúa en el sitio'];
+function tlHTML(){ return `<div class="tlx">${HITOS.map((h,i) => `<div class="${D.sin && D.sin.hitos[i] ? 'ok' : ''}"><b>${D.sin && D.sin.hitos[i] ? '✓' : i+1}</b>${h}<time>${D.sin && D.sin.hitos[i] || ''}</time></div>`).join('')}</div>`; }
+function renderRol(suave){
+  if (!D) return;
+  document.querySelectorAll('.roles button').forEach(b => b.classList.toggle('on', b.dataset.rol === D.rol));
+  const el = document.getElementById('rolPanel'), sc = el.scrollTop; let h = '';
+  const S = D.sin;
+  if (D.rol === 'flota') {
+    const prom = Math.round(D.flota.reduce((a, v) => a + v.score, 0) / D.flota.length);
+    h = `<h4>🏢 Mi flota · Transportes Demo S.A.S.</h4>
+      <div class="summary" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px"><div class="stat"><b>${D.flota.length}</b><span>En línea</span></div><div class="stat"><b style="color:${NIVEL_TXT(prom)[1]}">${prom}</b><span>Salud flota</span></div><div class="stat"><b style="color:${(D.falla || S) ? 'var(--bad)' : 'var(--ok)'}">${(D.falla ? 1 : 0) + (S ? 1 : 0)}</b><span>Alertas</span></div></div>
+      ${D.flota.map(v => { const s = v.id === 'v2' && S, f = v.id === 'v3' && D.falla;
+        return `<div class="vrow ${s ? 'sin' : f ? 'alerta' : ''}" onclick="verVeh('${v.id}')"><span><b>${v.ic} ${v.nombre} · ${v.placa}</b><small>${v.cond} · ${v.loc} · ${v.vel} km/h</small></span>${s ? '<span class="pill bad">Siniestro</span>' : f ? '<span class="pill warn">P0217</span>' : `<span class="pill ${v.score >= 80 ? 'ok' : 'warn'}">${v.score}</span>`}</div>`; }).join('')}
+      <div class="ai" style="margin-top:12px"><h5>🤖 Asistente Aegis</h5><ul>
+        ${S ? '<li><strong>Siniestro en curso</strong> con la moto ABC12D en Engativá: la aseguradora ya tiene el caso.</li>' : ''}
+        ${D.falla ? '<li><strong>Camión TSK901 detenido</strong> por sobrecalentamiento. Revisión agendada; reasigna sus entregas de hoy.</li>' : ''}
+        <li>El Mazda KTR482 tiene el SOAT por vencer en 18 días.</li></ul></div>`;
+  }
+  if (D.rol === 'conductor') {
+    const v = D.flota[1];
+    h = `<h4>🧑 ${v.cond} · ${v.ic} ${v.nombre} ${v.placa}</h4>`;
+    if (!S) h += `<div class="vrow"><span><b>En ruta por la Calle 80</b><small>${v.vel} km/h · salud ${v.score}/100</small></span><span class="pill ok">Protegido</span></div>
+      <p class="note">Plan Protege activo: micro-seguro mensual y botón de siniestro.</p>
+      <button class="sos-big" style="width:130px;height:130px;font-size:1.1rem;margin-top:16px" onclick="if(D.paso<3)demoPaso(3)">SOS</button>`;
+    else if (!S.hitos[0]) h += '<div class="scan"><div class="spin"></div><span>En movimiento…</span></div>';
+    else if (!S.hitos[1]) h += `<div class="panel" style="border-color:var(--bad);text-align:center"><b>💥 Detectamos un impacto</b><p class="note">¿Estás bien? Si no respondes, enviamos el reporte a tu aseguradora con tu ubicación.</p><div class="countdown">${Math.ceil(S.cuenta)}</div><button class="btn btn-ghost btn-sm" onclick="feed('Demo: en la app real, este botón cancela el envío si fue una falsa alarma','info')">Estoy bien, cancelar</button> <a class="btn btn-sos btn-sm" href="tel:123">Llamar al 123</a></div>`;
+    else h += `<div class="panel" style="border-color:var(--ok)"><b>✅ Tu aseguradora ya recibió el reporte</b><p class="note">No tienes que explicar dónde estás: enviamos la ubicación GPS, la póliza y los datos del vehículo.</p>${tlHTML()}</div>
+      ${S.hitos[3] ? `<p class="note">👷 El ajustador va en camino. ${S.hitos[5] ? '<b style="color:var(--ok)">Ya llegó.</b>' : 'Puedes verlo moverse en el mapa.'}</p>` : ''}`;
+  }
+  if (D.rol === 'aseguradora') {
+    h = `<h4>🛡️ Centro de siniestros · Aseguradora aliada (demo)</h4>`;
+    if (!S || !S.hitos[1]) h += '<div class="empty">Sin casos nuevos. Los reportes de Aegis aparecen aquí en el instante en que el conductor o el sistema los envía.</div>';
+    else h += `<div class="panel" style="border-color:var(--bad)"><div style="display:flex;justify-content:space-between;gap:8px"><b>🚨 SIN-2026-0481</b><span class="pill bad">Nuevo</span></div>
+      <div class="ficha" style="margin-top:8px">
+        <div><span>Tipo</span><b>Choque (impacto detectado)</b></div>
+        <div><span>Ubicación</span><b>Calle 80 con Av. Boyacá</b></div>
+        <div><span>Localidad</span><b>Engativá, Bogotá</b></div>
+        <div><span>Coordenadas</span><b>${C_INC[0].toFixed(5)}, ${C_INC[1].toFixed(5)}</b></div>
+        <div><span>Vehículo</span><b>🏍️ Yamaha NMAX · ABC12D</b></div>
+        <div><span>Conductor</span><b>Andrés R.</b></div>
+        <div><span>Póliza</span><b>Micro-seguro mensual · vigente</b></div>
+        <div><span>Velocidad previa</span><b>${S.vel} km/h</b></div>
+        <div><span>Hora del impacto</span><b>${S.hitos[0]}</b></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn btn-ghost btn-sm" onclick="map&&map.flyTo(C_INC,16)">📍 Ver en el mapa</button>${D.paso < 4 ? '<button class="btn btn-primary btn-sm" onclick="demoPaso(4)">Asignar ajustador y grúa</button>' : ''}</div>
+      ${tlHTML()}</div>`;
+  }
+  if (D.rol === 'taller') {
+    h = `<h4>🔧 Taller aliado · Fontibón (demo)</h4>`;
+    if (!D.cita && !(S && S.hitos[6])) h += '<div class="empty">Sin solicitudes. Las citas que agenda el asistente o el conductor llegan aquí con el diagnóstico del OBD2.</div>';
+    if (D.cita) h += `<div class="panel" style="border-color:var(--warn);margin-bottom:10px"><b>📅 Nueva cita · ${D.cita.hora}</b><div class="ficha" style="margin-top:6px"><div><span>Vehículo</span><b>🚚 Chevrolet NHR · TSK901</b></div><div><span>Diagnóstico OBD2</span><b>P0217 · sobrecalentamiento</b></div><div><span>Sugerido</span><b>Revisar refrigerante, termostato y ventilador</b></div><div><span>Origen</span><b>Asistente Aegis (automático)</b></div></div></div>`;
+    if (S && S.hitos[6]) h += `<div class="panel" style="border-color:var(--blue)"><b>🛠️ Ingreso por siniestro</b><p class="note">Yamaha NMAX ABC12D llega en grúa con el caso SIN-2026-0481. La aseguradora autoriza el peritaje.</p></div>`;
+  }
+  if (suave && el.dataset.h === h) return;
+  el.dataset.h = h; el.innerHTML = h; el.scrollTop = sc;
+}
+function verVeh(id){ const v = D.flota.find(x => x.id === id); if (map && v.mk) { map.flyTo(v.mk.getLatLng(), 15, { duration:.8 }); v.mk.openPopup(); } }
+document.querySelectorAll('.roles button').forEach(b => b.addEventListener('click', () => { D.rol = b.dataset.rol; renderRol(); }));
+
+/* ---------- pestañas ---------- */
+const TABS = ['inicio','demo','garaje','analisis','servicios','tienda','seguros','energia','planes','siniestro'];
+function tabDe(id){ const el = document.getElementById(id); return el ? el.closest('[data-tab]')?.dataset.tab : null; }
+function irTab(t, ancla){
+  if (!TABS.includes(t)) t = 'inicio';
+  document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('show', el.dataset.tab === t));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.go === t));
+  const btn = document.querySelector(`#tabs button[data-go="${t}"]`); if (btn) btn.scrollIntoView({block:'nearest', inline:'center'});
+  if (history.replaceState) history.replaceState(null, '', '#' + (ancla || t));
+  window.scrollTo({top:0});
+  if (t === 'analisis') analizar(true);
+  if (t === 'demo') demoInit();
+}
+document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => irTab(b.dataset.go)));
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute('href').slice(1); if (!id) return;
+  const t = TABS.includes(id) && !document.getElementById(id) ? id : (tabDe(id) || (TABS.includes(id) ? id : null));
+  if (!t) return;
+  e.preventDefault(); irTab(t);
+  if (id !== t) { const el = document.getElementById(id); if (el) setTimeout(() => el.scrollIntoView({behavior:'smooth'}), 30); }
+});
+
+/* ---------- análisis automático ---------- */
+const NIVEL_TXT = s => s >= 80 ? ['buen estado','var(--ok)'] : s >= 50 ? ['estado regular','var(--warn)'] : ['estado crítico','var(--bad)'];
+function addDias(n){ const d = new Date(HOY); d.setDate(d.getDate() + Math.round(n)); return iso(d); }
+
+function predecir(v){
+  // ritmo de uso estimado a partir del último cambio de aceite o de llantas
+  const r = REGLAS[v.tipo], km = +v.km || 0, out = { ritmo:null, aceite:null, llantas:null };
+  const base = [[v.aceiteFecha, v.aceiteKm],[v.llantasFecha, v.llantasKm]].find(([f,k]) => f && k !== '' && k != null && -dias(f) > 7 && km > +k);
+  if (base) out.ritmo = (km - +base[1]) / (-dias(base[0]));
+  if (r.aceiteKm && v.aceiteFecha) {
+    const porTiempo = dias(v.aceiteFecha) + r.aceiteMeses * 30.4;
+    let porKm = null;
+    if (out.ritmo && v.aceiteKm) porKm = (+v.aceiteKm + r.aceiteKm - km) / out.ritmo;
+    const d = porKm == null ? porTiempo : Math.min(porTiempo, porKm);
+    out.aceite = { dias: Math.round(d), fecha: addDias(d), motivo: porKm != null && porKm < porTiempo ? 'kilometraje' : 'tiempo' };
+  }
+  if (v.llantasFecha || v.llantasKm) {
+    const porTiempo = v.llantasFecha ? dias(v.llantasFecha) + r.llantasAnios * 365 : null;
+    const porKm = out.ritmo && v.llantasKm !== '' ? (+v.llantasKm + r.llantasKm - km) / out.ritmo : null;
+    const c = [porTiempo, porKm].filter(x => x != null);
+    if (c.length) { const d = Math.min(...c); out.llantas = { dias: Math.round(d), fecha: addDias(d) }; }
+  }
+  return out;
+}
+
+function eventos(){
+  const ev = [];
+  state.vehiculos.forEach(v => {
+    const n = `${ICON[v.tipo]} ${v.nombre}`;
+    if (v.soat) ev.push({ d: dias(v.soat), f: v.soat, que: 'Vence el SOAT', v: n, tipo: 'doc' });
+    if (v.rtm) ev.push({ d: dias(v.rtm), f: v.rtm, que: 'Vence la técnico-mecánica', v: n, tipo: 'doc' });
+    if (v.poliza === 'si' && v.polizaFecha) ev.push({ d: dias(v.polizaFecha), f: v.polizaFecha, que: 'Vence la póliza todo riesgo', v: n, tipo: 'doc' });
+    const p = predecir(v);
+    if (p.aceite) ev.push({ d: p.aceite.dias, f: p.aceite.fecha, que: 'Cambio de aceite (estimado)', v: n, tipo: 'pred' });
+    if (p.llantas) ev.push({ d: p.llantas.dias, f: p.llantas.fecha, que: 'Cambio de llantas (estimado)', v: n, tipo: 'pred' });
+  });
+  return ev.sort((a, b) => a.d - b.d);
+}
+
+function analizar(animar){
+  const out = document.getElementById('anOut'); if (!out) return;
+  if (!state.vehiculos.length) {
+    out.innerHTML = '<div class="empty">No hay vehículos para analizar. <a href="#garaje" style="color:var(--accent)">Agrega uno en Mi garaje</a> o <a href="#" onclick="cargarEjemplo();analizar(true);return false" style="color:var(--accent)">carga los de ejemplo</a>.</div>';
+    return;
+  }
+  if (animar) {
+    out.innerHTML = `<div class="panel scan"><div class="spin"></div><span>Analizando ${state.vehiculos.length} vehículo${state.vehiculos.length > 1 ? 's' : ''}: documentos, mantenimiento, ritmo de uso y riesgos…</span></div>`;
+    clearTimeout(analizar._t); analizar._t = setTimeout(() => analizar(false), 900); return;
+  }
+  const flota = state.vehiculos.length > 1;
+  const data = state.vehiculos.map(v => ({ v, e: evaluar(v), p: predecir(v) }));
+  const prom = Math.round(data.reduce((s, x) => s + x.e.score, 0) / data.length);
+  const [nivel, col] = NIVEL_TXT(prom);
+  const criticos = data.filter(x => x.e.peor === 'bad'), atencion = data.filter(x => x.e.peor === 'warn');
+  const sinPapeles = data.filter(x => x.e.items.some(i => (i.nombre === 'SOAT' || i.nombre === 'Técnico-mecánica') && i.nivel === 'bad'));
+  const peor = [...data].sort((a, b) => a.e.score - b.e.score)[0];
+
+  // veredicto
+  let ver = flota
+    ? `Tu flota de <strong>${data.length} vehículos</strong> está en <strong style="color:${col}">${nivel}</strong>, con un puntaje promedio de <strong>${prom}/100</strong>. `
+    : `Tu <strong>${esc(peor.v.nombre)}</strong> está en <strong style="color:${col}">${nivel}</strong>, con <strong>${prom}/100</strong>. `;
+  if (criticos.length) ver += flota
+    ? `<strong>${criticos.length}</strong> ${criticos.length > 1 ? 'vehículos requieren' : 'vehículo requiere'} acción inmediata y ${atencion.length ? `<strong>${atencion.length}</strong> necesita${atencion.length > 1 ? 'n' : ''} atención pronto. ` : 'el resto está al día. '}`
+    : 'Hay asuntos urgentes que resolver antes de seguir circulando con tranquilidad. ';
+  else if (atencion.length) ver += 'No hay nada vencido, pero hay vencimientos o cambios cerca. ';
+  else ver += 'Todo está al día. ';
+  if (sinPapeles.length) ver += `<br><span style="color:var(--bad)">⚠️ ${sinPapeles.map(x => esc(x.v.nombre)).join(', ')} ${sinPapeles.length > 1 ? 'tienen' : 'tiene'} documentos obligatorios vencidos: <strong>no deberí${sinPapeles.length > 1 ? 'an' : 'a'} circular</strong> hasta renovarlos.</span>`;
+  else if (flota && peor.e.score < 80) ver += `<br>El vehículo que más atención necesita es el <strong>${esc(peor.v.nombre)}</strong> (${peor.e.score}/100).`;
+
+  // prioridades
+  const pr = [];
+  data.forEach(x => x.e.consejos.forEach(c => pr.push({ ...c, v: x.v })));
+  const ord = { bad: 0, warn: 1, info: 2 };
+  pr.sort((a, b) => ord[a.nivel] - ord[b.nivel]);
+  const prioHTML = pr.length ? pr.slice(0, 7).map((c, i) => `<div class="p" style="border-left-color:${COLOR[c.nivel]}"><span class="num">${i + 1}</span><div><b>${ICON[c.v.tipo]} ${esc(c.v.nombre)}</b><span>${c.txt}</span></div></div>`).join('')
+    : '<div class="empty" style="padding:18px">Sin acciones pendientes. 🎉</div>';
+
+  // próximos 90 días
+  const ev = eventos().filter(e => e.d <= 90);
+  const tlHTML = ev.length ? ev.map(e => {
+    const pill = e.d < 0 ? `<span class="pill bad">Vencido</span>` : e.d <= 30 ? `<span class="pill warn">${e.d === 0 ? 'Hoy' : 'En ' + e.d + ' d'}</span>` : `<span class="pill ${e.tipo === 'pred' ? 'info' : 'ok'}">En ${e.d} d</span>`;
+    return `<div><small>${fmt(e.f)}</small><span><b>${e.que}</b><br><small>${esc(e.v)}</small></span>${pill}</div>`;
+  }).join('') : '<div class="empty" style="padding:18px">Nada programado en los próximos 90 días.</div>';
+
+  // informe por vehículo
+  const vHTML = data.map(({ v, e, p }) => {
+    const [nv, cv] = NIVEL_TXT(e.score);
+    const malos = e.items.filter(i => i.nivel === 'bad').map(i => i.nombre), regulares = e.items.filter(i => i.nivel === 'warn').map(i => i.nombre);
+    let t = `Está en <strong style="color:${cv}">${nv}</strong>. `;
+    if (malos.length) t += `Urgente: <strong>${malos.join(', ')}</strong>. `;
+    if (regulares.length) t += `Para revisar pronto: ${regulares.join(', ')}. `;
+    if (!malos.length && !regulares.length) t += 'Documentos y mantenimiento al día. ';
+    let pred = '';
+    if (p.ritmo) pred += `Ritmo de uso estimado: <strong>~${Math.round(p.ritmo * 30).toLocaleString('es-CO')} km/mes</strong>. `;
+    if (p.aceite) pred += p.aceite.dias < 0 ? `El cambio de aceite debió hacerse hace ${-p.aceite.dias} días. ` : `Próximo cambio de aceite hacia el <strong>${fmt(p.aceite.fecha)}</strong> (por ${p.aceite.motivo}). `;
+    if (p.llantas) pred += p.llantas.dias < 0 ? 'Las llantas ya cumplieron su vida útil estimada. ' : `Cambio de llantas estimado hacia <strong>${fmt(p.llantas.fecha)}</strong>. `;
+    const riesgo = malos.some(m => ['Llantas', 'SOAT', 'Técnico-mecánica'].includes(m)) ? '<span class="pill bad">Riesgo alto para circular</span>' : malos.length ? '<span class="pill warn">Riesgo medio</span>' : '<span class="pill ok">Riesgo bajo</span>';
+    return `<div class="vrep"><h4><span>${ICON[v.tipo]} ${esc(v.nombre)}${v.placa ? ' · ' + esc(v.placa.toUpperCase()) : ''}</span>${riesgo}</h4>
+      <div class="bar"><i style="width:${e.score}%;background:${cv}"></i></div><small style="color:var(--muted)">${e.score}/100</small>
+      <p>${t}</p>${pred ? `<p>📈 ${pred}</p>` : ''}</div>`;
+  }).join('');
+
+  // tabla de flota
+  const tabla = flota ? `<div class="panel" style="margin-top:22px;overflow-x:auto"><h3 style="font-size:1rem;margin-bottom:10px">📊 Vista de flota</h3>
+    <table class="fleet"><tr><th>Vehículo</th><th>Puntaje</th><th>Estado</th><th>Acción más urgente</th></tr>
+    ${[...data].sort((a, b) => a.e.score - b.e.score).map(({ v, e }) => {
+      const c = e.consejos[0]; const st = e.peor === 'bad' ? '<span class="pill bad">En riesgo</span>' : e.peor === 'warn' ? '<span class="pill warn">Atención</span>' : '<span class="pill ok">Al día</span>';
+      return `<tr><td>${ICON[v.tipo]} ${esc(v.nombre)}<br><small style="color:var(--muted)">${(+v.km || 0).toLocaleString('es-CO')} km</small></td><td><b style="color:${NIVEL_TXT(e.score)[1]}">${e.score}</b></td><td>${st}</td><td style="color:var(--muted)">${c ? c.txt : 'Ninguna'}</td></tr>`;
+    }).join('')}</table></div>` : '';
+
+  const ang = Math.round(prom * 3.6);
+  out.innerHTML = `
+    <div class="panel an-top">
+      <div class="gauge" style="background:conic-gradient(${col} ${ang}deg, var(--line) ${ang}deg)"><div class="gauge-in"><b style="color:${col}">${prom}</b><span>${flota ? 'Salud de la flota' : 'Salud del vehículo'}</span></div></div>
+      <div><h3 style="font-size:1.1rem;margin-bottom:10px">🤖 Diagnóstico del asistente Aegis</h3><p class="verdict" style="color:var(--muted)">${ver}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="pill ok">${data.filter(x => x.e.peor === 'ok').length} al día</span><span class="pill warn">${atencion.length} con atención</span><span class="pill bad">${criticos.length} en riesgo</span></div></div>
+    </div>
+    <div class="an-grid">
+      <div class="panel"><h3 style="font-size:1rem;margin-bottom:12px">🎯 Qué hacer primero</h3><div class="prio">${prioHTML}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn btn-primary btn-sm" href="#servicios">📅 Agendar servicios</a><a class="btn btn-ghost btn-sm" href="#seguros">🛡️ Renovar o cotizar seguros</a></div></div>
+      <div class="panel"><h3 style="font-size:1rem;margin-bottom:12px">🗓️ Próximos 90 días</h3><div class="tl">${tlHTML}</div></div>
+    </div>
+    ${tabla}
+    <div class="panel" style="margin-top:22px"><h3 style="font-size:1rem;margin-bottom:12px">🔎 Informe por vehículo</h3>${vHTML}</div>`;
+}
+
+function actualizarBadge(){
+  const b = document.getElementById('tabBadge'); if (!b) return;
+  const n = state.vehiculos.filter(v => evaluar(v).peor === 'bad').length;
+  b.textContent = n; b.style.display = n ? '' : 'none';
+}
+const _render = render;
+render = function(){ _render(); actualizarBadge(); if (document.querySelector('[data-tab="analisis"].show')) analizar(false); };
+
+renderBiz(); renderBT(); renderTienda();
+render();
+document.getElementById('fTipo').dispatchEvent(new Event('change'));
+(function(){ const h = location.hash.slice(1); const t = TABS.includes(h) ? h : (tabDe(h) || 'inicio'); irTab(t); if (h && h !== t) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } })();
+</script>
+</body>
+</html>
