@@ -217,6 +217,7 @@
   .tlx time{margin-left:auto;font-size:.75rem}
   .countdown{font-family:Sora;font-size:2.2rem;color:var(--bad);text-align:center;margin:8px 0}
   .leaflet-container{font-family:Inter,sans-serif}
+  .tiles-dark{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6)}
   .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)}
   .leaflet-popup-content{font-size:.82rem;margin:10px 12px}
   @media (max-width:980px){.live{grid-template-columns:1fr}#mapa{height:380px}.rp{height:auto;max-height:520px}}
@@ -1064,7 +1065,7 @@ async function demoInit(){
   const ok = await cargarLeaflet();
   if (ok && !map) {
     map = L.map('mapa', { zoomControl:true, attributionControl:true }).setView([4.665, -74.09], 12);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom:19, attribution:'© OpenStreetMap · © CARTO' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, className:'tiles-dark', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
   } else if (!ok) document.getElementById('mapa').innerHTML = '<div class="empty" style="margin:20px">No se pudo cargar el mapa (sin conexión). El resto de la demo funciona.</div>';
   if (map) D.flota.forEach(v => { v.mk = L.marker(lerp(v.ruta, v.t), { icon: icono(v.ic, v.col) }).addTo(map).bindPopup(''); });
   clearInterval(LOOP); LOOP = setInterval(tick, 500);
@@ -1213,6 +1214,7 @@ function irTab(t, ancla){
   if (t === 'demo') demoInit();
 }
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => irTab(b.dataset.go)));
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); const t = TABS.includes(h) ? h : tabDe(h); if (t && !document.querySelector(`[data-tab="${t}"].show`)) irTab(t); });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const id = a.getAttribute('href').slice(1); if (!id) return;
