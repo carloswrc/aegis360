@@ -247,6 +247,37 @@
   .qty button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
   .modal{position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
   .modal.show{display:flex}
+  .vficha .box{width:min(820px,100%)}
+  .fx-fotos{display:grid;gap:8px;grid-template-columns:2fr 1fr;margin-top:12px}
+  .fx-main{aspect-ratio:4/3;border-radius:14px;background:var(--bg);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:3rem}
+  .fx-main img{width:100%;height:100%;object-fit:cover}
+  .fx-thumbs{display:grid;gap:8px;grid-template-columns:1fr 1fr;align-content:start}
+  .fx-th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--bg)}
+  .fx-th img{width:100%;height:100%;object-fit:cover}
+  .fx-th button{position:absolute;top:4px;right:4px;border:none;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font-size:.7rem;padding:2px 6px;cursor:pointer}
+  .fx-add{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:10px;border:1px dashed var(--accent);color:var(--accent);cursor:pointer;font-size:.8rem;text-align:center;margin:0}
+  .fx-add input{display:none}
+  .fx-dat{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin-top:12px}
+  .chk{display:grid;gap:6px;margin-top:8px}
+  .chk .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.84rem}
+  .chk .it small{display:block;color:var(--muted);font-size:.74rem}
+  .chk .it input{width:auto}
+  .chk-sum{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.85rem;color:var(--muted)}
+  .chk-sum .bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+  .chk-sum .bar i{display:block;height:100%;background:var(--ok)}
+  .share{display:grid;gap:8px;grid-template-columns:repeat(4,1fr);margin-top:12px}
+  .share .wa{background:#16a34a;color:#fff}
+  .veh-foto{width:64px;height:48px;border-radius:8px;object-fit:cover;border:1px solid var(--line);margin-right:10px;flex-shrink:0}
+  .vthumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .vthumbs img{width:56px;height:42px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+  @media (max-width:700px){.fx-dat{grid-template-columns:1fr 1fr}.share{grid-template-columns:1fr 1fr}.fx-fotos{grid-template-columns:1fr}}
+  @media print{
+    body.print-ficha > *:not(#fichaModal){display:none!important}
+    body.print-ficha #fichaModal{position:static;display:block;background:#fff;padding:0}
+    body.print-ficha #fichaModal .box{max-height:none;overflow:visible;border:none;background:#fff;color:#111;width:100%}
+    body.print-ficha .no-print{display:none!important}
+    body.print-ficha .chk .it,body.print-ficha .fx-main,body.print-ficha .fx-th,body.print-ficha input,body.print-ficha select,body.print-ficha textarea{background:#fff!important;color:#111!important;border-color:#ccc!important}
+  }
   .bill{display:grid;gap:20px;grid-template-columns:340px 1fr;margin-bottom:26px;align-items:start}
   .acard{position:relative;border-radius:18px;padding:20px;aspect-ratio:1.586;color:#fff;overflow:hidden;
     background:radial-gradient(120% 140% at 100% 0%,#ff7a1a 0%,#c2410c 32%,#1e293b 70%,#0b1220 100%);box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:space-between}
@@ -455,6 +486,14 @@
           <div><label>Kilometraje actual</label><input id="fKm" type="number" min="0" placeholder="45000"></div>
           <div id="wrapConductor" style="display:none"><label>Conductor asignado</label><input id="fConductor" placeholder="Nombre del conductor" maxlength="60"></div>
         </div>
+        <div class="fsec">Ficha técnica y fotos (opcional)</div>
+        <div class="fgrid">
+          <div><label>Año modelo</label><input id="fAnio" type="number" min="1950" max="2030" placeholder="2020"></div>
+          <div><label>Color</label><input id="fColor" maxlength="30" placeholder="Gris"></div>
+          <div><label>Propietario según la licencia de tránsito</label><select id="fProp"><option value="yo">Yo (titular de la cuenta)</option><option value="otro">Otra persona o empresa</option></select></div>
+          <div><label>Fotos (hasta 4)</label><input id="fFotos" type="file" accept="image/*" multiple></div>
+        </div>
+        <div class="vthumbs" id="fFotosPrev"></div>
         <div class="fsec">Mantenimiento</div>
         <div class="fgrid">
           <div id="wrapAceite"><label>Último cambio de aceite</label><input id="fAceiteFecha" type="date"></div>
@@ -768,6 +807,7 @@
 
 <div class="toast" id="toast"></div>
 <div class="modal" id="payModal"><div class="box" id="payBox"></div></div>
+<div class="modal vficha" id="fichaModal"><div class="box" id="fichaBox"></div></div>
 <div class="modal" id="cuentaModal"><div class="box" id="cuentaBox" style="width:min(560px,100%)"></div></div>
 
 <script>
@@ -776,7 +816,7 @@ const KEY = 'aegis360_demo_v1';
 let state = { vehiculos: [], citas: [], tanqueos: [] };
 /* la billetera se crea al primer uso con billetera() */
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.vehiculos) state = s; } catch (e) {}
-function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch (e) { if (typeof toast === 'function') toast('⚠️ No hay espacio en este navegador: quita algunas fotos'); return false; } }
 
 /* ---------- utilidades ---------- */
 const HOY = new Date(); HOY.setHours(0,0,0,0);
@@ -855,6 +895,14 @@ function evaluar(v){
     else if (meses >= r.mantMeses*.8) add('Mantenimiento','warn',`Hace ${mes(Math.floor(meses))}`,'Se acerca tu <strong>mantenimiento preventivo</strong>.');
     else add('Mantenimiento','ok',meses<1?'Este mes':`Hace ${mes(Math.floor(meses))}`);
   }
+  // Comparendos (SIMIT)
+  if (v.placa && !['bici','scooter'].includes(v.tipo)) {
+    const sm = v.simit;
+    if (!sm) add('Comparendos (SIMIT)','warn','Sin consultar', `Consulta en <strong>SIMIT</strong> si ${esc(v.placa)} tiene comparendos pendientes y registra el resultado.`);
+    else if (sm.estado === 'con') add('Comparendos (SIMIT)','bad',`${sm.cantidad} pendiente${sm.cantidad>1?'s':''}${sm.valor ? ' · ' + cop(sm.valor) : ''}${sm.ejemplo ? ' (ejemplo)' : ''}`, `Tienes <strong>comparendos pendientes en SIMIT</strong>. Págalos o revisa si aplica descuento o curso; si no reconoces alguno, consulta con el organismo de tránsito que lo impuso.`);
+    else if (dias(sm.fecha) < -SIMIT_VIGENCIA) add('Comparendos (SIMIT)','warn',`Consultado hace ${-dias(sm.fecha)} días`, 'Actualiza tu consulta en <strong>SIMIT</strong>: han pasado más de 30 días.');
+    else add('Comparendos (SIMIT)','ok',`Sin comparendos · ${fmt(sm.fecha)}${sm.ejemplo ? ' (ejemplo)' : ''}`);
+  }
   if (v.tipo==='scooter' || v.tipo==='electrico') add('Batería','info','Revisión recomendada en cada mantenimiento', null);
   if (v.tipo==='bici') add('Cadena y frenos','info','Revisar y lubricar en cada mantenimiento', 'Mantén la <strong>cadena lubricada y los frenos ajustados</strong>: agenda en un taller de bicicletas aliado.');
 
@@ -879,7 +927,7 @@ function render(){
     const estado = e.peor==='bad'?'<span class="pill bad">En riesgo</span>':e.peor==='warn'?'<span class="pill warn">Atención</span>':'<span class="pill ok">Al día</span>';
     return `<div class="veh">
       <div class="veh-h">
-        <div><h4>${ICON[v.tipo]} ${esc(v.nombre)} ${estado}</h4><small>${TIPO[v.tipo]}${v.placa?' · '+esc(v.placa.toUpperCase()):''} · ${(+v.km||0).toLocaleString('es-CO')} km${v.conductor?' · 👤 '+esc(v.conductor):''}</small></div>
+        <div style="display:flex;align-items:center">${v.fotos && v.fotos.length ? `<img class="veh-foto" src="${v.fotos[0]}" alt="">` : ''}<div><h4>${ICON[v.tipo]} ${esc(v.nombre)} ${estado}</h4><small>${TIPO[v.tipo]}${v.placa?' · '+esc(v.placa.toUpperCase()):''} · ${(+v.km||0).toLocaleString('es-CO')} km${v.conductor?' · 👤 '+esc(v.conductor):''}</small></div></div>
         <div class="score" style="border-color:${col};color:${col}">${e.score}</div>
       </div>
       <div class="items">${e.items.map(i=>`<div class="item"><span class="dot" style="background:${COLOR[i.nivel]}"></span><div><b>${i.nombre}</b><span>${i.detalle}</span></div></div>`).join('')}</div>
@@ -887,6 +935,8 @@ function render(){
       <div class="veh-actions">
         <a class="btn btn-ghost btn-sm" href="#servicios" onclick="preSel(${idx})">📅 Agendar servicio</a>
         <a class="btn btn-ghost btn-sm" href="#seguros" onclick="preSel(${idx})">🛡️ Cotizar seguro</a>
+        <button class="btn btn-primary btn-sm" onclick="abrirFicha(${idx})">🧾 Ficha técnica / vender</button>
+        ${v.placa && !['bici','scooter'].includes(v.tipo) ? `<button class="btn btn-ghost btn-sm" onclick="abrirSimit(${idx})">🚦 SIMIT</button>` : ''}
         <button class="btn btn-ghost btn-sm" onclick="actualizarKm(${idx})">✏️ Actualizar km</button>
         <button class="btn btn-ghost btn-sm" onclick="quitar(${idx})">🗑️ Quitar</button>
       </div>
@@ -912,7 +962,8 @@ document.getElementById('fTipo').addEventListener('change', e => {
   document.getElementById('wrapAceiteKm').style.display = sinAceite ? 'none':'';
 });
 function leerVehiculo(){
-  return { tipo:g('fTipo'), nombre:g('fNombre').trim(), placa:g('fPlaca').trim(), km:g('fKm'), conductor:g('fConductor').trim(),
+  return { tipo:g('fTipo'), nombre:g('fNombre').trim(), placa:g('fPlaca').trim().toUpperCase(), km:g('fKm'), conductor:g('fConductor').trim(),
+    anio:g('fAnio'), color:g('fColor').trim(), prop:g('fProp'), fotos:[...fotosPend],
     aceiteFecha:g('fAceiteFecha'), aceiteKm:g('fAceiteKm'), llantasFecha:g('fLlantasFecha'), llantasKm:g('fLlantasKm'),
     mantFecha:g('fMantFecha'), soat:g('fSoat'), rtm:g('fRtm'), poliza:g('fPoliza'), polizaFecha:g('fPolizaFecha') };
 }
@@ -922,6 +973,7 @@ function agregarVehiculo(v){
   state = { ...state, vehiculos: [...state.vehiculos, v] };
   guardar(); render();
   const f = document.getElementById('vehForm'); f.reset(); document.getElementById('fTipo').dispatchEvent(new Event('change'));
+  fotosPend = []; document.getElementById('fFotosPrev').innerHTML = '';
   toast('✅ Vehículo agregado a tu garaje');
   return true;
 }
@@ -931,9 +983,9 @@ function actualizarKm(i){ const n = prompt('Kilometraje actual de ' + state.vehi
 function borrarTodo(){ state = { ...state, vehiculos:[], citas:[] }; guardar(); render(); }
 function cargarEjemplo(){
   state.vehiculos = [
-    { tipo:'carro', nombre:'Mazda 2 2020', placa:'KTR482', km:'48200', aceiteFecha:sumar(-200), aceiteKm:'42500', llantasFecha:sumar(-900), llantasKm:'18000', mantFecha:sumar(-300), soat:sumar(18), rtm:sumar(140), poliza:'si', polizaFecha:sumar(95) },
+    { tipo:'carro', nombre:'Mazda 2 2020', placa:'KTR482', anio:'2020', color:'Gris', cc:'1500', trans:'Automática', comb:'Gasolina', serv:'Particular', ciudad:'Bogotá', prop:'yo', simit:{ estado:'sin', cantidad:0, valor:0, fecha:sumar(-5), ejemplo:true }, km:'48200', aceiteFecha:sumar(-200), aceiteKm:'42500', llantasFecha:sumar(-900), llantasKm:'18000', mantFecha:sumar(-300), soat:sumar(18), rtm:sumar(140), poliza:'si', polizaFecha:sumar(95) },
     { tipo:'moto', nombre:'Yamaha NMAX 155', placa:'ABC12D', km:'21400', aceiteFecha:sumar(-45), aceiteKm:'20100', llantasFecha:sumar(-500), llantasKm:'9000', mantFecha:sumar(-120), soat:sumar(-6), rtm:sumar(60), poliza:'no', polizaFecha:'' },
-    { tipo:'moto', nombre:'BMW F 850 GS 2024', placa:'KLM85G', km:'12850', aceiteFecha:sumar(-50), aceiteKm:'12100', llantasFecha:sumar(-420), llantasKm:'1200', mantFecha:sumar(-50), soat:sumar(210), rtm:'', poliza:'si', polizaFecha:sumar(210) },
+    { tipo:'moto', nombre:'BMW F 850 GS 2024', placa:'KLM85G', anio:'2024', color:'Blanco', cc:'853', trans:'Manual', comb:'Gasolina', serv:'Particular', ciudad:'Bogotá', prop:'yo', simit:{ estado:'con', cantidad:1, valor:0, fecha:sumar(-2), ejemplo:true }, km:'12850', aceiteFecha:sumar(-50), aceiteKm:'12100', llantasFecha:sumar(-420), llantasKm:'1200', mantFecha:sumar(-50), soat:sumar(210), rtm:'', poliza:'si', polizaFecha:sumar(210) },
     { tipo:'scooter', nombre:'Xiaomi Scooter 4 Pro', placa:'', km:'2100', aceiteFecha:'', aceiteKm:'', llantasFecha:sumar(-300), llantasKm:'0', mantFecha:sumar(-60), soat:'', rtm:'', poliza:'no', polizaFecha:'' },
     { tipo:'bici', nombre:'Trek Marlin 7 (MTB)', placa:'', km:'3400', aceiteFecha:'', aceiteKm:'', llantasFecha:sumar(-700), llantasKm:'200', mantFecha:sumar(-210), soat:'', rtm:'', poliza:'no', polizaFecha:'' }
   ];
@@ -1975,6 +2027,205 @@ function aprobar(est, t){
   toast('✅ Pago aprobado con Tarjeta Aegis');
 }
 
+/* ---------- fotos, SIMIT, checklist y ficha técnica ---------- */
+const FOTOS_MAX = 4, FOTO_PX = 1024, FOTO_CALIDAD = 0.72, SIMIT_VIGENCIA = 30;
+const SIMIT_URL = 'https://www.fcm.org.co/simit/';
+const RUNT_URL = 'https://www.runt.gov.co/';
+let fotosPend = [];
+
+function comprimirFoto(file){
+  return new Promise((res, rej) => {
+    if (!file.type.startsWith('image/')) return rej(new Error('No es una imagen'));
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, FOTO_PX / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', FOTO_CALIDAD));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('No se pudo leer la imagen')); };
+    img.src = url;
+  });
+}
+async function leerFotos(files, actuales){
+  const libres = FOTOS_MAX - actuales;
+  if (libres <= 0) { toast(`Máximo ${FOTOS_MAX} fotos por vehículo`); return []; }
+  const lista = [...files].slice(0, libres), out = [];
+  for (const f of lista) { try { out.push(await comprimirFoto(f)); } catch (e) { toast('⚠️ ' + e.message); } }
+  if (files.length > libres) toast(`Solo se agregaron ${libres} foto${libres > 1 ? 's' : ''} (máximo ${FOTOS_MAX})`);
+  return out;
+}
+document.getElementById('fFotos').addEventListener('change', async e => {
+  fotosPend = [...fotosPend, ...(await leerFotos(e.target.files, fotosPend.length))];
+  document.getElementById('fFotosPrev').innerHTML = fotosPend.map(f => `<img src="${f}" alt="">`).join('');
+  e.target.value = '';
+});
+
+function actualizarVeh(i, patch){
+  state = { ...state, vehiculos: state.vehiculos.map((v, k) => k === i ? { ...v, ...patch } : v) };
+  return guardar();
+}
+
+/* --- SIMIT: consulta oficial + registro del resultado (sin inventar datos) --- */
+function abrirSimit(i){
+  const v = state.vehiculos[i], p = state.perfil || {}, sm = v.simit, b = document.getElementById('cuentaBox');
+  const doc = v.prop === 'yo' && p.docNum ? `${DOC_TIPOS[p.docTipo] || 'Documento'} ${esc(p.docNum)}` : (p.tipo === 'flota' && p.nit && v.prop === 'yo' ? 'NIT ' + esc(p.nit) : 'el del propietario que figura en la licencia de tránsito');
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.08rem">🚦 Comparendos en SIMIT · ${esc(v.placa)}</h3><button class="btn btn-ghost btn-sm" type="button" onclick="cerrarCuenta()" aria-label="Cerrar">✕</button></div>
+    <p style="color:var(--muted);margin-top:8px;font-size:.9rem">SIMIT es el sistema nacional de multas de tránsito de la Federación Colombiana de Municipios. Se consulta gratis por <b>placa</b> (${esc(v.placa)}) o por <b>documento</b> (${doc}).</p>
+    <div class="fgrid" style="margin-top:12px">
+      <button class="btn btn-primary" type="button" onclick="window.open(SIMIT_URL,'_blank','noopener')">Abrir consulta oficial en SIMIT ↗</button>
+      <button class="btn btn-ghost" type="button" onclick="copiar('${esc(v.placa)}')">📋 Copiar placa</button>
+    </div>
+    ${sm ? `<div class="row" style="margin-top:12px"><span><b>Último resultado registrado</b><small>${sm.estado === 'con' ? `${sm.cantidad} comparendo(s) pendiente(s)${sm.valor ? ' · ' + cop(sm.valor) : ''}` : 'Sin comparendos'} · ${fmt(sm.fecha)}${sm.ejemplo ? ' · dato de ejemplo' : ''}</small></span><span class="pill ${sm.estado === 'con' ? 'bad' : 'ok'}">${sm.estado === 'con' ? 'Con comparendos' : 'Al día'}</span></div>` : ''}
+    <div class="fsec">Registra lo que te mostró SIMIT</div>
+    <div class="acct-tipos" style="margin-top:6px">
+      <label><input type="radio" name="sEst" value="sin" ${!sm || sm.estado === 'sin' ? 'checked' : ''}>✅ Sin comparendos</label>
+      <label><input type="radio" name="sEst" value="con" ${sm && sm.estado === 'con' ? 'checked' : ''}>⚠️ Con comparendos</label>
+    </div>
+    <div class="fgrid" id="sCon"><div><label>Cantidad</label><input id="sCant" type="number" min="1" value="${sm && sm.cantidad ? sm.cantidad : 1}"></div><div><label>Valor total (COP)</label><input id="sValor" type="number" min="0" step="100" value="${sm && sm.valor ? sm.valor : ''}" placeholder="Lo que indica SIMIT"></div></div>
+    <div class="ferr" id="sErr" role="alert"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:6px" type="button" id="sGo">Guardar resultado de hoy</button>
+    <p class="note">Aegis no inventa resultados: aquí guardas lo que muestra la consulta oficial, y te avisamos cada 30 días para repetirla. Cuando exista backend, la consulta será automática mediante un acuerdo con la Federación Colombiana de Municipios o un proveedor de datos autorizado. Desconfía de mensajes que te pidan pagar comparendos por enlaces de WhatsApp o correo.</p>`;
+  const sync = () => { document.getElementById('sCon').style.display = b.querySelector('input[name=sEst]:checked').value === 'con' ? '' : 'none'; };
+  b.querySelectorAll('input[name=sEst]').forEach(x => x.addEventListener('change', sync)); sync();
+  document.getElementById('sGo').onclick = () => {
+    const estado = b.querySelector('input[name=sEst]:checked').value, cantidad = Math.round(+g('sCant') || 0), valor = Math.round(+g('sValor') || 0);
+    if (estado === 'con' && cantidad < 1) { document.getElementById('sErr').textContent = 'Escribe cuántos comparendos tiene.'; return; }
+    actualizarVeh(i, { simit: { estado, cantidad: estado === 'con' ? cantidad : 0, valor: estado === 'con' ? valor : 0, fecha: iso(new Date()) } });
+    cerrarCuenta(); render(); toast('✅ Resultado de SIMIT guardado');
+  };
+  document.getElementById('cuentaModal').classList.add('show');
+}
+
+function copiar(txt){
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast('📋 Copiado'), () => toast('No se pudo copiar'));
+  else toast('Tu navegador no permite copiar automáticamente');
+}
+
+/* --- checklist de seguridad y documentos (para circular y para vender) --- */
+function checklist(v){
+  const e = evaluar(v), item = n => e.items.find(x => x.nombre === n);
+  const auto = (n, tit, nota) => { const it = item(n); if (!it) return null; return { tit, ok: it.nivel === 'ok', det: it.detalle, nota, auto:true }; };
+  const ck = v.check || {};
+  return [
+    auto('SOAT', 'SOAT vigente', 'Obligatorio para circular y para el traspaso'),
+    !['bici','scooter'].includes(v.tipo) ? (auto('Técnico-mecánica', 'Revisión técnico-mecánica vigente', 'Si aplica según la antigüedad del vehículo') || { tit:'Revisión técnico-mecánica vigente', ok:false, det:'Sin fecha registrada', nota:'Si aplica según la antigüedad del vehículo', auto:true }) : null,
+    auto('Comparendos (SIMIT)', 'Sin comparendos en SIMIT', 'En el traspaso, comprador y vendedor deben estar a paz y salvo de multas'),
+    { tit:'Impuesto vehicular al día', ok:!!ck.impuesto, det:'Se valida en la Secretaría de Hacienda del lugar de matrícula', key:'impuesto' },
+    { tit:'Sin prenda, embargo ni limitaciones', ok:!!ck.sinPrenda, det:'Verifícalo en el certificado de tradición o en el histórico del RUNT', key:'sinPrenda' },
+    { tit:'Licencia de tránsito a nombre del vendedor', ok:!!ck.licencia, det:'El propietario debe coincidir con el RUNT', key:'licencia' },
+    auto('Aceite', 'Cambio de aceite al día', 'Según la referencia general; manda el manual del fabricante'),
+    auto('Llantas', 'Llantas en buen estado', 'Revisa el labrado y la fecha de fabricación'),
+    { tit:'Peritaje reciente', ok:!!ck.peritaje, det:'Recomendado antes de vender o comprar', key:'peritaje' },
+    v.poliza === 'si' ? auto('Póliza todo riesgo', 'Póliza todo riesgo vigente', 'Opcional') : null
+  ].filter(Boolean);
+}
+
+/* --- ficha técnica compartible --- */
+const TRANS = ['Manual','Automática'], COMBS = ['Gasolina','Diésel','Gas natural (GNV)','Híbrido','Eléctrico'], SERVS = ['Particular','Público'];
+let FX = 0;
+
+function abrirFicha(i){
+  FX = i; const v = state.vehiculos[i], vt = v.venta || {}, p = state.perfil || {};
+  const fotos = v.fotos || [];
+  const sel = (id, arr, val) => `<select id="${id}"><option value="">—</option>${arr.map(x => `<option ${x === val ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
+  const lista = checklist(v), okN = lista.filter(x => x.ok).length;
+  document.getElementById('fichaBox').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h3 style="font-size:1.2rem">🧾 Ficha técnica · ${ICON[v.tipo]} ${esc(v.nombre)}</h3><small style="color:var(--muted)">${TIPO[v.tipo]} · ${(+v.km || 0).toLocaleString('es-CO')} km${v.placa ? ' · Placa ' + esc(placaMostrar(v)) : ''}</small></div><button class="btn btn-ghost btn-sm no-print" onclick="cerrarFicha()" aria-label="Cerrar">✕</button></div>
+    <div class="fx-fotos">
+      <div class="fx-main" id="fxMain">${fotos.length ? `<img src="${fotos[0]}" alt="Foto principal de ${esc(v.nombre)}">` : ICON[v.tipo]}</div>
+      <div class="fx-thumbs">${fotos.map((f, k) => `<div class="fx-th" onclick="document.getElementById('fxMain').innerHTML='<img src=&quot;'+this.querySelector('img').src+'&quot; alt=&quot;&quot;>'"><img src="${f}" alt="Foto ${k + 1}"><button class="no-print" onclick="event.stopPropagation();quitarFoto(${k})" aria-label="Quitar foto">✕</button></div>`).join('')}
+        ${fotos.length < FOTOS_MAX ? `<label class="fx-add no-print">➕ Agregar fotos<input type="file" accept="image/*" multiple onchange="agregarFotos(this.files)"></label>` : ''}</div>
+    </div>
+    <div class="fsec">Datos del vehículo</div>
+    <div class="fx-dat">
+      <div><label>Año modelo</label><input id="xAnio" type="number" min="1950" max="2030" value="${esc(v.anio)}"></div>
+      <div><label>Color</label><input id="xColor" maxlength="30" value="${esc(v.color)}"></div>
+      <div><label>Cilindraje (cc)</label><input id="xCc" type="number" min="0" value="${esc(v.cc)}"></div>
+      <div><label>Kilometraje</label><input id="xKm" type="number" min="0" value="${esc(v.km)}"></div>
+      <div><label>Transmisión</label>${sel('xTrans', TRANS, v.trans)}</div>
+      <div><label>Combustible</label>${sel('xComb', COMBS, v.comb)}</div>
+      <div><label>Servicio</label>${sel('xServ', SERVS, v.serv)}</div>
+      <div><label>Ciudad de matrícula</label><input id="xCiudad" maxlength="40" value="${esc(v.ciudad)}"></div>
+    </div>
+    <div class="fsec">Checklist de seguridad y documentos</div>
+    <div class="chk-sum"><span>${okN} de ${lista.length} verificados</span><div class="bar"><i style="width:${Math.round(okN / lista.length * 100)}%"></i></div></div>
+    <div class="chk">${lista.map(x => `<div class="it"><span>${x.ok ? '✅' : x.auto ? '⚠️' : '⬜'} ${esc(x.tit)}<small>${esc(x.det || '')}${x.nota ? ' · ' + esc(x.nota) : ''}</small></span>${x.key ? `<label class="no-print" style="display:flex;gap:6px;align-items:center;margin:0;color:var(--muted);font-size:.78rem"><input type="checkbox" data-ck="${x.key}" ${x.ok ? 'checked' : ''}> Verificado</label>` : x.tit.includes('SIMIT') && !x.ok ? `<button class="btn btn-ghost btn-sm no-print" onclick="cerrarFicha();abrirSimit(${i})">Consultar</button>` : ''}</div>`).join('')}</div>
+    <div class="fsec">Para vender u ofrecer</div>
+    <div class="fgrid">
+      <div><label>Precio de venta (COP)</label><input id="xPrecio" type="number" min="0" step="100000" value="${esc(vt.precio)}" placeholder="Opcional"></div>
+      <div><label>Placa en la ficha</label><select id="xPlaca"><option value="parcial" ${vt.placa !== 'completa' ? 'selected' : ''}>Ocultar parte (${esc(enmascarar(v.placa))})</option><option value="completa" ${vt.placa === 'completa' ? 'selected' : ''}>Mostrar completa (${esc(v.placa || '—')})</option></select></div>
+    </div>
+    <label style="margin-top:12px">Descripción</label><textarea id="xDesc" maxlength="400" rows="3" style="width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit" placeholder="Único dueño, mantenimientos en concesionario, detalles…">${esc(vt.desc)}</textarea>
+    <p class="note">Contacto en la ficha: ${p.nombre && !p.ejemplo ? esc(p.nombre) + (p.celular ? ' · ' + esc(p.celular) : '') + ' · ' + esc(p.correo) : 'crea tu cuenta para incluir tu contacto'}.</p>
+    <div class="share no-print">
+      <button class="btn wa" onclick="compartirFicha('wa')">💬 WhatsApp</button>
+      <button class="btn btn-ghost" onclick="compartirFicha('mail')">✉️ Correo</button>
+      <button class="btn btn-ghost" onclick="compartirFicha('share')">📤 Compartir con foto</button>
+      <button class="btn btn-ghost" onclick="compartirFicha('pdf')">🖨️ PDF / imprimir</button>
+    </div>
+    <button class="btn btn-primary no-print" style="width:100%;margin-top:10px" onclick="guardarFicha(true)">Guardar ficha</button>
+    <p class="note">DEMO. La ficha muestra la información que registró el propietario y la fecha de su última consulta en SIMIT. Por seguridad no incluye números de motor ni de chasis. Antes de comprar, verifica siempre en el RUNT (histórico vehicular) y en SIMIT, y haz un peritaje.</p>`;
+  document.getElementById('fichaBox').querySelectorAll('[data-ck]').forEach(c => c.addEventListener('change', () => { guardarFicha(false); abrirFicha(FX); }));
+  document.getElementById('fichaModal').classList.add('show');
+}
+
+const enmascarar = pl => pl ? pl.slice(0, 3) + '•'.repeat(Math.max(0, pl.length - 3)) : '—';
+const placaMostrar = v => (v.venta && v.venta.placa === 'completa') ? v.placa : enmascarar(v.placa);
+
+function guardarFicha(cerrar){
+  const x = id => document.getElementById(id).value.trim();
+  const v = state.vehiculos[FX], check = { ...(v.check || {}) };
+  document.querySelectorAll('#fichaBox [data-ck]').forEach(c => { check[c.dataset.ck] = c.checked; });
+  const ok = actualizarVeh(FX, { anio:x('xAnio'), color:x('xColor'), cc:x('xCc'), km:x('xKm') || v.km, trans:x('xTrans'), comb:x('xComb'), serv:x('xServ'), ciudad:x('xCiudad'), check,
+    venta:{ precio:x('xPrecio'), placa:x('xPlaca'), desc:x('xDesc') } });
+  if (ok && cerrar) { cerrarFicha(); render(); toast('✅ Ficha guardada'); }
+  return ok;
+}
+
+async function agregarFotos(files){
+  guardarFicha(false);
+  const v = state.vehiculos[FX], nuevas = await leerFotos(files, (v.fotos || []).length);
+  if (!nuevas.length) return;
+  if (!actualizarVeh(FX, { fotos: [...(v.fotos || []), ...nuevas] })) actualizarVeh(FX, { fotos: v.fotos || [] });
+  abrirFicha(FX); render();
+}
+function quitarFoto(k){ guardarFicha(false); const v = state.vehiculos[FX]; actualizarVeh(FX, { fotos: (v.fotos || []).filter((_, j) => j !== k) }); abrirFicha(FX); render(); }
+function cerrarFicha(){ document.getElementById('fichaModal').classList.remove('show'); }
+document.getElementById('fichaModal').addEventListener('click', e => { if (e.target.id === 'fichaModal') cerrarFicha(); });
+
+function fichaTexto(v){
+  const p = state.perfil || {}, vt = v.venta || {}, lista = checklist(v);
+  const datos = [v.anio && 'Modelo ' + v.anio, (+v.km || 0).toLocaleString('es-CO') + ' km', v.color, v.cc && v.cc + ' cc', v.trans, v.comb, v.serv].filter(Boolean).join(' · ');
+  return [
+    `${ICON[v.tipo]} ${vt.precio ? 'EN VENTA: ' : ''}${v.nombre}${vt.precio ? ' — ' + cop(+vt.precio) : ''}`,
+    datos,
+    v.placa ? `Placa: ${placaMostrar(v)}${v.ciudad ? ' · Matrícula: ' + v.ciudad : ''}` : '',
+    '',
+    'Checklist:',
+    ...lista.map(x => `${x.ok ? '✅' : x.auto ? '⚠️' : '⬜'} ${x.tit}${x.auto && x.det ? ' (' + x.det + ')' : ''}`),
+    vt.desc ? '\n' + vt.desc : '',
+    p.nombre && !p.ejemplo ? `\nContacto: ${p.nombre}${p.celular ? ' · ' + p.celular : ''}` : '',
+    '\nFicha generada en Aegis 360 (demo). Antes de comprar, verifica en RUNT y SIMIT.'
+  ].filter(x => x !== '').join('\n');
+}
+
+async function compartirFicha(modo){
+  if (!guardarFicha(false)) return;
+  const v = state.vehiculos[FX], txt = fichaTexto(v), asunto = `${(v.venta || {}).precio ? 'En venta: ' : 'Ficha técnica: '}${v.nombre}`;
+  if (modo === 'wa') return window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+  if (modo === 'mail') { location.href = `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(txt)}`; return; }
+  if (modo === 'pdf') { document.body.classList.add('print-ficha'); window.print(); setTimeout(() => document.body.classList.remove('print-ficha'), 500); return; }
+  if (!navigator.share) { copiar(txt); toast('Tu navegador no permite compartir: copiamos el texto'); return; }
+  try {
+    const datos = { title: asunto, text: txt };
+    if (v.fotos && v.fotos.length) {
+      const blob = await (await fetch(v.fotos[0])).blob(), file = new File([blob], 'aegis360-' + (v.placa || 'vehiculo') + '.jpg', { type:'image/jpeg' });
+      if (navigator.canShare && navigator.canShare({ files:[file] })) datos.files = [file];
+    }
+    await navigator.share(datos);
+  } catch (e) { if (e.name !== 'AbortError') toast('No se pudo compartir'); }
+}
+
 /* ---------- cuenta de perfil (DEMO: sin backend, sin contraseña) ---------- */
 const MAX_PERSONAL = 4;
 const TAM_FLOTA = { '5-20':'5 a 20 vehículos', '21-50':'21 a 50 vehículos', '51-200':'51 a 200 vehículos', '200+':'Más de 200 vehículos' };
@@ -1982,6 +2233,8 @@ const SECTORES = { carga:'Transporte de carga', pasajeros:'Transporte de pasajer
 const RE_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const RE_CELULAR = /^3\d{9}$/;
 const RE_NIT = /^\d{6,10}(-?\d)?$/;
+const RE_DOC = /^\d{5,12}$/, RE_PASAPORTE = /^[A-Z0-9]{5,15}$/;
+const DOC_TIPOS = { CC:'Cédula de ciudadanía', CE:'Cédula de extranjería', PPT:'Permiso por Protección Temporal', PA:'Pasaporte' };
 let pendienteVeh = null;
 
 const esFlota = () => state.perfil && state.perfil.tipo === 'flota';
@@ -2012,11 +2265,14 @@ function abrirCuenta(tipoInicial, mensaje){
       </div>
       <div class="fsec" id="cRespTit">Tus datos</div>
       <div class="fgrid">
-        <div><label>Nombre completo</label><input id="cNombre" maxlength="80" value="${esc(p.ejemplo ? '' : p.nombre)}" placeholder="Nombre y apellido"></div>
+        <div><label>Nombre completo (como en tu documento)</label><input id="cNombre" maxlength="80" value="${esc(p.ejemplo ? '' : p.nombre)}" placeholder="Nombre y apellido"></div>
+        <div><label>Tipo de documento</label><select id="cDocTipo">${opciones(DOC_TIPOS, p.docTipo || 'CC')}</select></div>
+        <div><label>Número de documento</label><input id="cDocNum" maxlength="15" value="${esc(p.ejemplo ? '' : p.docNum)}" placeholder="Sin puntos ni espacios"></div>
         <div><label>Correo electrónico</label><input id="cCorreo" type="email" maxlength="100" value="${esc(p.ejemplo ? '' : p.correo)}" placeholder="tucorreo@ejemplo.com"></div>
         <div><label>Celular (opcional)</label><input id="cCelular" inputmode="numeric" maxlength="10" value="${esc(p.celular)}" placeholder="3001234567"></div>
         <div><label>Ciudad</label><input id="cCiudad" maxlength="60" value="${esc(p.ciudad || 'Bogotá')}"></div>
       </div>
+      <p class="note" style="margin-top:8px">🚦 Usa los mismos datos que aparecen en la licencia de tránsito y en el RUNT: así tu cuenta coincide con las consultas de comparendos en SIMIT, que se hacen por documento o por placa.</p>
       <div class="ferr" id="cErr" role="alert"></div>
       <button class="btn btn-primary" style="width:100%;margin-top:6px" type="submit">${state.perfil && !p.ejemplo ? 'Guardar cambios' : 'Crear cuenta gratis'}</button>
       ${state.perfil && !p.ejemplo ? '<button class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px" type="button" onclick="borrarCuenta()">Borrar mi cuenta y mis vehículos de este navegador</button>' : ''}
@@ -2040,6 +2296,7 @@ function validarCuenta(c){
   if (c.nombre.length < 3) return 'Escribe tu nombre completo.';
   if (!RE_CORREO.test(c.correo)) return 'Revisa el correo electrónico.';
   if (c.celular && !RE_CELULAR.test(c.celular)) return 'El celular debe tener 10 dígitos y empezar por 3.';
+  if (!(c.docTipo === 'PA' ? RE_PASAPORTE : RE_DOC).test(c.docNum)) return c.docTipo === 'PA' ? 'Revisa el número de pasaporte (letras y números).' : 'Revisa el número de documento (solo números, sin puntos).';
   if (c.tipo === 'flota' && c.titular === 'empresa') {
     if (c.razon.length < 3) return 'Escribe la razón social de la empresa.';
     if (!RE_NIT.test(c.nit)) return 'Revisa el NIT (solo números, con o sin dígito de verificación).';
@@ -2051,7 +2308,7 @@ function validarCuenta(c){
 function guardarCuenta(f){
   const v = id => document.getElementById(id).value.trim();
   const tipo = f.querySelector('input[name=ctipo]:checked').value;
-  const base = { tipo, nombre:v('cNombre'), correo:v('cCorreo').toLowerCase(), celular:v('cCelular').replace(/\s/g,''), ciudad:v('cCiudad') };
+  const base = { tipo, nombre:v('cNombre'), correo:v('cCorreo').toLowerCase(), celular:v('cCelular').replace(/\s/g,''), ciudad:v('cCiudad'), docTipo:v('cDocTipo'), docNum:v('cDocNum').replace(/[\s.]/g,'').toUpperCase() };
   const flota = tipo === 'flota' ? { titular:v('cTitular'), tam:v('cTam'), razon:v('cRazon'), nit:v('cNit').replace(/\s/g,''), sector:v('cSector') } : {};
   const cuenta = { ...base, ...flota, creada: (state.perfil && !state.perfil.ejemplo && state.perfil.creada) || iso(new Date()) };
   if (tipo === 'flota' && cuenta.titular !== 'empresa') { cuenta.razon = ''; cuenta.nit = ''; cuenta.sector = ''; }
