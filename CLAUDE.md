@@ -1,0 +1,31 @@
+# Aegis 360 — guía para asistentes de programación
+
+Aegis 360 es un garaje digital para carros, motos, bicicletas, scooters, eléctricos y flotas en Colombia (Bogotá primero). Lo desarrolla Prestige Service Group S.A.S. Fundador y CEO: Carlos Walther Rodríguez Celis. Cofundadora: Anamaría Rodríguez Celis.
+
+## Estado actual
+
+- **Etapa:** TRL 4 (prototipo Alpha), BRL 3, CRL 2. Sin clientes ni ingresos todavía.
+- **Lo que existe:** una sola página, `index.html` (HTML, CSS y JavaScript sin frameworks), publicada en GitHub Pages: https://carloswrc.github.io/aegis360
+- **Datos:** todo es demo. Se guarda en `localStorage` del navegador del visitante (clave `aegis360_demo_v1`). No hay backend, base de datos ni cuentas de usuario.
+- **Integraciones simuladas:** pagos (PSE, Nequi, Daviplata, tarjeta), aseguradoras, talleres aliados, dispositivo OBD2 + GPS y el envío del reporte de siniestro. Ninguna está conectada.
+- **Mapa:** Leaflet 1.9.4 desde cdnjs, con teselas de OpenStreetMap y un filtro CSS oscuro.
+
+## Módulos de la página (pestañas)
+
+Inicio · Demo en vivo (flota simulada en Bogotá, falla OBD2 y siniestro en la Calle 80) · Mi garaje (multi-vehículo con alertas) · Análisis IA (reglas de mantenimiento, no un modelo real) · Talleres y servicios (agendamiento con pago anticipado) · Tienda · Seguros · Combustible y carga · Planes y OBD2 · Siniestro.
+
+## Reglas del proyecto
+
+Las reglas de ingeniería vienen de ECC (Everything Claude Code, licencia MIT, `.claude/rules/LICENSE-ECC`): `common/` siempre, `web/` y `typescript/` para la web, y `react-native/` para la futura app móvil. Encima de ellas, estas reglas propias:
+
+1. **Honestidad ante todo.** La página se muestra a evaluadores e inversionistas. Nunca agregues cifras de mercado, clientes, alianzas (por ejemplo Terpel, Sura o Seguros Bolívar), premios ni precios reales que no estén confirmados. Lo simulado se marca como DEMO o SIMULACIÓN.
+2. **Pagos.** Nunca pidas ni guardes números de tarjeta o de cuenta en la demo. Los pagos reales irán por la pasarela del proveedor (PSE, Nequi, Daviplata), nunca por código propio.
+3. **Seguros.** Aegis es canal digital; las pólizas las emite siempre una aseguradora o un intermediario autorizado. No escribas textos que presenten a Aegis como aseguradora.
+4. **Datos personales y ubicación.** La ubicación GPS se usa solo en el navegador y con permiso. Cuando exista backend, aplica la ley colombiana de protección de datos (consulta a un abogado: no inventes normas ni artículos).
+5. **Mantenimiento.** Los intervalos de aceite y llantas son referencias generales; la página debe seguir diciendo que manda el manual del fabricante.
+6. **Emergencias.** El botón de siniestro siempre ofrece llamar al 123 cuando hay heridos.
+7. **Idioma.** Todo el texto visible va en español de Colombia.
+
+## Próxima fase (cuando haya backend)
+
+Backend y base de datos, app móvil (React Native / Expo), integración del dispositivo OBD2 + GPS, pasarela de pagos, y alianzas reales con talleres y una aseguradora. Antes de cada entrega, pasa una revisión de seguridad (`common/security.md`, `web/security.md`).
