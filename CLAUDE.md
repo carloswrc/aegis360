@@ -14,14 +14,14 @@ Aegis 360 es un garaje digital para carros, motos, bicicletas, scooters, eléctr
 
 ## Módulos de la página (pestañas)
 
-Inicio · Demo en vivo (flota simulada en Bogotá, falla OBD2 y siniestro en la Calle 80) · Mi garaje (multi-vehículo con alertas) · Análisis IA (reglas de mantenimiento, no un modelo real) · Talleres y servicios (agendamiento con pago anticipado) · Tienda · Seguros · Combustible y carga (estaciones y precios ficticios, comparador, prepago con código QR, aceite y aditivos para recoger) · Planes y OBD2 · Siniestro.
+Inicio · Demo en vivo (flota simulada en Bogotá, falla OBD2 y siniestro en la Calle 80) · Mi garaje (multi-vehículo con alertas) · Análisis IA (reglas de mantenimiento, no un modelo real) · Talleres y servicios (agendamiento con pago anticipado) · Tienda (Tarjeta Aegis simulada: saldo, recargas con bono por Bre-B, Nequi, Daviplata, PSE o tarjeta, recarga automática, límite diario y Kilómetros Aegis por compra, redimibles en Tienda y servicios) · Seguros · Combustible y carga (estaciones y precios ficticios, comparador, pago acercando el celular a un datáfono simulado, prepago con código QR, aceite y aditivos para recoger) · Planes y OBD2 · Siniestro.
 
 ## Reglas del proyecto
 
 Las reglas de ingeniería vienen de ECC (Everything Claude Code, licencia MIT, `.claude/rules/LICENSE-ECC`): `common/` siempre, `web/` y `typescript/` para la web, y `react-native/` para la futura app móvil. Encima de ellas, estas reglas propias:
 
 1. **Honestidad ante todo.** La página se muestra a evaluadores e inversionistas. Nunca agregues cifras de mercado, clientes, alianzas (por ejemplo Terpel, Sura o Seguros Bolívar), premios ni precios reales que no estén confirmados. Lo simulado se marca como DEMO o SIMULACIÓN.
-2. **Pagos.** Nunca pidas ni guardes números de tarjeta o de cuenta en la demo. Los pagos reales irán por la pasarela del proveedor (PSE, Nequi, Daviplata), nunca por código propio.
+2. **Pagos.** Nunca pidas ni guardes números de tarjeta o de cuenta en la demo. La Tarjeta Aegis real la emitiría una entidad financiera autorizada; el saldo de los clientes nunca queda en una cuenta de Aegis. Porcentajes de Kilómetros y bonos son de ejemplo hasta tener cifras de aliados y emisor. Los pagos reales irán por la pasarela del proveedor (PSE, Nequi, Daviplata), nunca por código propio.
 3. **Seguros.** Aegis es canal digital; las pólizas las emite siempre una aseguradora o un intermediario autorizado. No escribas textos que presenten a Aegis como aseguradora.
 4. **Datos personales y ubicación.** La ubicación GPS se usa solo en el navegador y con permiso. Cuando exista backend, aplica la ley colombiana de protección de datos (consulta a un abogado: no inventes normas ni artículos).
 5. **Mantenimiento.** Los intervalos de aceite y llantas son referencias generales; la página debe seguir diciendo que manda el manual del fabricante.

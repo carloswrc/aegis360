@@ -247,6 +247,36 @@
   .qty button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
   .modal{position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
   .modal.show{display:flex}
+  .bill{display:grid;gap:20px;grid-template-columns:340px 1fr;margin-bottom:26px;align-items:start}
+  .acard{position:relative;border-radius:18px;padding:20px;aspect-ratio:1.586;color:#fff;overflow:hidden;
+    background:radial-gradient(120% 140% at 100% 0%,#ff7a1a 0%,#c2410c 32%,#1e293b 70%,#0b1220 100%);box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:space-between}
+  .acard::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px);pointer-events:none}
+  .acard .top{display:flex;justify-content:space-between;align-items:flex-start;font-family:Sora;font-weight:800;letter-spacing:-.3px}
+  .acard .sim{font-size:.62rem;font-weight:700;letter-spacing:1px;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:6px}
+  .acard .saldo small{display:block;font-size:.72rem;opacity:.8}
+  .acard .saldo b{font-family:Sora;font-size:1.8rem}
+  .acard .bot{display:flex;justify-content:space-between;align-items:flex-end;font-size:.78rem;opacity:.92}
+  .acard .nfc{font-size:1.2rem;opacity:.9}
+  .kmline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.35)}
+  .kmline b{color:var(--ok);font-family:Sora;font-size:1.15rem}
+  .bill-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .reglas{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+  .regla{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.82rem;color:var(--muted)}
+  .regla b{display:block;color:var(--text);font-size:.95rem;margin-bottom:3px}
+  .movs .row{margin-bottom:6px}
+  .amt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+  .amt button{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;font-family:inherit;font-size:.82rem;font-weight:600}
+  .amt button.on{border-color:var(--accent);color:var(--accent);background:rgba(255,122,26,.12)}
+  .dataf{background:#0a0f1a;border:2px solid #334155;border-radius:22px;padding:18px;margin:14px auto 6px;max-width:300px;text-align:center}
+  .dataf .scr{background:#cbd5e1;color:#0f172a;border-radius:10px;padding:16px 10px;font-family:'Courier New',monospace;font-weight:700}
+  .dataf .scr b{display:block;font-size:1.5rem;margin:6px 0}
+  .dataf .scr.ok{background:#bbf7d0}.dataf .scr.no{background:#fecaca}
+  .dataf .wave{font-size:2rem;margin-top:12px;animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+  .kmhint{display:block;font-size:.74rem;color:var(--ok);margin-top:3px}
+  .nav-bill{font-weight:700}
+  @media (max-width:900px){.bill{grid-template-columns:1fr}.reglas{grid-template-columns:1fr}.acard{max-width:360px}}
+  @media (prefers-reduced-motion:reduce){.dataf .wave{animation:none}}
   .e-ctrl{display:grid;gap:16px;margin-bottom:16px}
   .e-ctrl-row{display:grid;gap:14px;grid-template-columns:1.1fr 1fr 1fr}
   .e-chips{display:flex;gap:8px;flex-wrap:wrap}
@@ -316,6 +346,7 @@
     <a href="#" class="logo">Aegis<span>360</span></a>
 
     <div class="nav-r">
+      <button class="btn btn-ghost btn-sm nav-bill" id="navBill" onclick="irTab('tienda','billetera')" title="Saldo de tu Tarjeta Aegis (simulado)">💳 $0</button>
       <button class="btn btn-ghost btn-sm" id="navCuenta" onclick="abrirCuenta()">👤 Crear cuenta</button>
       <button class="btn btn-primary btn-sm" onclick="irTab('analisis')">🤖 Analizar mi garaje</button>
     </div>
@@ -501,9 +532,11 @@
 
 <section data-tab="tienda" id="tienda">
   <div class="wrap">
-    <div class="kicker">Tienda Aegis · marketplace <span class="demo-badge">DEMO</span></div>
-    <h2>Todo para tu vehículo y para ti</h2>
-    <p class="lead">Cascos, accesorios, repuestos y equipos de seguridad de tiendas aliadas. Recomendamos productos según los vehículos de tu garaje.</p>
+    <div class="kicker">Tienda Aegis · Tarjeta Aegis y Kilómetros <span class="demo-badge">SIMULACIÓN</span></div>
+    <h2>Recarga tu Tarjeta Aegis y gana Kilómetros en cada compra</h2>
+    <p class="lead">Recarga con Bre-B, Nequi, Daviplata, PSE o tarjeta y recibe un bono. Paga combustible, servicios y productos con tu Tarjeta Aegis (también acercando el celular al datáfono) y acumula Kilómetros Aegis, que usas como dinero en la Tienda y en talleres aliados.</p>
+    <div id="billetera"></div>
+    <h3 style="font-size:1.2rem;margin:8px 0 14px">🛒 Tienda: todo para tu vehículo y para ti</h3>
     <div class="shop">
       <div>
         <div id="recos"></div>
@@ -554,7 +587,7 @@
   <div class="wrap">
     <div class="kicker">Combustible y carga eléctrica <span class="demo-badge">DEMO · PRECIOS FICTICIOS</span></div>
     <h2>Compara precios cerca de ti y prepaga tu tanqueo</h2>
-    <p class="lead">Elige el combustible y el radio. Aegis te muestra las estaciones más cercanas, cuál es la más económica y cuánto te ahorras. Prepagas desde aquí, recibes un código QR y lo muestras en la estación. También puedes llevar aceite o aditivos para recoger allí mismo.</p>
+    <p class="lead">Elige el combustible y el radio. Aegis te muestra las estaciones más cercanas, cuál es la más económica y cuánto te ahorras. Tanqueas y pagas acercando el celular al datáfono con tu Tarjeta Aegis (y ganas Kilómetros), o prepagas y muestras un código QR. También puedes llevar aceite o aditivos para recoger allí mismo.</p>
 
     <div class="panel e-ctrl">
       <div>
@@ -568,6 +601,7 @@
       </div>
     </div>
 
+    <div id="eBill"></div>
     <div class="summary e-sum" id="eSum"></div>
 
     <div class="e-grid">
@@ -740,6 +774,7 @@
 /* ---------- almacenamiento ---------- */
 const KEY = 'aegis360_demo_v1';
 let state = { vehiculos: [], citas: [], tanqueos: [] };
+/* la billetera se crea al primer uso con billetera() */
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.vehiculos) state = s; } catch (e) {}
 function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -1013,7 +1048,7 @@ function reservar(ni, k){
   const n = negocios()[ni], sv = n.serv[k];
   const comp = state.vehiculos.map((v, i) => ({ v, i })).filter(x => n.tipos.includes(x.v.tipo));
   if (!comp.length) { toast(state.vehiculos.length ? 'Ninguno de tus vehículos es atendido por este aliado' : 'Primero agrega un vehículo en Mi garaje'); return; }
-  abrirPago({ titulo:`${sv[0]}`, sub:`${n.nom} · ${n.loc}`, total:sv[1], extra:`
+  abrirPago({ titulo:`${sv[0]}`, sub:`${n.nom} · ${n.loc}`, total:sv[1], cat:'servicio', extra:`
       <div class="fgrid"><div><label>Vehículo</label><select id="pVeh">${comp.map(x => `<option value="${x.i}">${ICON[x.v.tipo]} ${esc(x.v.nombre)}</option>`).join('')}</select></div>
       <div><label>Fecha</label><input id="pFecha" type="date" value="${sumar(2)}" min="${iso(HOY)}"></div><div><label>Hora</label><input id="pHora" type="time" value="09:00"></div></div>`,
     ok: (codigo, f) => {
@@ -1064,7 +1099,7 @@ function renderTienda(){
   document.getElementById('recos').innerHTML = rec.length ? `<div class="ai" style="margin:0 0 18px"><h5>🤖 Recomendado para tu garaje</h5><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">${[...new Set(rec)].map(id => { const p = PROD.find(x => x.id === id); return `<button class="btn btn-ghost btn-sm" onclick="agregar('${id}')">${p.ic} ${p.nom} · ${cop(p.p)}</button>`; }).join('')}</div></div>` : '';
   document.getElementById('fTienda').innerHTML = Object.entries(CATP).map(([k,t]) => `<button class="${FT===k?'on':''}" onclick="FT='${k}';renderTienda()">${t}</button>`).join('');
   document.getElementById('prodList').innerHTML = PROD.filter(p => FT === 'todas' || p.cat === FT || (FT === 'bici' && ['p13'].includes(p.id))).map(p => `<div class="pr"><div class="img">${p.ic}</div><h4>${p.nom}</h4><p>${p.d}</p>
-    ${p.plan ? `<div class="pp">Incluido en planes</div><a class="btn btn-ghost btn-sm" href="#planes">Ver planes</a>` : `<div class="pp">${cop(p.p)}</div><button class="btn btn-primary btn-sm" onclick="agregar('${p.id}')">Agregar al carrito</button>`}</div>`).join('');
+    ${p.plan ? `<div class="pp">Incluido en planes</div><a class="btn btn-ghost btn-sm" href="#planes">Ver planes</a>` : `<div class="pp">${cop(p.p)}<small class="kmhint">+${kmTxtN(Math.round(p.p * KM_PCT.tienda))} Km con Tarjeta Aegis</small></div><button class="btn btn-primary btn-sm" onclick="agregar('${p.id}')">Agregar al carrito</button>`}</div>`).join('');
   renderCarrito();
 }
 function agregar(id){ state.carrito[id] = (state.carrito[id] || 0) + 1; guardar(); renderCarrito(); toast('🛒 Agregado al carrito'); }
@@ -1080,30 +1115,50 @@ function renderCarrito(){
 }
 function pagarCarrito(){
   const n = Object.values(state.carrito).reduce((a,b) => a + b, 0), ent = document.getElementById('entrega').value;
-  abrirPago({ titulo:`Pedido de ${n} producto${n>1?'s':''}`, sub:ent, total:totalCarrito(), ok:(codigo) => { state.carrito = {}; guardar(); renderCarrito(); return `Tu pedido quedó pagado. Entrega: <b>${esc(ent)}</b>. Te avisaremos cuando vaya en camino.`; } });
+  abrirPago({ titulo:`Pedido de ${n} producto${n>1?'s':''}`, sub:ent, total:totalCarrito(), cat:'tienda', ok:(codigo) => { state.carrito = {}; guardar(); renderCarrito(); return `Tu pedido quedó pagado. Entrega: <b>${esc(ent)}</b>. Te avisaremos cuando vaya en camino.`; } });
 }
 
 /* ================= PAGO (simulado) ================= */
 function abrirPago(o){
-  const m = document.getElementById('payModal'), b = document.getElementById('payBox');
-  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.05rem">💳 Pago anticipado</h3><button class="btn btn-ghost btn-sm" onclick="cerrarPago()">✕</button></div>
+  const m = document.getElementById('payModal'), b = document.getElementById('payBox'), W = billetera();
+  const kmUsables = Math.min(W.km, Math.floor(o.total * KM_MAX_USO));
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.05rem">💳 Pago</h3><button class="btn btn-ghost btn-sm" onclick="cerrarPago()">✕</button></div>
     <p style="margin-top:8px"><b>${esc(o.titulo)}</b><br><small style="color:var(--muted)">${esc(o.sub)}</small></p>
     ${o.extra ? '<div style="margin-top:12px">' + o.extra + '</div>' : ''}
     <label style="margin-top:14px">Medio de pago</label>
-    <div class="pays">${['PSE','Nequi','Daviplata','Tarjeta'].map((x,i) => `<label><input type="radio" name="pm" value="${x}" ${i?'':'checked'}> ${x}</label>`).join('')}</div>
-    <div class="row" style="margin-bottom:14px"><b>Total</b><b>${cop(o.total)}</b></div>
-    <button class="btn btn-primary" style="width:100%" id="payGo">Pagar ${cop(o.total)} (simulado)</button>
-    <p class="note">Demo: no se cobra nada ni se piden datos de tu cuenta. En la versión real, el pago se hace con la pasarela del medio que elijas.</p>`;
+    <div class="pays">${MEDIOS_PAGO.map((x,i) => `<label><input type="radio" name="pm" value="${x.id}" ${i?'':'checked'}> ${x.ic} ${x.nom}${x.id === 'aegis' ? `<small style="color:var(--muted)">&nbsp;${cop(W.saldo)}</small>` : ''}</label>`).join('')}</div>
+    ${kmUsables > 0 ? `<label class="addon"><span><input type="checkbox" id="pUsarKm">🟢 Usar mis Kilómetros<small>Tienes ${kmTxtN(W.km)} Km · puedes usar hasta ${kmTxtN(kmUsables)} (${cop(kmUsables)}) en esta compra</small></span></label>` : ''}
+    <div class="row" style="margin-bottom:6px"><b>Total a pagar</b><b id="pTotal">${cop(o.total)}</b></div>
+    <p class="kmhint" id="pKmHint" style="margin:0 0 12px"></p>
+    <div class="ferr" id="pErr" role="alert"></div>
+    <button class="btn btn-primary" style="width:100%" id="payGo">Pagar (simulado)</button>
+    <p class="note">SIMULACIÓN: no se cobra nada ni se piden datos de tu cuenta. En la versión real, el pago se hace con la pasarela del medio que elijas y el saldo de la Tarjeta Aegis lo guarda la entidad emisora.</p>`;
+  const calc = () => {
+    if (!document.getElementById('pTotal')) return null;
+    const usarKm = !!(document.getElementById('pUsarKm') || {}).checked;
+    const desc = usarKm ? kmUsables : 0, aPagar = o.total - desc, metodo = b.querySelector('input[name=pm]:checked').value;
+    const gana = o.cat && metodo === 'aegis' ? kmGanados(o.cat, aPagar) : 0;
+    document.getElementById('pTotal').textContent = cop(aPagar);
+    document.getElementById('payGo').textContent = `Pagar ${cop(aPagar)} (simulado)`;
+    document.getElementById('pKmHint').textContent = !o.cat ? '' : metodo === 'aegis' ? `Ganas ${kmTxtN(gana)} Kilómetros Aegis con esta compra` : `Paga con Tarjeta Aegis y gana ${kmTxtN(kmGanados(o.cat, aPagar))} Kilómetros Aegis`;
+    return { desc, aPagar, metodo, gana };
+  };
+  b.onchange = calc; calc();
   m.classList.add('show');
   document.getElementById('payGo').onclick = () => {
-    const metodo = b.querySelector('input[name=pm]:checked').value;
-    const vals = {}; b.querySelectorAll('input[id],select[id]').forEach(el => vals[el.id] = el.value);
-    b.innerHTML = `<div class="scan"><div class="spin"></div><span>Procesando pago con ${metodo}…</span></div>`;
+    const r = calc(), vals = {}; b.querySelectorAll('input[id],select[id]').forEach(el => vals[el.id] = el.value);
+    if (r.metodo === 'aegis') { const ok = asegurarSaldo(r.aPagar); if (!ok.ok) { document.getElementById('pErr').innerHTML = ok.msg; return; } }
+    const nomMedio = MEDIOS_PAGO.find(x => x.id === r.metodo).nom;
+    b.innerHTML = `<div class="scan"><div class="spin"></div><span>Procesando pago con ${esc(nomMedio)}…</span></div>`;
     setTimeout(() => {
       const codigo = 'AEG-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      registrarCompra({ desc: o.titulo, cat: o.cat, total: o.total, kmUsados: r.desc, aPagar: r.aPagar, metodo: r.metodo, kmGana: r.gana });
       const msg = o.ok(codigo, vals);
       b.innerHTML = `<h3 style="font-size:1.1rem">✅ Pago aprobado (simulado)</h3><p style="color:var(--muted);margin-top:8px">${msg}</p>${o.qr ? qrHTML(o.qr(codigo)) : ''}<div class="code">${codigo}</div>
-        <div class="row"><span>Pagado con ${metodo}</span><b>${cop(o.total)}</b></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="cerrarPago()">Listo</button>`;
+        <div class="row"><span>Pagado con ${esc(nomMedio)}</span><b>${cop(r.aPagar)}</b></div>
+        ${r.desc ? `<div class="row" style="margin-top:6px"><span>Kilómetros usados</span><b>−${kmTxtN(r.desc)} Km</b></div>` : ''}
+        ${r.gana ? `<div class="kmline"><span>Kilómetros Aegis ganados</span><b>+${kmTxtN(r.gana)} Km</b></div>` : ''}
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="cerrarPago()">Listo</button>`;
       toast('✅ Pago aprobado');
     }, 1300);
   };
@@ -1517,7 +1572,7 @@ function tarjetaEst(e, c, baratas, cerca){
     <div class="est-h"><div><h4>${esc(e.nom)} ${pills}</h4><small>${esc(e.zona)} · a ${kmTxt(e.d)} · ${esc(e.h)}</small><small>${e.sv.map(x => SERV_E[x]).join(' · ')}</small></div>
       <div class="est-p"><b>${cop(p)}</b><small>por ${c.u}</small>${p > baratas ? `<small style="color:var(--warn)">+${cop(p - baratas)} vs. la más económica</small>` : ''}</div></div>
     <div class="est-f"><label><input type="checkbox" ${marcado ? 'checked' : ''} onchange="toggleComp('${e.id}')"> Comparar</label>
-      <button class="btn btn-primary btn-sm" onclick="abrirTanqueo('${e.id}')">💳 Prepagar ${c.nom.toLowerCase()}</button></div>
+      <span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" onclick="pagoCelular('${e.id}')">📱 Pagar con el celular</button><button class="btn btn-ghost btn-sm" onclick="abrirTanqueo('${e.id}')">🎟️ Prepagar con QR</button></span></div>
   </div>`;
 }
 
@@ -1660,7 +1715,7 @@ function confirmarTanqueo(est){
   const cantTxt = `${t.cant.toLocaleString('es-CO', { maximumFractionDigits:2 })} ${c.us}`;
   const extrasTxt = t.extras.map(p => p.nom).join(', ');
   abrirPago({
-    titulo: `${c.nom} · ${cantTxt}`, sub: est.nom + (t.veh ? ' · ' + t.veh.nombre : ''), total: t.comb + t.totalExtras,
+    titulo: `${c.nom} · ${cantTxt}`, sub: est.nom + (t.veh ? ' · ' + t.veh.nombre : ''), total: t.comb + t.totalExtras, cat:'combustible',
     extra: t.extras.length ? `<div class="row"><span><small>Incluye para recoger: ${esc(extrasTxt)}</small></span><b>${cop(t.totalExtras)}</b></div>` : '',
     qr: codigo => `AEGIS360-DEMO|${codigo}|${est.id}|${t.fuel}|${t.cant.toFixed(2)}${c.us}|${t.comb + t.totalExtras}`,
     ok: codigo => {
@@ -1701,6 +1756,224 @@ function redimir(i){
 
 document.querySelectorAll('#eRadio button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#eRadio button').forEach(x => x.classList.toggle('on', x === b)); E.radio = +b.dataset.r; renderEnergia(); }));
 document.querySelectorAll('#eOrden button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#eOrden button').forEach(x => x.classList.toggle('on', x === b)); E.orden = b.dataset.o; renderEnergia(); }));
+
+/* ---------- Tarjeta Aegis y Kilómetros Aegis (SIMULACIÓN) ---------- */
+/* Porcentajes de ejemplo: los reales se definen con los aliados y con la entidad emisora. 1 Km = $1 de saldo. */
+const KM_PCT = { combustible:0.01, servicio:0.02, tienda:0.03 };
+const BONO_RECARGA = [ { min:300000, pct:0.03 }, { min:100000, pct:0.02 }, { min:50000, pct:0.01 } ];
+const KM_MAX_USO = 0.5, KM_RETO = 500, RECARGA_MIN = 10000, RECARGA_MAX = 3000000;
+const MEDIOS_RECARGA = [
+  { id:'breb', ic:'🔑', nom:'Bre-B (llave)', d:'Transferencia inmediata con tu llave' },
+  { id:'nequi', ic:'💜', nom:'Nequi', d:'Desde tu app Nequi' },
+  { id:'daviplata', ic:'🔴', nom:'Daviplata', d:'Desde tu app Daviplata' },
+  { id:'pse', ic:'🏦', nom:'PSE', d:'Desde tu cuenta bancaria; ideal para empresas' },
+  { id:'tarjeta', ic:'💳', nom:'Tarjeta débito o crédito', d:'Puede tener límites diarios por seguridad' }
+];
+const MEDIOS_PAGO = [ { id:'aegis', ic:'🟧', nom:'Tarjeta Aegis' }, ...MEDIOS_RECARGA.filter(x => x.id !== 'tarjeta').map(x => ({ id:x.id, ic:x.ic, nom:x.nom })), { id:'tarjeta', ic:'💳', nom:'Tarjeta débito o crédito' } ];
+const CAT_NOM = { combustible:'Combustible', servicio:'Servicios', tienda:'Tienda' };
+const kmTxtN = n => Math.round(n).toLocaleString('es-CO');
+const B0 = () => ({ saldo:0, km:0, enBilletera:false, auto:{ on:false, umbral:50000, monto:100000, medio:'breb' }, limiteDia:0, reto:'', movs:[] });
+
+function billetera(){ if (!state.billetera) state = { ...state, billetera: B0() }; return state.billetera; }
+function setB(patch){ state = { ...state, billetera: { ...billetera(), ...patch } }; guardar(); }
+function mov(m){ setB({ movs: [{ fecha: new Date().toISOString(), ...m }, ...billetera().movs].slice(0, 40) }); }
+const bonoDe = monto => { const t = BONO_RECARGA.find(x => monto >= x.min); return t ? Math.round(monto * t.pct) : 0; };
+const kmGanados = (cat, monto) => Math.round(monto * (KM_PCT[cat] || 0));
+
+function recargar(monto, medio, auto){
+  const W = billetera(), bono = bonoDe(monto), m = MEDIOS_RECARGA.find(x => x.id === medio);
+  setB({ saldo: W.saldo + monto, km: W.km + bono });
+  mov({ tipo:'recarga', desc:(auto ? 'Recarga automática' : 'Recarga') + ' con ' + m.nom, monto, km: bono });
+  return bono;
+}
+
+function asegurarSaldo(monto){
+  const W = billetera();
+  if (W.saldo >= monto) return { ok:true };
+  if (W.auto.on) {
+    const veces = Math.ceil((monto - W.saldo) / W.auto.monto), total = veces * W.auto.monto;
+    if (total <= RECARGA_MAX) { recargar(total, W.auto.medio, true); toast(`🔄 Recarga automática de ${cop(total)} aplicada`); return { ok:true }; }
+  }
+  return { ok:false, msg:`Saldo insuficiente en tu Tarjeta Aegis (${cop(billetera().saldo)}). <a href="#" onclick="cerrarPago();abrirRecarga();return false" style="color:var(--accent);text-decoration:underline">Recargar ahora</a> o activa la recarga automática.` };
+}
+
+function registrarCompra(c){
+  const W = billetera();
+  const saldo = c.metodo === 'aegis' ? W.saldo - c.aPagar : W.saldo;
+  setB({ saldo, km: W.km - (c.kmUsados || 0) + (c.kmGana || 0) });
+  mov({ tipo:'compra', cat:c.cat, desc:c.desc, monto: -c.aPagar, km: (c.kmGana || 0) - (c.kmUsados || 0), medio:c.metodo });
+  renderBilletera();
+}
+
+function consumoHoy(){
+  const hoy = iso(new Date());
+  return billetera().movs.filter(m => m.tipo === 'compra' && m.cat === 'combustible' && m.medio === 'aegis' && m.fecha.slice(0,10) === hoy).reduce((s, m) => s - m.monto, 0);
+}
+
+function renderBilletera(){
+  const W = billetera();
+  const nb = document.getElementById('navBill'); if (nb) nb.textContent = '💳 ' + cop(W.saldo);
+  const box = document.getElementById('billetera'); if (!box) return;
+  box.innerHTML = `<div class="bill">
+    <div>
+      <div class="acard" aria-label="Tarjeta Aegis simulada">
+        <div class="top"><span>Aegis<span style="color:#fed7aa">360</span></span><span class="sim">SIMULACIÓN</span></div>
+        <div class="saldo"><small>Saldo disponible</small><b>${cop(W.saldo)}</b></div>
+        <div class="bot"><span>${esc(state.perfil && !state.perfil.ejemplo ? state.perfil.nombre : 'Tu nombre')}<br>•••• DEMO</span><span class="nfc">${W.enBilletera ? '📶 En tu billetera' : '📶'}</span></div>
+      </div>
+      <div class="kmline"><span>Kilómetros Aegis<small style="display:block;color:var(--muted);font-size:.74rem">1 Km = $1 para usar en Tienda y servicios</small></span><b>${kmTxtN(W.km)} Km</b></div>
+      <div class="bill-acts">
+        <button class="btn btn-primary btn-sm" onclick="abrirRecarga()">➕ Recargar</button>
+        <button class="btn btn-ghost btn-sm" onclick="agregarBilletera()">${W.enBilletera ? '✅ En Google Wallet / Apple Pay' : '📲 Agregar al celular'}</button>
+      </div>
+    </div>
+    <div>
+      <div class="reglas">
+        <div class="regla"><b>🎁 Bono por recarga</b>${BONO_RECARGA.slice().reverse().map(x => `Desde ${cop(x.min)}: +${x.pct * 100}% en Km`).join('<br>')}</div>
+        <div class="regla"><b>🟢 Km por comprar</b>Combustible ${KM_PCT.combustible * 100}% · Servicios ${KM_PCT.servicio * 100}% · Tienda ${KM_PCT.tienda * 100}%<br><span style="font-size:.75rem">Solo pagando con Tarjeta Aegis</span></div>
+        <div class="regla"><b>🛡️ Garaje al día</b>+${kmTxtN(KM_RETO)} Km al mes si ningún vehículo tiene SOAT, técnico-mecánica o aceite vencidos<br><button class="btn btn-ghost btn-sm" style="margin-top:6px" onclick="reclamarReto()">Reclamar</button></div>
+      </div>
+      <div class="fgrid" style="margin-top:14px">
+        <div class="regla"><b>🔄 Recarga automática</b>
+          <label style="display:flex;gap:6px;align-items:center;margin:6px 0"><input type="checkbox" style="width:auto" ${W.auto.on ? 'checked' : ''} onchange="setAuto({on:this.checked})"> Activada</label>
+          Si el saldo no alcanza, recargar <select onchange="setAuto({monto:+this.value})" style="margin-top:4px">${[50000,100000,200000,300000].map(v => `<option value="${v}" ${v === W.auto.monto ? 'selected' : ''}>${cop(v)}</option>`).join('')}</select>
+          con <select onchange="setAuto({medio:this.value})" style="margin-top:4px">${MEDIOS_RECARGA.map(x => `<option value="${x.id}" ${x.id === W.auto.medio ? 'selected' : ''}>${x.nom}</option>`).join('')}</select></div>
+        <div class="regla"><b>🚦 Límite diario de combustible</b>Útil para flotas y conductores.
+          <select onchange="setB({limiteDia:+this.value});renderBilletera()" style="margin-top:6px">${[0,100000,200000,400000,1000000].map(v => `<option value="${v}" ${v === W.limiteDia ? 'selected' : ''}>${v ? cop(v) + ' por día' : 'Sin límite'}</option>`).join('')}</select>
+          <small style="display:block;margin-top:6px">Hoy: ${cop(consumoHoy())} en combustible</small></div>
+      </div>
+      <p class="note">Porcentajes, bonos y límites de ejemplo: los reales se definirán con las estaciones, talleres y aseguradoras aliadas y con la entidad emisora de la tarjeta.</p>
+      <h4 style="font-size:.95rem;margin:16px 0 8px">Movimientos</h4>
+      <div class="movs">${W.movs.length ? W.movs.slice(0, 6).map(m => `<div class="row"><span>${m.tipo === 'recarga' ? '➕' : m.tipo === 'reto' ? '🛡️' : m.cat === 'combustible' ? '⛽' : m.cat === 'tienda' ? '🛒' : '🔧'} ${esc(m.desc)}<small>${new Date(m.fecha).toLocaleString('es-CO', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}${m.km ? ` · ${m.km > 0 ? '+' : ''}${kmTxtN(m.km)} Km` : ''}</small></span><b style="color:${m.monto > 0 ? 'var(--ok)' : 'var(--text)'}">${m.monto ? (m.monto > 0 ? '+' : '−') + cop(Math.abs(m.monto)) : ''}</b></div>`).join('') : '<div class="empty" style="padding:16px">Aún no hay movimientos. Haz tu primera recarga.</div>'}</div>
+    </div>
+  </div>`;
+  renderEBill();
+}
+
+function renderEBill(){
+  const box = document.getElementById('eBill'); if (!box) return;
+  const W = billetera();
+  box.innerHTML = `<div class="perfil-bar"><div><b>🟧 Tarjeta Aegis: ${cop(W.saldo)}</b><small>${kmTxtN(W.km)} Kilómetros Aegis · ganas ${KM_PCT.combustible * 100}% en Km por cada tanqueo pagado con la tarjeta${W.enBilletera ? ' · lista en tu celular' : ''}</small></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" onclick="abrirRecarga()">➕ Recargar</button>${W.enBilletera ? '' : '<button class="btn btn-ghost btn-sm" onclick="agregarBilletera()">📲 Agregar al celular</button>'}</div></div>`;
+}
+
+function setAuto(patch){ setB({ auto: { ...billetera().auto, ...patch } }); renderBilletera(); toast('Recarga automática actualizada'); }
+
+function agregarBilletera(){
+  if (billetera().enBilletera) { toast('Tu Tarjeta Aegis ya está en tu celular (simulado)'); return; }
+  const b = document.getElementById('payBox');
+  b.innerHTML = `<h3 style="font-size:1.05rem">📲 Agregar Tarjeta Aegis al celular</h3>
+    <p style="color:var(--muted);margin-top:8px">En la versión real, la Tarjeta Aegis (prepago Visa o Mastercard de una entidad emisora aliada) se agrega a Google Wallet o Apple Pay y pagas acercando el celular a cualquier datáfono sin contacto. El celular usa un número cifrado, no el real, y pide tu huella, rostro o clave en cada pago.</p>
+    <div class="scan"><div class="spin"></div><span>Agregando (simulado)…</span></div>`;
+  document.getElementById('payModal').classList.add('show');
+  setTimeout(() => { setB({ enBilletera:true }); renderBilletera(); cerrarPago(); toast('✅ Tarjeta Aegis lista en tu celular (simulado)'); }, 1400);
+}
+
+function abrirRecarga(){
+  const b = document.getElementById('payBox');
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.05rem">➕ Recargar Tarjeta Aegis</h3><button class="btn btn-ghost btn-sm" onclick="cerrarPago()">✕</button></div>
+    <label style="margin-top:12px">Monto</label>
+    <div class="amt" id="rAmt">${[50000,100000,200000,300000,500000].map(v => `<button type="button" data-v="${v}">${cop(v)}</button>`).join('')}</div>
+    <input id="rMonto" type="number" min="${RECARGA_MIN}" max="${RECARGA_MAX}" step="1000" placeholder="Otro monto">
+    <label style="margin-top:14px">Recargar con</label>
+    <div class="pays" style="grid-template-columns:1fr">${MEDIOS_RECARGA.map((x, i) => `<label><input type="radio" name="rm" value="${x.id}" ${i ? '' : 'checked'}> ${x.ic} <span>${x.nom}<small style="display:block;color:var(--muted);font-size:.74rem">${x.d}</small></span></label>`).join('')}</div>
+    <div class="kmline" id="rBono"></div>
+    <div class="ferr" id="rErr" role="alert"></div>
+    <button class="btn btn-primary" style="width:100%" id="rGo">Recargar (simulado)</button>
+    <p class="note">SIMULACIÓN: no se mueve dinero. En la versión real, la recarga pasa por la pasarela del medio elegido y el saldo queda en la entidad emisora de la tarjeta, no en una cuenta de Aegis. Bono y porcentajes de ejemplo.</p>`;
+  const inp = document.getElementById('rMonto');
+  const upd = () => { const v = +inp.value || 0; document.querySelectorAll('#rAmt button').forEach(x => x.classList.toggle('on', +x.dataset.v === v));
+    const bono = bonoDe(v); document.getElementById('rBono').innerHTML = `<span>Bono por recarga${bono ? '' : '<small style="display:block;color:var(--muted);font-size:.74rem">Recarga desde ' + cop(BONO_RECARGA[BONO_RECARGA.length - 1].min) + ' para recibir bono</small>'}</span><b>+${kmTxtN(bono)} Km</b>`; };
+  document.querySelectorAll('#rAmt button').forEach(x => x.addEventListener('click', () => { inp.value = x.dataset.v; upd(); }));
+  inp.addEventListener('input', upd); inp.value = 100000; upd();
+  document.getElementById('rGo').onclick = () => {
+    const v = Math.round(+inp.value || 0), medio = b.querySelector('input[name=rm]:checked').value, err = document.getElementById('rErr');
+    if (v < RECARGA_MIN || v > RECARGA_MAX) { err.textContent = `La recarga debe estar entre ${cop(RECARGA_MIN)} y ${cop(RECARGA_MAX)}.`; return; }
+    const nom = MEDIOS_RECARGA.find(x => x.id === medio).nom;
+    b.innerHTML = `<div class="scan"><div class="spin"></div><span>Procesando recarga con ${esc(nom)}…</span></div>`;
+    setTimeout(() => {
+      const bono = recargar(v, medio, false); renderBilletera();
+      b.innerHTML = `<h3 style="font-size:1.1rem">✅ Recarga exitosa (simulada)</h3>
+        <div class="row" style="margin-top:12px"><span>Recargaste con ${esc(nom)}</span><b>${cop(v)}</b></div>
+        ${bono ? `<div class="kmline"><span>Bono por recarga</span><b>+${kmTxtN(bono)} Km</b></div>` : ''}
+        <div class="row" style="margin-top:8px"><span>Nuevo saldo</span><b>${cop(billetera().saldo)}</b></div>
+        <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="cerrarPago()">Listo</button>`;
+      toast('✅ Saldo recargado');
+    }, 1200);
+  };
+  document.getElementById('payModal').classList.add('show');
+}
+
+function reclamarReto(){
+  const W = billetera(), mesAct = iso(new Date()).slice(0, 7);
+  if (W.reto === mesAct) { toast('Ya reclamaste el bono de este mes'); return; }
+  if (!state.vehiculos.length) { toast('Primero agrega tus vehículos en Mi garaje'); return; }
+  const malos = state.vehiculos.filter(v => evaluar(v).items.some(i => i.nivel === 'bad' && ['SOAT','Técnico-mecánica','Aceite'].includes(i.nombre)));
+  if (malos.length) { toast(`Aún no: ${malos.map(v => v.nombre).join(', ')} tiene algo vencido`); return; }
+  setB({ km: W.km + KM_RETO, reto: mesAct }); mov({ tipo:'reto', desc:'Bono Garaje al día', monto:0, km:KM_RETO }); renderBilletera();
+  toast(`🛡️ +${kmTxtN(KM_RETO)} Km por tener tu garaje al día`);
+}
+
+/* --- pago en estación acercando el celular (datáfono simulado) --- */
+function pagoCelular(estId){
+  const est = ESTACIONES.find(e => e.id === estId), b = document.getElementById('payBox');
+  const vehs = state.vehiculos.map((v, i) => ({ v, i })).filter(x => FUEL_VEH[x.v.tipo]);
+  const fuel0 = est.pr[E.fuel] ? E.fuel : Object.keys(est.pr)[0];
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.05rem">📱 Tanquear y pagar con el celular</h3><button class="btn btn-ghost btn-sm" onclick="cerrarPago()">✕</button></div>
+    <p class="note" style="margin-top:4px">${esc(est.nom)} · Paso 1: el islero tanquea y digita el valor en el datáfono.</p>
+    <div class="fgrid" style="margin-top:10px">
+      <div><label>Vehículo</label><select id="cVeh"><option value="">Sin vehículo del garaje</option>${vehs.map(x => `<option value="${x.i}">${ICON[x.v.tipo]} ${esc(x.v.nombre)}</option>`).join('')}</select></div>
+      <div><label>Combustible</label><select id="cFuel">${Object.keys(est.pr).map(k => `<option value="${k}" ${k === fuel0 ? 'selected' : ''}>${COMB[k].nom} · ${cop(est.pr[k])}/${COMB[k].us}</option>`).join('')}</select></div>
+      <div><label>Valor tanqueado (COP)</label><input id="cValor" type="number" min="1000" step="100" value="${Math.round(est.pr[fuel0] * COMB[fuel0].cant)}"></div>
+    </div>
+    <div class="ferr" id="cErr" role="alert"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:6px" id="cGo">El islero digita el valor →</button>
+    <p class="note">SIMULACIÓN del datáfono de la estación. Se cobra el valor real tanqueado, sin saldos ni devoluciones.</p>`;
+  if (vehs.length === 1) document.getElementById('cVeh').value = vehs[0].i;
+  document.getElementById('payModal').classList.add('show');
+  document.getElementById('cGo').onclick = () => {
+    const valor = Math.round(+g('cValor') || 0), fuel = g('cFuel'), vi = g('cVeh');
+    if (valor < 1000) { document.getElementById('cErr').textContent = 'Escribe el valor tanqueado.'; return; }
+    datafono(est, { valor, fuel, veh: vi === '' ? null : state.vehiculos[+vi] });
+  };
+}
+
+function datafono(est, t){
+  const b = document.getElementById('payBox');
+  b.innerHTML = `<h3 style="font-size:1.05rem">📱 Paso 2: acerca el celular</h3>
+    <div class="dataf"><div class="scr">${esc(est.nom).toUpperCase()}<b>${cop(t.valor)}</b>ACERQUE TARJETA<br>O CELULAR</div><div class="wave" aria-hidden="true">📶</div></div>
+    <button class="btn btn-primary" style="width:100%" id="nfcGo">📱 Acercar el celular (Tarjeta Aegis)</button>
+    <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:8px" onclick="pagoCelular('${est.id}')">← Volver</button>`;
+  document.getElementById('nfcGo').onclick = () => {
+    const W = billetera(), lim = W.limiteDia, hoy = consumoHoy();
+    if (!W.enBilletera) return rechazo(est, t, 'Primero agrega tu Tarjeta Aegis al celular.', '<button class="btn btn-primary btn-sm" style="width:100%" onclick="agregarBilletera()">📲 Agregar al celular</button>');
+    if (lim && hoy + t.valor > lim) return rechazo(est, t, `Supera el límite diario de combustible (${cop(lim)}; hoy llevas ${cop(hoy)}).`, '');
+    const s = asegurarSaldo(t.valor);
+    if (!s.ok) return rechazo(est, t, 'Saldo insuficiente en tu Tarjeta Aegis.', '<button class="btn btn-primary btn-sm" style="width:100%" onclick="abrirRecarga()">➕ Recargar</button>');
+    b.querySelector('.scr').innerHTML = 'PROCESANDO…<b>' + cop(t.valor) + '</b>NO RETIRE EL CELULAR';
+    setTimeout(() => aprobar(est, t), 1100);
+  };
+}
+
+function rechazo(est, t, motivo, accion){
+  const b = document.getElementById('payBox');
+  b.querySelector('.dataf').outerHTML = `<div class="dataf"><div class="scr no">RECHAZADA<b>${cop(t.valor)}</b></div></div>`;
+  b.querySelector('#nfcGo').outerHTML = `<p class="ferr">${esc(motivo)}</p>${accion}`;
+}
+
+function aprobar(est, t){
+  const c = COMB[t.fuel], cant = t.valor / est.pr[t.fuel], gana = kmGanados('combustible', t.valor);
+  registrarCompra({ desc:`${c.nom} en ${est.nom}${t.veh ? ' · ' + t.veh.nombre : ''}`, cat:'combustible', total:t.valor, kmUsados:0, aPagar:t.valor, metodo:'aegis', kmGana:gana });
+  const b = document.getElementById('payBox');
+  b.innerHTML = `<h3 style="font-size:1.1rem">✅ Aprobada</h3>
+    <div class="dataf"><div class="scr ok">APROBADA<b>${cop(t.valor)}</b>TARJETA AEGIS •••• DEMO</div></div>
+    <div class="row"><span>${c.ic} ${c.nom} · ${cant.toLocaleString('es-CO', { maximumFractionDigits:2 })} ${c.us}</span><b>${cop(t.valor)}</b></div>
+    <div class="kmline"><span>Kilómetros Aegis ganados</span><b>+${kmTxtN(gana)} Km</b></div>
+    <div class="row" style="margin-top:8px"><span>Saldo restante</span><b>${cop(billetera().saldo)}</b></div>
+    <p class="note">El tanqueo queda en tus movimientos${t.veh ? ' y asociado a ' + esc(t.veh.nombre) : ''}. SIMULACIÓN: no se cobró nada.</p>
+    <button class="btn btn-primary" style="width:100%;margin-top:10px" onclick="cerrarPago()">Listo</button>`;
+  toast('✅ Pago aprobado con Tarjeta Aegis');
+}
 
 /* ---------- cuenta de perfil (DEMO: sin backend, sin contraseña) ---------- */
 const MAX_PERSONAL = 4;
@@ -1797,7 +2070,7 @@ document.getElementById('cuentaModal').addEventListener('click', e => { if (e.ta
 
 function borrarCuenta(){
   if (!confirm('¿Borrar tu cuenta, tus vehículos y tus citas de este navegador?')) return;
-  state = { vehiculos: [], citas: [], tanqueos: [], carrito: {} }; guardar(); cerrarCuenta(); render(); toast('Cuenta borrada de este navegador');
+  state = { vehiculos: [], citas: [], tanqueos: [], carrito: {}, billetera: B0() }; guardar(); cerrarCuenta(); render(); toast('Cuenta borrada de este navegador');
 }
 
 function avisoCupo(){
@@ -1830,7 +2103,7 @@ function renderPerfil(){
 }
 
 const _render = render;
-render = function(){ _render(); renderPerfil(); actualizarBadge(); if (document.querySelector('[data-tab="analisis"].show')) analizar(false); };
+render = function(){ _render(); renderPerfil(); renderBilletera(); actualizarBadge(); if (document.querySelector('[data-tab="analisis"].show')) analizar(false); };
 
 renderBiz(); renderBT(); renderTienda(); renderEnergia();
 render();
