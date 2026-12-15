@@ -6,7 +6,8 @@ Aegis 360 es un garaje digital para carros, motos, bicicletas, scooters, eléctr
 
 - **Etapa:** TRL 4 (prototipo Alpha), BRL 3, CRL 2. Sin clientes ni ingresos todavía.
 - **Lo que existe:** una sola página, `index.html` (HTML, CSS y JavaScript sin frameworks), publicada en GitHub Pages: https://carloswrc.github.io/aegis360
-- **Datos:** todo es demo. Se guarda en `localStorage` del navegador del visitante (clave `aegis360_demo_v1`). No hay backend, base de datos ni cuentas de usuario.
+- **Datos:** todo es demo. Se guarda en `localStorage` del navegador del visitante (clave `aegis360_demo_v1`). No hay backend ni base de datos.
+- **Cuentas (simuladas):** el visitante crea un perfil en el navegador, sin contraseña: personal (hasta 4 vehículos) o de flota y empresa (más de 4, con razón social, NIT y conductor por vehículo). No son cuentas reales; cuando haya backend, el acceso será con código al correo y aceptación de la política de datos.
 - **Integraciones simuladas:** pagos (PSE, Nequi, Daviplata, tarjeta), aseguradoras, talleres aliados, dispositivo OBD2 + GPS y el envío del reporte de siniestro. Ninguna está conectada.
 - **Mapa:** Leaflet 1.9.4 desde cdnjs, con teselas de OpenStreetMap y un filtro CSS oscuro.
 

@@ -247,6 +247,19 @@
   .qty button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
   .modal{position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
   .modal.show{display:flex}
+  .nav-r{display:flex;gap:8px;align-items:center}
+  .acct-tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .acct-tipos label{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;color:var(--text);margin:0}
+  .acct-tipos label:has(input:checked){border-color:var(--accent);background:rgba(255,122,26,.08)}
+  .acct-tipos input{width:auto;margin-right:6px}
+  .acct-tipos small{display:block;color:var(--muted);margin-top:4px;font-size:.76rem}
+  .perfil-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+  .perfil-bar b{font-size:.95rem}
+  .perfil-bar small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+  .cupo{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px;width:220px;max-width:100%}
+  .cupo i{display:block;height:100%;background:var(--accent)}
+  .ferr{color:var(--bad);font-size:.8rem;margin-top:10px;min-height:1em}
+  @media (max-width:560px){.acct-tipos{grid-template-columns:1fr}.nav-r .btn-primary{display:none}}
   .modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(480px,100%);max-height:90vh;overflow-y:auto}
   .pays{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:10px 0 16px}
   .pays label{display:flex;gap:8px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;color:var(--text);font-size:.88rem;margin:0}
@@ -261,7 +274,10 @@
   <div class="wrap">
     <a href="#" class="logo">Aegis<span>360</span></a>
 
-    <button class="btn btn-primary btn-sm" onclick="irTab('analisis')">🤖 Analizar mi garaje</button>
+    <div class="nav-r">
+      <button class="btn btn-ghost btn-sm" id="navCuenta" onclick="abrirCuenta()">👤 Crear cuenta</button>
+      <button class="btn btn-primary btn-sm" onclick="irTab('analisis')">🤖 Analizar mi garaje</button>
+    </div>
   </div>
 </nav>
 <div class="tabbar"><div class="wrap" id="tabs">
@@ -284,6 +300,7 @@
     <p>Registra tus carros, motos y scooters, y Aegis 360 te avisa cuándo cambiar el aceite o las llantas, cuándo vence el SOAT o la póliza, agenda tus servicios, te ofrece seguros a tu medida y, si tienes un siniestro, te conecta con tu aseguradora en un toque.</p>
     <div class="cta">
       <a href="#demo" class="btn btn-primary">🎬 Ver demo de 2 minutos</a>
+      <button class="btn btn-ghost" onclick="abrirCuenta()">👤 Crear mi cuenta</button>
       <a href="#garaje" class="btn btn-ghost">🚗 Armar mi garaje</a>
       <a href="#analisis" class="btn btn-ghost">🤖 Ver análisis IA</a>
       <a href="#siniestro" class="btn btn-ghost">🚨 Ver botón de siniestro</a>
@@ -336,7 +353,9 @@
   <div class="wrap">
     <div class="kicker">Mi garaje · perfil multi-vehículo <span class="demo-badge">DEMO FUNCIONAL</span></div>
     <h2>Registra tus vehículos y recibe alertas inteligentes</h2>
-    <p class="lead">Agrega cada vehículo con sus datos de mantenimiento y documentos. El asistente Aegis calcula su estado, te dice qué hacer y cuándo hay un riesgo. Los datos se guardan solo en tu navegador.</p>
+    <p class="lead">Crea tu cuenta y agrega cada vehículo con sus datos de mantenimiento y documentos. La cuenta personal admite hasta 4 vehículos; para más de 4, o para una empresa o flota, elige la cuenta de flota. El asistente Aegis calcula el estado de cada vehículo y te avisa cuándo hay un riesgo. En esta demo los datos se guardan solo en tu navegador.</p>
+
+    <div class="perfil-bar" id="perfilBar"></div>
 
     <div class="summary">
       <div class="stat"><b id="sVeh">0</b><span>Vehículos</span></div>
@@ -362,6 +381,7 @@
           <div><label>Marca y modelo</label><input id="fNombre" placeholder="Ej: Mazda 2 2020" required></div>
           <div><label>Placa</label><input id="fPlaca" placeholder="ABC123" maxlength="7"></div>
           <div><label>Kilometraje actual</label><input id="fKm" type="number" min="0" placeholder="45000"></div>
+          <div id="wrapConductor" style="display:none"><label>Conductor asignado</label><input id="fConductor" placeholder="Nombre del conductor" maxlength="60"></div>
         </div>
         <div class="fsec">Mantenimiento</div>
         <div class="fgrid">
@@ -566,10 +586,10 @@
     <p class="lead">Cada plan incluye el garaje digital con alertas. Los planes con dispositivo traen OBD2 + GPS, y los que incluyen seguro se emiten con aseguradoras aliadas.</p>
     <div class="plans">
       <div class="plan">
-        <h3>Garaje</h3><p class="for">Para organizar tus vehículos</p>
+        <h3>Garaje</h3><p class="for">Cuenta personal · hasta 4 vehículos</p>
         <div class="price">Gratis<small>Sin dispositivo</small></div>
         <ul><li>Perfil multi-vehículo</li><li>Alertas de aceite, llantas, SOAT y técnico-mecánica</li><li>Agendamiento de servicios</li><li>Cotización de seguros</li></ul>
-        <a href="#garaje" class="btn btn-ghost">Empezar</a>
+        <button class="btn btn-ghost" onclick="abrirCuenta('personal')">Crear cuenta personal</button>
       </div>
       <div class="plan">
         <h3>Conecta</h3><p class="for">Tu vehículo en tiempo real</p>
@@ -585,10 +605,10 @@
         <a href="#contacto" class="btn btn-primary">Quiero este plan</a>
       </div>
       <div class="plan">
-        <h3>Familia y Flota</h3><p class="for">Varios vehículos o empresas</p>
+        <h3>Flota y Empresa</h3><p class="for">Más de 4 vehículos · empresas y flotas</p>
         <div class="price">A la medida<small>Según número de vehículos</small></div>
-        <ul><li>Panel para todos los vehículos</li><li>Reportes de consumo y huella de carbono</li><li>Mantenimiento programado</li><li>Pólizas colectivas con aliados</li></ul>
-        <a href="#contacto" class="btn btn-ghost">Solicitar cotización</a>
+        <ul><li>Panel para todos los vehículos, sin límite</li><li>Conductor asignado por vehículo</li><li>Reportes de consumo y huella de carbono</li><li>Mantenimiento programado</li><li>Pólizas colectivas con aliados</li></ul>
+        <button class="btn btn-ghost" onclick="abrirCuenta('flota')">Crear cuenta de flota</button>
       </div>
     </div>
   </div>
@@ -661,6 +681,7 @@
 
 <div class="toast" id="toast"></div>
 <div class="modal" id="payModal"><div class="box" id="payBox"></div></div>
+<div class="modal" id="cuentaModal"><div class="box" id="cuentaBox" style="width:min(560px,100%)"></div></div>
 
 <script>
 /* ---------- almacenamiento ---------- */
@@ -770,7 +791,7 @@ function render(){
     const estado = e.peor==='bad'?'<span class="pill bad">En riesgo</span>':e.peor==='warn'?'<span class="pill warn">Atención</span>':'<span class="pill ok">Al día</span>';
     return `<div class="veh">
       <div class="veh-h">
-        <div><h4>${ICON[v.tipo]} ${esc(v.nombre)} ${estado}</h4><small>${TIPO[v.tipo]}${v.placa?' · '+esc(v.placa.toUpperCase()):''} · ${(+v.km||0).toLocaleString('es-CO')} km</small></div>
+        <div><h4>${ICON[v.tipo]} ${esc(v.nombre)} ${estado}</h4><small>${TIPO[v.tipo]}${v.placa?' · '+esc(v.placa.toUpperCase()):''} · ${(+v.km||0).toLocaleString('es-CO')} km${v.conductor?' · 👤 '+esc(v.conductor):''}</small></div>
         <div class="score" style="border-color:${col};color:${col}">${e.score}</div>
       </div>
       <div class="items">${e.items.map(i=>`<div class="item"><span class="dot" style="background:${COLOR[i.nivel]}"></span><div><b>${i.nombre}</b><span>${i.detalle}</span></div></div>`).join('')}</div>
@@ -802,14 +823,21 @@ document.getElementById('fTipo').addEventListener('change', e => {
   document.getElementById('wrapAceite').style.display = sinAceite ? 'none':'';
   document.getElementById('wrapAceiteKm').style.display = sinAceite ? 'none':'';
 });
-document.getElementById('vehForm').addEventListener('submit', e => {
-  e.preventDefault();
-  state.vehiculos.push({ tipo:g('fTipo'), nombre:g('fNombre').trim(), placa:g('fPlaca').trim(), km:g('fKm'),
+function leerVehiculo(){
+  return { tipo:g('fTipo'), nombre:g('fNombre').trim(), placa:g('fPlaca').trim(), km:g('fKm'), conductor:g('fConductor').trim(),
     aceiteFecha:g('fAceiteFecha'), aceiteKm:g('fAceiteKm'), llantasFecha:g('fLlantasFecha'), llantasKm:g('fLlantasKm'),
-    mantFecha:g('fMantFecha'), soat:g('fSoat'), rtm:g('fRtm'), poliza:g('fPoliza'), polizaFecha:g('fPolizaFecha') });
-  guardar(); render(); e.target.reset(); document.getElementById('fTipo').dispatchEvent(new Event('change'));
+    mantFecha:g('fMantFecha'), soat:g('fSoat'), rtm:g('fRtm'), poliza:g('fPoliza'), polizaFecha:g('fPolizaFecha') };
+}
+function agregarVehiculo(v){
+  if (!state.perfil) { pendienteVeh = v; abrirCuenta(null, 'Crea tu cuenta para guardar tus vehículos. Es gratis.'); return false; }
+  if (!puedeAgregar()) { avisoCupo(); return false; }
+  state = { ...state, vehiculos: [...state.vehiculos, v] };
+  guardar(); render();
+  const f = document.getElementById('vehForm'); f.reset(); document.getElementById('fTipo').dispatchEvent(new Event('change'));
   toast('✅ Vehículo agregado a tu garaje');
-});
+  return true;
+}
+document.getElementById('vehForm').addEventListener('submit', e => { e.preventDefault(); agregarVehiculo(leerVehiculo()); });
 function quitar(i){ state.vehiculos.splice(i,1); state.citas = state.citas.filter(c=>c.veh!=i).map(c=>({...c, veh: c.veh>i?c.veh-1:c.veh})); guardar(); render(); }
 function actualizarKm(i){ const n = prompt('Kilometraje actual de ' + state.vehiculos[i].nombre + ':', state.vehiculos[i].km || ''); if (n!==null && n!=='' && !isNaN(n)) { state.vehiculos[i].km = n; guardar(); render(); toast('Kilometraje actualizado'); } }
 function borrarTodo(){ state = { ...state, vehiculos:[], citas:[] }; guardar(); render(); }
@@ -821,7 +849,10 @@ function cargarEjemplo(){
     { tipo:'scooter', nombre:'Xiaomi Scooter 4 Pro', placa:'', km:'2100', aceiteFecha:'', aceiteKm:'', llantasFecha:sumar(-300), llantasKm:'0', mantFecha:sumar(-60), soat:'', rtm:'', poliza:'no', polizaFecha:'' },
     { tipo:'bici', nombre:'Trek Marlin 7 (MTB)', placa:'', km:'3400', aceiteFecha:'', aceiteKm:'', llantasFecha:sumar(-700), llantasKm:'200', mantFecha:sumar(-210), soat:'', rtm:'', poliza:'no', polizaFecha:'' }
   ];
-  state.citas = []; guardar(); render(); renderTienda(); toast('Vehículos de ejemplo cargados');
+  if (!state.perfil) state.perfil = { tipo:'flota', titular:'persona', nombre:'Usuario de ejemplo', correo:'ejemplo@aegis360.demo', celular:'', ciudad:'Bogotá', tam:'5-20', ejemplo:true };
+  let aviso = 'Vehículos de ejemplo cargados';
+  if (state.perfil.tipo === 'personal') { state.vehiculos = state.vehiculos.slice(0, MAX_PERSONAL); aviso = 'Se cargaron 4 vehículos: es el máximo de la cuenta personal'; }
+  state.citas = []; guardar(); render(); renderTienda(); toast(aviso);
 }
 
 /* ---------- citas ---------- */
@@ -1355,8 +1386,135 @@ function actualizarBadge(){
   const n = state.vehiculos.filter(v => evaluar(v).peor === 'bad').length;
   b.textContent = n; b.style.display = n ? '' : 'none';
 }
+/* ---------- cuenta de perfil (DEMO: sin backend, sin contraseña) ---------- */
+const MAX_PERSONAL = 4;
+const TAM_FLOTA = { '5-20':'5 a 20 vehículos', '21-50':'21 a 50 vehículos', '51-200':'51 a 200 vehículos', '200+':'Más de 200 vehículos' };
+const SECTORES = { carga:'Transporte de carga', pasajeros:'Transporte de pasajeros o escolar', domicilios:'Logística y domicilios', renta:'Renta de vehículos', propia:'Empresa con vehículos propios', otro:'Otro' };
+const RE_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const RE_CELULAR = /^3\d{9}$/;
+const RE_NIT = /^\d{6,10}(-?\d)?$/;
+let pendienteVeh = null;
+
+const esFlota = () => state.perfil && state.perfil.tipo === 'flota';
+const puedeAgregar = () => esFlota() || state.vehiculos.length < MAX_PERSONAL;
+const opciones = (obj, sel) => Object.entries(obj).map(([k,t]) => `<option value="${k}" ${k===sel?'selected':''}>${t}</option>`).join('');
+
+function abrirCuenta(tipoInicial, mensaje){
+  const p = state.perfil || {};
+  const tipo = tipoInicial || p.tipo || (state.vehiculos.length > MAX_PERSONAL ? 'flota' : 'personal');
+  const b = document.getElementById('cuentaBox');
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.1rem">${state.perfil && !p.ejemplo ? '👤 Mi cuenta' : '👤 Crea tu cuenta en Aegis 360'}</h3><button class="btn btn-ghost btn-sm" type="button" onclick="cerrarCuenta()" aria-label="Cerrar">✕</button></div>
+    ${mensaje ? `<p style="color:var(--muted);margin-top:6px">${esc(mensaje)}</p>` : ''}
+    <form id="cuentaForm" autocomplete="off" novalidate>
+      <div class="acct-tipos">
+        <label><input type="radio" name="ctipo" value="personal" ${tipo==='personal'?'checked':''}>🙋 Personal<small>Para ti y tu familia · hasta ${MAX_PERSONAL} vehículos</small></label>
+        <label><input type="radio" name="ctipo" value="flota" ${tipo==='flota'?'checked':''}>🏢 Flota o empresa<small>Más de ${MAX_PERSONAL} vehículos · empresas y flotas</small></label>
+      </div>
+      <div id="cFlota">
+        <div class="fgrid">
+          <div><label>Titular</label><select id="cTitular">${opciones({empresa:'Empresa (persona jurídica)', persona:'Persona natural'}, p.titular || 'empresa')}</select></div>
+          <div><label>Tamaño de la flota</label><select id="cTam">${opciones(TAM_FLOTA, p.tam)}</select></div>
+        </div>
+        <div class="fgrid" id="cEmpresa" style="margin-top:12px">
+          <div><label>Razón social</label><input id="cRazon" maxlength="100" value="${esc(p.razon)}" placeholder="Transportes Ejemplo S.A.S."></div>
+          <div><label>NIT</label><input id="cNit" maxlength="13" value="${esc(p.nit)}" placeholder="900123456-7"></div>
+          <div><label>Sector</label><select id="cSector">${opciones(SECTORES, p.sector)}</select></div>
+        </div>
+      </div>
+      <div class="fsec" id="cRespTit">Tus datos</div>
+      <div class="fgrid">
+        <div><label>Nombre completo</label><input id="cNombre" maxlength="80" value="${esc(p.ejemplo ? '' : p.nombre)}" placeholder="Nombre y apellido"></div>
+        <div><label>Correo electrónico</label><input id="cCorreo" type="email" maxlength="100" value="${esc(p.ejemplo ? '' : p.correo)}" placeholder="tucorreo@ejemplo.com"></div>
+        <div><label>Celular (opcional)</label><input id="cCelular" inputmode="numeric" maxlength="10" value="${esc(p.celular)}" placeholder="3001234567"></div>
+        <div><label>Ciudad</label><input id="cCiudad" maxlength="60" value="${esc(p.ciudad || 'Bogotá')}"></div>
+      </div>
+      <div class="ferr" id="cErr" role="alert"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:6px" type="submit">${state.perfil && !p.ejemplo ? 'Guardar cambios' : 'Crear cuenta gratis'}</button>
+      ${state.perfil && !p.ejemplo ? '<button class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px" type="button" onclick="borrarCuenta()">Borrar mi cuenta y mis vehículos de este navegador</button>' : ''}
+      <p class="note">DEMO: la cuenta y los vehículos se guardan solo en este navegador; no se envían a ningún servidor ni se pide contraseña. En la versión real entrarás con un código enviado a tu correo y aceptarás la política de tratamiento de datos personales antes de crear la cuenta.</p>
+    </form>`;
+  const f = document.getElementById('cuentaForm');
+  const sync = () => {
+    const flota = f.querySelector('input[name=ctipo]:checked').value === 'flota';
+    const empresa = document.getElementById('cTitular').value === 'empresa';
+    document.getElementById('cFlota').style.display = flota ? '' : 'none';
+    document.getElementById('cEmpresa').style.display = flota && empresa ? '' : 'none';
+    document.getElementById('cRespTit').textContent = flota && empresa ? 'Responsable de la cuenta' : 'Tus datos';
+  };
+  f.addEventListener('change', sync); sync();
+  f.addEventListener('submit', e => { e.preventDefault(); guardarCuenta(f); });
+  document.getElementById('cuentaModal').classList.add('show');
+  document.getElementById('cNombre').focus();
+}
+
+function validarCuenta(c){
+  if (c.nombre.length < 3) return 'Escribe tu nombre completo.';
+  if (!RE_CORREO.test(c.correo)) return 'Revisa el correo electrónico.';
+  if (c.celular && !RE_CELULAR.test(c.celular)) return 'El celular debe tener 10 dígitos y empezar por 3.';
+  if (c.tipo === 'flota' && c.titular === 'empresa') {
+    if (c.razon.length < 3) return 'Escribe la razón social de la empresa.';
+    if (!RE_NIT.test(c.nit)) return 'Revisa el NIT (solo números, con o sin dígito de verificación).';
+  }
+  if (c.tipo === 'personal' && state.vehiculos.length > MAX_PERSONAL) return `Tienes ${state.vehiculos.length} vehículos; la cuenta personal admite hasta ${MAX_PERSONAL}. Elige la cuenta de flota.`;
+  return '';
+}
+
+function guardarCuenta(f){
+  const v = id => document.getElementById(id).value.trim();
+  const tipo = f.querySelector('input[name=ctipo]:checked').value;
+  const base = { tipo, nombre:v('cNombre'), correo:v('cCorreo').toLowerCase(), celular:v('cCelular').replace(/\s/g,''), ciudad:v('cCiudad') };
+  const flota = tipo === 'flota' ? { titular:v('cTitular'), tam:v('cTam'), razon:v('cRazon'), nit:v('cNit').replace(/\s/g,''), sector:v('cSector') } : {};
+  const cuenta = { ...base, ...flota, creada: (state.perfil && !state.perfil.ejemplo && state.perfil.creada) || iso(new Date()) };
+  if (tipo === 'flota' && cuenta.titular !== 'empresa') { cuenta.razon = ''; cuenta.nit = ''; cuenta.sector = ''; }
+  const err = validarCuenta(cuenta);
+  document.getElementById('cErr').textContent = err;
+  if (err) return;
+  const nueva = !state.perfil || state.perfil.ejemplo;
+  state = { ...state, perfil: cuenta };
+  guardar(); cerrarCuenta(); render();
+  toast(nueva ? '✅ Cuenta creada (demo)' : '✅ Cuenta actualizada');
+  if (pendienteVeh) { const pv = pendienteVeh; pendienteVeh = null; agregarVehiculo(pv); }
+}
+
+function cerrarCuenta(){ document.getElementById('cuentaModal').classList.remove('show'); }
+document.getElementById('cuentaModal').addEventListener('click', e => { if (e.target.id === 'cuentaModal') { pendienteVeh = null; cerrarCuenta(); } });
+
+function borrarCuenta(){
+  if (!confirm('¿Borrar tu cuenta, tus vehículos y tus citas de este navegador?')) return;
+  state = { vehiculos: [], citas: [] }; guardar(); cerrarCuenta(); render(); toast('Cuenta borrada de este navegador');
+}
+
+function avisoCupo(){
+  abrirCuenta('flota', `La cuenta personal admite hasta ${MAX_PERSONAL} vehículos. Cambia a cuenta de flota o empresa para agregar más.`);
+}
+
+function renderPerfil(){
+  const bar = document.getElementById('perfilBar'), nav = document.getElementById('navCuenta');
+  const p = state.perfil;
+  document.getElementById('wrapConductor').style.display = esFlota() ? '' : 'none';
+  if (!p) {
+    nav.textContent = '👤 Crear cuenta';
+    bar.innerHTML = `<div><b>Aún no tienes cuenta</b><small>Crea tu cuenta gratis para guardar tus vehículos: personal (hasta ${MAX_PERSONAL}) o de flota y empresa (más de ${MAX_PERSONAL}).</small></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" onclick="abrirCuenta('personal')">🙋 Cuenta personal</button><button class="btn btn-ghost btn-sm" onclick="abrirCuenta('flota')">🏢 Cuenta de flota</button></div>`;
+    return;
+  }
+  const n = state.vehiculos.length;
+  const quien = p.tipo === 'flota' && p.titular === 'empresa' ? esc(p.razon) : esc(p.nombre);
+  const primerNombre = (p.nombre || 'Mi cuenta').split(' ')[0];
+  nav.textContent = '👤 ' + primerNombre;
+  const detalle = p.tipo === 'flota'
+    ? `🏢 Cuenta de flota${p.titular === 'empresa' ? ' · NIT ' + esc(p.nit) + ' · ' + (SECTORES[p.sector] || '') : ' · persona natural'} · ${TAM_FLOTA[p.tam] || ''}${p.titular === 'empresa' ? ' · Responsable: ' + esc(p.nombre) : ''}`
+    : `🙋 Cuenta personal · ${esc(p.correo)}`;
+  const cupo = p.tipo === 'personal'
+    ? `<small>${n} de ${MAX_PERSONAL} vehículos</small><div class="cupo"><i style="width:${Math.min(100, n / MAX_PERSONAL * 100)}%"></i></div>`
+    : `<small>${n} vehículo${n === 1 ? '' : 's'} en la flota · sin límite</small>`;
+  bar.innerHTML = `<div><b>${quien}${p.ejemplo ? ' <span class="demo-badge">EJEMPLO</span>' : ''}</b><small>${detalle}</small>${cupo}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${p.ejemplo ? '<button class="btn btn-primary btn-sm" onclick="abrirCuenta()">Crear mi cuenta</button>' : '<button class="btn btn-ghost btn-sm" onclick="abrirCuenta()">✏️ Editar cuenta</button>'}
+    ${p.tipo === 'personal' && n >= MAX_PERSONAL ? '<button class="btn btn-primary btn-sm" onclick="avisoCupo()">Pasar a cuenta de flota</button>' : ''}</div>`;
+}
+
 const _render = render;
-render = function(){ _render(); actualizarBadge(); if (document.querySelector('[data-tab="analisis"].show')) analizar(false); };
+render = function(){ _render(); renderPerfil(); actualizarBadge(); if (document.querySelector('[data-tab="analisis"].show')) analizar(false); };
 
 renderBiz(); renderBT(); renderTienda();
 render();
