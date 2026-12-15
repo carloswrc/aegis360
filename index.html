@@ -248,6 +248,13 @@
   .modal{position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
   .modal.show{display:flex}
   .vficha .box{width:min(820px,100%)}
+  .carta-wrap{display:grid;gap:16px;grid-template-columns:300px 1fr;align-items:start;margin-top:14px;padding:16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+  .carta-wrap img{width:100%;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5);display:block}
+  .carta-acts{display:grid;gap:8px}
+  .cv-tab{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:10px}
+  .cv-tab td{padding:8px 10px;border-bottom:1px solid var(--line)}
+  .cv-tab td:first-child{color:var(--muted)}
+  @media (max-width:700px){.carta-wrap{grid-template-columns:1fr}.carta-wrap img{max-width:320px;margin:0 auto}}
   .fx-fotos{display:grid;gap:8px;grid-template-columns:2fr 1fr;margin-top:12px}
   .fx-main{aspect-ratio:4/3;border-radius:14px;background:var(--bg);border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:3rem}
   .fx-main img{width:100%;height:100%;object-fit:cover}
@@ -1413,7 +1420,7 @@ function irTab(t, ancla){
   if (t === 'energia') renderEnergia();
 }
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => irTab(b.dataset.go)));
-window.addEventListener('hashchange', () => { const h = location.hash.slice(1); const t = TABS.includes(h) ? h : tabDe(h); if (t && !document.querySelector(`[data-tab="${t}"].show`)) irTab(t); });
+window.addEventListener('hashchange', () => { if (location.hash.startsWith('#carta=')) { verCartaRecibida(location.hash.slice(7)); return; } const h = location.hash.slice(1); const t = TABS.includes(h) ? h : tabDe(h); if (t && !document.querySelector(`[data-tab="${t}"].show`)) irTab(t); });
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const id = a.getAttribute('href').slice(1); if (!id) return;
@@ -2105,19 +2112,19 @@ function copiar(txt){
 /* --- checklist de seguridad y documentos (para circular y para vender) --- */
 function checklist(v){
   const e = evaluar(v), item = n => e.items.find(x => x.nombre === n);
-  const auto = (n, tit, nota) => { const it = item(n); if (!it) return null; return { tit, ok: it.nivel === 'ok', det: it.detalle, nota, auto:true }; };
+  const auto = (n, tit, nota, cod) => { const it = item(n); if (!it) return null; return { tit, ok: it.nivel === 'ok', det: it.detalle, nota, auto:true, cod }; };
   const ck = v.check || {};
   return [
-    auto('SOAT', 'SOAT vigente', 'Obligatorio para circular y para el traspaso'),
-    !['bici','scooter'].includes(v.tipo) ? (auto('Técnico-mecánica', 'Revisión técnico-mecánica vigente', 'Si aplica según la antigüedad del vehículo') || { tit:'Revisión técnico-mecánica vigente', ok:false, det:'Sin fecha registrada', nota:'Si aplica según la antigüedad del vehículo', auto:true }) : null,
-    auto('Comparendos (SIMIT)', 'Sin comparendos en SIMIT', 'En el traspaso, comprador y vendedor deben estar a paz y salvo de multas'),
-    { tit:'Impuesto vehicular al día', ok:!!ck.impuesto, det:'Se valida en la Secretaría de Hacienda del lugar de matrícula', key:'impuesto' },
-    { tit:'Sin prenda, embargo ni limitaciones', ok:!!ck.sinPrenda, det:'Verifícalo en el certificado de tradición o en el histórico del RUNT', key:'sinPrenda' },
-    { tit:'Licencia de tránsito a nombre del vendedor', ok:!!ck.licencia, det:'El propietario debe coincidir con el RUNT', key:'licencia' },
-    auto('Aceite', 'Cambio de aceite al día', 'Según la referencia general; manda el manual del fabricante'),
-    auto('Llantas', 'Llantas en buen estado', 'Revisa el labrado y la fecha de fabricación'),
-    { tit:'Peritaje reciente', ok:!!ck.peritaje, det:'Recomendado antes de vender o comprar', key:'peritaje' },
-    v.poliza === 'si' ? auto('Póliza todo riesgo', 'Póliza todo riesgo vigente', 'Opcional') : null
+    auto('SOAT', 'SOAT vigente', 'Obligatorio para circular y para el traspaso', 'S'),
+    !['bici','scooter'].includes(v.tipo) ? (auto('Técnico-mecánica', 'Revisión técnico-mecánica vigente', 'Si aplica según la antigüedad del vehículo', 'R') || { tit:'Revisión técnico-mecánica vigente', ok:false, det:'Sin fecha registrada', nota:'Si aplica según la antigüedad del vehículo', auto:true, cod:'R' }) : null,
+    auto('Comparendos (SIMIT)', 'Sin comparendos en SIMIT', 'En el traspaso, comprador y vendedor deben estar a paz y salvo de multas', 'M'),
+    { tit:'Impuesto vehicular al día', ok:!!ck.impuesto, det:'Se valida en la Secretaría de Hacienda del lugar de matrícula', key:'impuesto', cod:'I' },
+    { tit:'Sin prenda, embargo ni limitaciones', ok:!!ck.sinPrenda, det:'Verifícalo en el certificado de tradición o en el histórico del RUNT', key:'sinPrenda', cod:'P' },
+    { tit:'Licencia de tránsito a nombre del vendedor', ok:!!ck.licencia, det:'El propietario debe coincidir con el RUNT', key:'licencia', cod:'L' },
+    auto('Aceite', 'Cambio de aceite al día', 'Según la referencia general; manda el manual del fabricante', 'A'),
+    auto('Llantas', 'Llantas en buen estado', 'Revisa el labrado y la fecha de fabricación', 'N'),
+    { tit:'Peritaje reciente', ok:!!ck.peritaje, det:'Recomendado antes de vender o comprar', key:'peritaje', cod:'T' },
+    v.poliza === 'si' ? auto('Póliza todo riesgo', 'Póliza todo riesgo vigente', 'Opcional', 'Z') : null
   ].filter(Boolean);
 }
 
@@ -2131,6 +2138,17 @@ function abrirFicha(i){
   const sel = (id, arr, val) => `<select id="${id}"><option value="">—</option>${arr.map(x => `<option ${x === val ? 'selected' : ''}>${x}</option>`).join('')}</select>`;
   const lista = checklist(v), okN = lista.filter(x => x.ok).length;
   document.getElementById('fichaBox').innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><h3 style="font-size:1.2rem">🧾 Ficha técnica · ${ICON[v.tipo]} ${esc(v.nombre)}</h3><small style="color:var(--muted)">${TIPO[v.tipo]} · ${(+v.km || 0).toLocaleString('es-CO')} km${v.placa ? ' · Placa ' + esc(placaMostrar(v)) : ''}</small></div><button class="btn btn-ghost btn-sm no-print" onclick="cerrarFicha()" aria-label="Cerrar">✕</button></div>
+    <div class="carta-wrap no-print">
+      <div><img id="cartaImg" alt="Carta de venta del vehículo"></div>
+      <div class="carta-acts">
+        <h4 style="font-size:1rem">🃏 Carta de venta</h4>
+        <p class="note" style="margin:0">Tu vehículo como carta de colección: foto, estadísticas y un código QR que abre la ficha completa. Se actualiza al guardar los datos de abajo.</p>
+        <button class="btn btn-primary" onclick="compartirFicha('carta')">📤 Compartir carta (imagen)</button>
+        <button class="btn btn-ghost" onclick="compartirFicha('descargar')">⬇️ Descargar carta</button>
+        <button class="btn btn-ghost" onclick="guardarFicha(false);pintarCarta()">🔄 Actualizar carta</button>
+        <label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--muted);font-size:.8rem"><input type="checkbox" id="xContacto" style="width:auto" ${vt.contacto !== false ? 'checked' : ''} onchange="guardarFicha(false);pintarCarta()"> Incluir mi nombre y celular en el QR</label>
+      </div>
+    </div>
     <div class="fx-fotos">
       <div class="fx-main" id="fxMain">${fotos.length ? `<img src="${fotos[0]}" alt="Foto principal de ${esc(v.nombre)}">` : ICON[v.tipo]}</div>
       <div class="fx-thumbs">${fotos.map((f, k) => `<div class="fx-th" onclick="document.getElementById('fxMain').innerHTML='<img src=&quot;'+this.querySelector('img').src+'&quot; alt=&quot;&quot;>'"><img src="${f}" alt="Foto ${k + 1}"><button class="no-print" onclick="event.stopPropagation();quitarFoto(${k})" aria-label="Quitar foto">✕</button></div>`).join('')}
@@ -2146,6 +2164,8 @@ function abrirFicha(i){
       <div><label>Combustible</label>${sel('xComb', COMBS, v.comb)}</div>
       <div><label>Servicio</label>${sel('xServ', SERVS, v.serv)}</div>
       <div><label>Ciudad de matrícula</label><input id="xCiudad" maxlength="40" value="${esc(v.ciudad)}"></div>
+      <div><label>Potencia (hp)</label><input id="xHp" type="number" min="0" value="${esc(v.hp)}" placeholder="Según ficha del fabricante"></div>
+      <div><label>Número de dueños</label><input id="xDuenos" type="number" min="1" max="20" value="${esc(v.duenos)}"></div>
     </div>
     <div class="fsec">Checklist de seguridad y documentos</div>
     <div class="chk-sum"><span>${okN} de ${lista.length} verificados</span><div class="bar"><i style="width:${Math.round(okN / lista.length * 100)}%"></i></div></div>
@@ -2160,13 +2180,14 @@ function abrirFicha(i){
     <div class="share no-print">
       <button class="btn wa" onclick="compartirFicha('wa')">💬 WhatsApp</button>
       <button class="btn btn-ghost" onclick="compartirFicha('mail')">✉️ Correo</button>
-      <button class="btn btn-ghost" onclick="compartirFicha('share')">📤 Compartir con foto</button>
+      <button class="btn btn-ghost" onclick="compartirFicha('carta')">🃏 Compartir carta</button>
       <button class="btn btn-ghost" onclick="compartirFicha('pdf')">🖨️ PDF / imprimir</button>
     </div>
     <button class="btn btn-primary no-print" style="width:100%;margin-top:10px" onclick="guardarFicha(true)">Guardar ficha</button>
     <p class="note">DEMO. La ficha muestra la información que registró el propietario y la fecha de su última consulta en SIMIT. Por seguridad no incluye números de motor ni de chasis. Antes de comprar, verifica siempre en el RUNT (histórico vehicular) y en SIMIT, y haz un peritaje.</p>`;
   document.getElementById('fichaBox').querySelectorAll('[data-ck]').forEach(c => c.addEventListener('change', () => { guardarFicha(false); abrirFicha(FX); }));
   document.getElementById('fichaModal').classList.add('show');
+  pintarCarta();
 }
 
 const enmascarar = pl => pl ? pl.slice(0, 3) + '•'.repeat(Math.max(0, pl.length - 3)) : '—';
@@ -2176,8 +2197,8 @@ function guardarFicha(cerrar){
   const x = id => document.getElementById(id).value.trim();
   const v = state.vehiculos[FX], check = { ...(v.check || {}) };
   document.querySelectorAll('#fichaBox [data-ck]').forEach(c => { check[c.dataset.ck] = c.checked; });
-  const ok = actualizarVeh(FX, { anio:x('xAnio'), color:x('xColor'), cc:x('xCc'), km:x('xKm') || v.km, trans:x('xTrans'), comb:x('xComb'), serv:x('xServ'), ciudad:x('xCiudad'), check,
-    venta:{ precio:x('xPrecio'), placa:x('xPlaca'), desc:x('xDesc') } });
+  const ok = actualizarVeh(FX, { anio:x('xAnio'), color:x('xColor'), cc:x('xCc'), km:x('xKm') || v.km, trans:x('xTrans'), comb:x('xComb'), serv:x('xServ'), ciudad:x('xCiudad'), hp:x('xHp'), duenos:x('xDuenos'), check,
+    venta:{ precio:x('xPrecio'), placa:x('xPlaca'), desc:x('xDesc'), contacto: document.getElementById('xContacto').checked } });
   if (ok && cerrar) { cerrarFicha(); render(); toast('✅ Ficha guardada'); }
   return ok;
 }
@@ -2195,7 +2216,7 @@ document.getElementById('fichaModal').addEventListener('click', e => { if (e.tar
 
 function fichaTexto(v){
   const p = state.perfil || {}, vt = v.venta || {}, lista = checklist(v);
-  const datos = [v.anio && 'Modelo ' + v.anio, (+v.km || 0).toLocaleString('es-CO') + ' km', v.color, v.cc && v.cc + ' cc', v.trans, v.comb, v.serv].filter(Boolean).join(' · ');
+  const datos = [v.anio && 'Modelo ' + v.anio, (+v.km || 0).toLocaleString('es-CO') + ' km', v.color, v.cc && v.cc + ' cc', v.hp && v.hp + ' hp', v.trans, v.comb, v.serv, v.duenos && v.duenos + (v.duenos == 1 ? ' dueño' : ' dueños')].filter(Boolean).join(' · ');
   return [
     `${ICON[v.tipo]} ${vt.precio ? 'EN VENTA: ' : ''}${v.nombre}${vt.precio ? ' — ' + cop(+vt.precio) : ''}`,
     datos,
@@ -2205,6 +2226,7 @@ function fichaTexto(v){
     ...lista.map(x => `${x.ok ? '✅' : x.auto ? '⚠️' : '⬜'} ${x.tit}${x.auto && x.det ? ' (' + x.det + ')' : ''}`),
     vt.desc ? '\n' + vt.desc : '',
     p.nombre && !p.ejemplo ? `\nContacto: ${p.nombre}${p.celular ? ' · ' + p.celular : ''}` : '',
+    '\nVer ficha: ' + urlCarta(v),
     '\nFicha generada en Aegis 360 (demo). Antes de comprar, verifica en RUNT y SIMIT.'
   ].filter(x => x !== '').join('\n');
 }
@@ -2215,6 +2237,7 @@ async function compartirFicha(modo){
   if (modo === 'wa') return window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
   if (modo === 'mail') { location.href = `mailto:?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(txt)}`; return; }
   if (modo === 'pdf') { document.body.classList.add('print-ficha'); window.print(); setTimeout(() => document.body.classList.remove('print-ficha'), 500); return; }
+  if (modo === 'descargar' || modo === 'carta') return compartirCarta(v, txt, asunto, modo);
   if (!navigator.share) { copiar(txt); toast('Tu navegador no permite compartir: copiamos el texto'); return; }
   try {
     const datos = { title: asunto, text: txt };
@@ -2224,6 +2247,165 @@ async function compartirFicha(modo){
     }
     await navigator.share(datos);
   } catch (e) { if (e.name !== 'AbortError') toast('No se pudo compartir'); }
+}
+
+/* ---------- carta de venta tipo coleccionable (imagen + QR) ---------- */
+const CARTA_W = 1080, CARTA_H = 1512;
+const CARTA_COLOR = { carro:'#ff7a1a', moto:'#ef4444', electrico:'#22c55e', camion:'#f5b301', bici:'#06b6d4', scooter:'#a855f7' };
+
+function cartaDatos(v){
+  const vt = v.venta || {}, p = state.perfil || {}, lista = checklist(v), e = evaluar(v);
+  return { n:v.nombre, t:v.tipo, a:v.anio || '', k:+v.km || 0, c:v.color || '', cc:v.cc || '', hp:v.hp || '', tr:v.trans || '', cb:v.comb || '', sv:v.serv || '',
+    ci:v.ciudad || '', d:v.duenos || '', p:+vt.precio || 0, pl:v.placa ? placaMostrar(v) : '', s:e.score,
+    ck:lista.map(x => x.ok ? x.cod : x.cod.toLowerCase()).join(''), f:iso(new Date()).replace(/-/g, ''),
+    ct: vt.contacto !== false && p.nombre && !p.ejemplo ? [p.nombre, p.celular || ''] : null };
+}
+const CK_TIT = { S:'SOAT vigente', R:'Revisión técnico-mecánica vigente', M:'Sin comparendos en SIMIT', I:'Impuesto vehicular al día', P:'Sin prenda, embargo ni limitaciones', L:'Licencia de tránsito a nombre del vendedor', A:'Cambio de aceite al día', N:'Llantas en buen estado', T:'Peritaje reciente', Z:'Póliza todo riesgo vigente' };
+const CARTA_CAMPOS = ['n','t','a','k','c','cc','hp','tr','cb','sv','ci','d','p','pl','s','ck','f','cn','cc2'];
+function empacar(d){
+  const plano = { ...d, cn: d.ct ? d.ct[0] : '', cc2: d.ct ? d.ct[1] : '' };
+  return '1~' + CARTA_CAMPOS.map(k => String(plano[k] == null || plano[k] === 0 ? '' : plano[k]).replace(/~/g, '-')).join('~').replace(/~+$/, '');
+}
+function desempacar(txt){
+  const partes = txt.split('~'); if (partes.shift() !== '1') throw new Error('versión');
+  const d = {}; CARTA_CAMPOS.forEach((k, i) => { d[k] = partes[i] || ''; });
+  d.k = +d.k || 0; d.p = +d.p || 0; d.s = +d.s || 0; d.ct = d.cn ? [d.cn, d.cc2] : null;
+  return d;
+}
+const b64urlTxt = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const deB64urlTxt = t => decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
+function urlCarta(v){ return location.origin + location.pathname + '#carta=' + b64urlTxt(empacar(cartaDatos(v))); }
+const ckLista = ck => String(ck || '').split('').filter(c => CK_TIT[c.toUpperCase()]).map(c => ({ ok: c === c.toUpperCase(), tit: CK_TIT[c.toUpperCase()] }));
+
+function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function textoAjustado(ctx, txt, maxW, size, peso){ let s = size; do { ctx.font = `${peso} ${s}px Sora, Inter, sans-serif`; s -= 2; } while (ctx.measureText(txt).width > maxW && s > 26); }
+const cargarImg = src => new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+
+function dibujarMarco(ctx, col){
+  const g = ctx.createLinearGradient(0, 0, CARTA_W, CARTA_H); g.addColorStop(0, col); g.addColorStop(.5, '#1e293b'); g.addColorStop(1, col);
+  ctx.fillStyle = g; rr(ctx, 0, 0, CARTA_W, CARTA_H, 56); ctx.fill();
+  ctx.fillStyle = '#0b1220'; rr(ctx, 28, 28, CARTA_W - 56, CARTA_H - 56, 40); ctx.fill();
+  ctx.strokeStyle = col; ctx.lineWidth = 4; rr(ctx, 44, 44, CARTA_W - 88, CARTA_H - 88, 30); ctx.stroke();
+}
+
+function dibujarCabecera(ctx, d, col){
+  ctx.fillStyle = col; rr(ctx, 64, 64, CARTA_W - 128, 120, 22); ctx.fill();
+  ctx.fillStyle = '#fff'; textoAjustado(ctx, d.n, CARTA_W - 330, 60, 800); ctx.textBaseline = 'middle'; ctx.fillText(d.n, 92, 124);
+  ctx.font = '700 30px Inter, sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText(d.pl || TIPO[d.t], CARTA_W - 92, 108); ctx.font = '600 24px Inter, sans-serif'; ctx.fillText(TIPO[d.t].toUpperCase(), CARTA_W - 92, 146);
+  ctx.textAlign = 'left';
+}
+
+function dibujarFoto(ctx, img, d, col){
+  const x = 64, y = 204, w = CARTA_W - 128, h = 560;
+  ctx.save(); rr(ctx, x, y, w, h, 24); ctx.clip();
+  if (img) { const k = Math.max(w / img.width, h / img.height), iw = img.width * k, ih = img.height * k; ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); }
+  else { const g = ctx.createLinearGradient(x, y, x, y + h); g.addColorStop(0, '#1e293b'); g.addColorStop(1, '#0f172a'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); ctx.font = '260px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ICON[d.t], CARTA_W / 2, y + h / 2); ctx.textAlign = 'left'; }
+  ctx.restore();
+  ctx.strokeStyle = col; ctx.lineWidth = 6; rr(ctx, x, y, w, h, 24); ctx.stroke();
+  if (d.p) {
+    const t = 'EN VENTA ' + cop(d.p); ctx.font = '800 44px Sora, Inter, sans-serif'; const tw = ctx.measureText(t).width;
+    ctx.fillStyle = col; rr(ctx, x + 24, y + h - 96, tw + 48, 72, 18); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(t, x + 48, y + h - 60);
+  }
+  ctx.fillStyle = 'rgba(11,18,32,.82)'; rr(ctx, x + w - 250, y + 20, 226, 56, 14); ctx.fill();
+  ctx.fillStyle = '#fbbf24'; ctx.font = '700 26px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('SIMULACIÓN', x + w - 137, y + 49); ctx.textAlign = 'left';
+}
+
+function filasCarta(d){
+  const L = ckLista(d.ck), okN = L.filter(x => x.ok).length;
+  return [
+    ['Año modelo', d.a || '—'], ['Kilometraje', (+d.k || 0).toLocaleString('es-CO') + ' km'], ['Cilindraje', d.cc ? d.cc + ' cc' : '—'],
+    ['Potencia', d.hp ? d.hp + ' hp' : '—'], ['Transmisión', d.tr || '—'], ['Combustible', d.cb || '—'],
+    ['Estado Aegis', (d.s || 0) + '/100', (d.s || 0) / 100], ['Documentos al día', okN + ' de ' + L.length, L.length ? okN / L.length : 0]
+  ];
+}
+
+function dibujarStats(ctx, d, col){
+  const x = 64, y0 = 790, w = 640, fh = 64;
+  filasCarta(d).forEach((f, i) => {
+    const y = y0 + i * fh;
+    ctx.fillStyle = i % 2 ? '#111a2e' : '#16213a'; rr(ctx, x, y, w, fh - 6, 12); ctx.fill();
+    ctx.fillStyle = '#9aa8c3'; ctx.font = '600 28px Inter, sans-serif'; ctx.textBaseline = 'middle'; ctx.fillText(f[0], x + 22, y + fh / 2 - 3);
+    ctx.fillStyle = '#fff'; ctx.font = '800 30px Sora, Inter, sans-serif'; ctx.textAlign = 'right'; ctx.fillText(f[1], x + w - 22, y + fh / 2 - 3); ctx.textAlign = 'left';
+    if (f[2] != null) {
+      ctx.font = '600 28px Inter, sans-serif'; const bx = x + 22 + ctx.measureText(f[0]).width + 18;
+      ctx.font = '800 30px Sora, Inter, sans-serif'; const bw = (x + w - 22 - ctx.measureText(f[1]).width - 18) - bx;
+      if (bw > 40) { ctx.fillStyle = '#334155'; rr(ctx, bx, y + fh / 2 - 9, bw, 12, 6); ctx.fill(); ctx.fillStyle = f[2] >= .8 ? '#22c55e' : f[2] >= .5 ? '#f5b301' : '#ef4444'; rr(ctx, bx, y + fh / 2 - 9, Math.max(12, bw * f[2]), 12, 6); ctx.fill(); }
+    }
+  });
+  const sub = [d.c, d.ci && 'Matrícula ' + d.ci, d.d && d.d + (d.d == 1 ? ' dueño' : ' dueños'), d.sv].filter(Boolean).join(' · ');
+  ctx.fillStyle = '#cbd5e1'; ctx.font = '600 26px Inter, sans-serif'; ctx.fillText(sub, x + 4, y0 + 8 * fh + 26);
+}
+
+function dibujarQR(ctx, url, col){
+  const x = 724, y = 790, tam = 292;
+  ctx.fillStyle = '#fff'; rr(ctx, x, y, tam, tam, 18); ctx.fill();
+  if (typeof qrcode === 'function') {
+    try {
+      const q = qrcode(0, 'L'); q.addData(url); q.make();
+      const n = q.getModuleCount(), m = Math.floor(tam / (n + 6)), off = Math.round((tam - m * n) / 2);
+      ctx.fillStyle = '#0b1220';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) ctx.fillRect(Math.floor(x + off + c * m), Math.floor(y + off + r * m), Math.ceil(m), Math.ceil(m));
+    } catch (e) { ctx.fillStyle = '#0b1220'; ctx.font = '600 22px Inter'; ctx.fillText('QR no disponible', x + 40, y + tam / 2); }
+  }
+  ctx.fillStyle = '#e2e8f0'; ctx.font = '700 24px Inter, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Escanea para ver', x + tam / 2, y + tam + 34); ctx.fillText('la ficha completa', x + tam / 2, y + tam + 66);
+  ctx.fillStyle = col; ctx.font = '800 54px Sora, Inter, sans-serif'; ctx.fillText('Aegis360', x + tam / 2, y + tam + 150); ctx.textAlign = 'left';
+}
+
+function dibujarPie(ctx){
+  ctx.fillStyle = '#64748b'; ctx.font = '500 22px Inter, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Datos registrados por el vendedor. No es un certificado.', CARTA_W / 2, CARTA_H - 132);
+  ctx.fillText('Antes de comprar, verifica en RUNT y SIMIT y haz un peritaje.', CARTA_W / 2, CARTA_H - 102);
+  ctx.fillText('Demo de Aegis 360 · ' + fmt(iso(new Date())), CARTA_W / 2, CARTA_H - 72); ctx.textAlign = 'left';
+}
+
+async function generarCarta(v){
+  const d = cartaDatos(v), col = CARTA_COLOR[v.tipo] || '#ff7a1a';
+  const cv = document.createElement('canvas'); cv.width = CARTA_W; cv.height = CARTA_H;
+  const ctx = cv.getContext('2d');
+  try { await document.fonts.ready; } catch (e) { /* sigue con fuentes del sistema */ }
+  const img = await cargarImg(v.fotos && v.fotos[0]);
+  dibujarMarco(ctx, col); dibujarCabecera(ctx, d, col); dibujarFoto(ctx, img, d, col); dibujarStats(ctx, d, col); dibujarQR(ctx, urlCarta(v), col); dibujarPie(ctx);
+  return cv;
+}
+
+async function pintarCarta(){
+  const el = document.getElementById('cartaImg'); if (!el) return;
+  const cv = await generarCarta(state.vehiculos[FX]); el.src = cv.toDataURL('image/png');
+}
+
+async function compartirCarta(v, txt, asunto, modo){
+  const cv = await generarCarta(v), nombre = 'carta-aegis360-' + (v.placa ? enmascarar(v.placa).replace(/•/g, 'x') : 'vehiculo') + '.png';
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  const file = new File([blob], nombre, { type:'image/png' });
+  if (modo === 'carta' && navigator.share && navigator.canShare && navigator.canShare({ files:[file] })) {
+    try { await navigator.share({ title: asunto, text: txt, files:[file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast(modo === 'carta' ? '⬇️ Carta descargada: adjúntala en WhatsApp o correo' : '⬇️ Carta descargada');
+}
+
+/* --- vista de solo lectura al escanear el QR (#carta=...) --- */
+function verCartaRecibida(cod){
+  let d; try { d = desempacar(deB64urlTxt(cod)); } catch (e) { toast('No se pudo leer la ficha de este enlace'); return false; }
+  const s = (x, max) => esc(String(x == null ? '' : x).slice(0, max || 80));
+  const filas = filasCarta(d);
+  const cel = d.ct && /^3\d{9}$/.test(d.ct[1]) ? d.ct[1] : '';
+  const b = document.getElementById('cuentaBox');
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.1rem">🃏 ${ICON[d.t] || '🚗'} ${s(d.n)}</h3><button class="btn btn-ghost btn-sm" type="button" onclick="cerrarCuenta()" aria-label="Cerrar">✕</button></div>
+    <p style="color:var(--muted);margin-top:4px">${s(TIPO[d.t] || '')}${d.pl ? ' · Placa ' + s(d.pl, 10) : ''}${d.ci ? ' · Matrícula ' + s(d.ci) : ''}</p>
+    ${d.p ? `<div class="kmline"><span>Precio de venta</span><b style="color:var(--accent)">${cop(+d.p || 0)}</b></div>` : ''}${d.sv ? `<p class="note" style="margin-top:8px">Servicio ${s(d.sv)}</p>` : ''}
+    <table class="cv-tab">${filas.map(f => `<tr><td>${f[0]}</td><td><b>${s(f[1])}</b></td></tr>`).join('')}${d.c ? `<tr><td>Color</td><td><b>${s(d.c)}</b></td></tr>` : ''}${d.d ? `<tr><td>Dueños</td><td><b>${s(d.d, 3)}</b></td></tr>` : ''}</table>
+    <div class="fsec">Checklist declarado por el vendedor</div>
+    <div class="chk">${ckLista(d.ck).map(x => `<div class="it"><span>${x.ok ? '✅' : '⬜'} ${x.tit}</span></div>`).join('')}</div>
+    ${d.ct ? `<p style="margin-top:14px"><b>Vendedor:</b> ${s(d.ct[0])}${cel ? ` · <a href="https://wa.me/57${cel}" target="_blank" rel="noopener" style="color:var(--ok)">WhatsApp ${cel}</a>` : ''}</p>` : ''}
+    <p class="note">Ficha generada el ${/^\d{8}$/.test(d.f) ? fmt(d.f.slice(0,4) + '-' + d.f.slice(4,6) + '-' + d.f.slice(6,8)) : '—'} con datos que registró el vendedor en Aegis 360 (demo). No es un certificado: antes de comprar, verifica el histórico vehicular en el <a href="${RUNT_URL}" target="_blank" rel="noopener" style="color:var(--accent)">RUNT</a>, los comparendos en <a href="${SIMIT_URL}" target="_blank" rel="noopener" style="color:var(--accent)">SIMIT</a> y haz un peritaje.</p>
+    <button class="btn btn-primary" style="width:100%;margin-top:8px" onclick="cerrarCuenta();irTab('garaje')">Crear mi garaje en Aegis 360</button>`;
+  document.getElementById('cuentaModal').classList.add('show');
+  return true;
 }
 
 /* ---------- cuenta de perfil (DEMO: sin backend, sin contraseña) ---------- */
@@ -2365,7 +2547,7 @@ render = function(){ _render(); renderPerfil(); renderBilletera(); actualizarBad
 renderBiz(); renderBT(); renderTienda(); renderEnergia();
 render();
 document.getElementById('fTipo').dispatchEvent(new Event('change'));
-(function(){ const h = location.hash.slice(1); const t = TABS.includes(h) ? h : (tabDe(h) || 'inicio'); irTab(t); if (h && h !== t) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } })();
+(function(){ const ch = location.hash; if (ch.startsWith('#carta=')) { irTab('inicio'); verCartaRecibida(ch.slice(7)); return; } const h = location.hash.slice(1); const t = TABS.includes(h) ? h : (tabDe(h) || 'inicio'); irTab(t); if (h && h !== t) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } })();
 </script>
 </body>
 </html>
