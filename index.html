@@ -247,6 +247,46 @@
   .qty button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
   .modal{position:fixed;inset:0;background:rgba(3,7,18,.72);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
   .modal.show{display:flex}
+  .e-ctrl{display:grid;gap:16px;margin-bottom:16px}
+  .e-ctrl-row{display:grid;gap:14px;grid-template-columns:1.1fr 1fr 1fr}
+  .e-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .e-chips button{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer;font-family:inherit;font-weight:600;font-size:.85rem}
+  .e-chips button.on{border-color:var(--accent);background:rgba(255,122,26,.12);color:var(--accent)}
+  .e-ubi{display:block;color:var(--muted);font-size:.75rem;margin-top:6px}
+  .e-sum{grid-template-columns:repeat(3,1fr)}
+  .e-sum b{font-size:1.05rem}
+  .e-grid{display:grid;gap:18px;grid-template-columns:1fr 1fr;align-items:start}
+  .e-mapbox{padding:0;overflow:hidden;position:sticky;top:130px}
+  #mapaE{height:460px}
+  .e-list{display:grid;gap:10px;max-height:560px;overflow-y:auto;padding-right:4px}
+  .est{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .2s}
+  .est:hover,.est.hl{border-color:var(--accent)}
+  .est-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .est-h h4{font-size:.95rem}
+  .est-h small{display:block;color:var(--muted);font-size:.78rem;margin-top:3px}
+  .est-p{text-align:right;white-space:nowrap}
+  .est-p b{font-family:Sora;font-size:1.2rem}
+  .est-p small{display:block;color:var(--muted);font-size:.72rem}
+  .est-f{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .est-f label{display:flex;align-items:center;gap:6px;margin:0;color:var(--muted);font-size:.8rem;cursor:pointer}
+  .est-f input{width:auto}
+  .pill.cheap{background:rgba(34,197,94,.15);color:var(--ok)}
+  .pill.near{background:rgba(59,130,246,.18);color:#93c5fd}
+  .ctab{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:12px}
+  .ctab th,.ctab td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .ctab th{color:var(--muted);font-weight:600;font-size:.78rem}
+  .ctab td.best{color:var(--ok);font-weight:700}
+  .ctab-wrap{overflow-x:auto}
+  .pmk{background:var(--card);color:var(--text);border:2px solid var(--accent);border-radius:8px;padding:2px 6px;font-size:.72rem;font-weight:700;white-space:nowrap;transform:translate(-50%,-100%);display:inline-block;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .pmk.cheap{border-color:var(--ok);background:#0f2a1b}
+  .pmk.no{border-color:var(--line);color:var(--muted)}
+  .qrbox{background:#fff;border-radius:14px;padding:10px;width:220px;margin:12px auto}
+  .qrbox svg{display:block;width:100%;height:auto}
+  .addon{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:.85rem;cursor:pointer}
+  .addon input{width:auto;margin-right:8px}
+  .addon small{display:block;color:var(--muted);font-size:.75rem}
+  .tq-res{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  @media (max-width:900px){.e-grid,.e-ctrl-row{grid-template-columns:1fr}.e-mapbox{position:static}#mapaE{height:320px}.e-sum{grid-template-columns:1fr}.e-list{max-height:none}}
   .nav-r{display:flex;gap:8px;align-items:center}
   .acct-tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
   .acct-tipos label{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;color:var(--text);margin:0}
@@ -267,6 +307,7 @@
   .code{font-family:Sora;font-size:1.5rem;letter-spacing:2px;text-align:center;padding:14px;border:2px dashed var(--accent);border-radius:12px;margin:14px 0;color:var(--accent)}
   @media (max-width:980px){.shop{grid-template-columns:1fr}.cart{position:static}}
 </style>
+<script src="vendor/qrcode-generator-1.4.4.js" defer></script>
 </head>
 <body>
 
@@ -511,24 +552,44 @@
 <!-- ============ ENERGIA ============ -->
 <section data-tab="energia" id="energia" class="alt">
   <div class="wrap">
-    <div class="kicker">Combustible y carga eléctrica</div>
-    <h2>Encuentra la estación o el cargador más cercano</h2>
-    <p class="lead">Elige el radio y abre en Google Maps las estaciones o puntos de carga cercanos a tu ubicación. En la siguiente fase podrás comprar y pagar combustible por galón, GNV por m³ y carga eléctrica por kWh desde la app.</p>
-    <div class="two">
+    <div class="kicker">Combustible y carga eléctrica <span class="demo-badge">DEMO · PRECIOS FICTICIOS</span></div>
+    <h2>Compara precios cerca de ti y prepaga tu tanqueo</h2>
+    <p class="lead">Elige el combustible y el radio. Aegis te muestra las estaciones más cercanas, cuál es la más económica y cuánto te ahorras. Prepagas desde aquí, recibes un código QR y lo muestras en la estación. También puedes llevar aceite o aditivos para recoger allí mismo.</p>
+
+    <div class="panel e-ctrl">
+      <div>
+        <label>Combustible</label>
+        <div class="e-chips" id="eFuel"></div>
+      </div>
+      <div class="e-ctrl-row">
+        <div><label>Radio</label><div class="radios" id="eRadio" style="margin:0"><button type="button" data-r="5" class="on">5 km</button><button type="button" data-r="10">10 km</button><button type="button" data-r="15">15 km</button></div></div>
+        <div><label>Ordenar por</label><div class="radios" id="eOrden" style="margin:0"><button type="button" data-o="precio" class="on">Más económica</button><button type="button" data-o="dist">Más cerca</button></div></div>
+        <div><label>Tu ubicación</label><button class="btn btn-ghost" style="width:100%" type="button" onclick="eUbicar()">📍 Usar mi ubicación</button><small class="e-ubi" id="eUbi"></small></div>
+      </div>
+    </div>
+
+    <div class="summary e-sum" id="eSum"></div>
+
+    <div class="e-grid">
+      <div class="panel e-mapbox"><div id="mapaE"></div></div>
+      <div class="e-list" id="eList"></div>
+    </div>
+
+    <div class="panel" id="eComp" style="margin-top:22px"></div>
+
+    <div class="two" style="margin-top:22px">
       <div class="panel">
-        <h3 style="font-size:1.02rem">Radio de búsqueda</h3>
-        <div class="radios">
-          <button data-z="13" class="on" type="button">5 km</button>
-          <button data-z="12" type="button">10 km</button>
-          <button data-z="11" type="button">15 km</button>
+        <h3 style="font-size:1.02rem;margin-bottom:12px">🎟️ Mis códigos de tanqueo</h3>
+        <div id="eCodigos"></div>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:1.02rem">🗺️ Buscar estaciones reales</h3>
+        <p class="note" style="margin-top:6px">Mientras se conectan estaciones aliadas, abre en Google Maps las estaciones o cargadores reales cerca de ti.</p>
+        <div class="fgrid" style="margin-top:12px">
+          <button class="btn btn-ghost" type="button" onclick="buscarMapa('gasolinera')">⛽ Gasolineras</button>
+          <button class="btn btn-ghost" type="button" onclick="buscarMapa('estación de carga vehículos eléctricos')">⚡ Carga eléctrica</button>
         </div>
-        <div class="fgrid">
-          <button class="btn btn-primary" type="button" onclick="buscarMapa('gasolinera')">⛽ Gasolineras</button>
-          <button class="btn btn-primary" type="button" style="background:var(--blue)" onclick="buscarMapa('estación de carga vehículos eléctricos')">⚡ Carga eléctrica</button>
-        </div>
-        <div id="fuelStatus"></div>
-        <p class="note">Por marca o tipo:</p>
-        <div class="brand-row">
+        <div class="brand-row" style="margin-top:12px">
           <button class="chip" onclick="buscarMapa('Terpel')">Terpel</button>
           <button class="chip" onclick="buscarMapa('Primax')">Primax</button>
           <button class="chip" onclick="buscarMapa('Biomax')">Biomax</button>
@@ -537,19 +598,11 @@
           <button class="chip" onclick="buscarMapa('estación GNV')">GNV</button>
           <button class="chip" onclick="buscarMapa('electrolinera')">Electrolineras</button>
         </div>
-        <p class="note">Tu ubicación solo se usa en tu navegador para abrir el mapa.</p>
-      </div>
-      <div class="panel">
-        <h3 style="font-size:1.02rem;margin-bottom:14px">Lo que podrás pagar en la app</h3>
-        <div class="fuel"><div><b>Gasolina corriente</b><small>Mayoría de vehículos</small></div><span class="unit">por galón</span></div>
-        <div class="fuel"><div><b>Gasolina extra</b><small>Mayor octanaje</small></div><span class="unit">por galón</span></div>
-        <div class="fuel"><div><b>Diésel (ACPM)</b><small>Diésel y carga</small></div><span class="unit">por galón</span></div>
-        <div class="fuel"><div><b>Gas natural vehicular</b><small>GNV</small></div><span class="unit">por m³</span></div>
-        <div class="fuel"><div><b>Carga eléctrica</b><small>Carros, motos y scooters eléctricos</small></div><span class="unit">por kWh</span></div>
-        <div class="fuel"><div><b>Aceites, filtros y llantas</b><small>Recogida en estación o taller</small></div><span class="unit">por unidad</span></div>
-        <p class="note">Medios de pago previstos: PSE, Nequi, Daviplata, código QR y tarjeta.</p>
+        <div id="fuelStatus"></div>
+        <p class="note">Estas búsquedas son de Google Maps; Aegis no tiene alianza con esas marcas. Tu ubicación solo se usa en tu navegador.</p>
       </div>
     </div>
+    <p class="note">DEMO: las estaciones, los precios y los códigos son ficticios y no se cobra nada. En la versión real, los precios vendrán de las estaciones aliadas y el pago irá por la pasarela del medio que elijas (PSE, Nequi, Daviplata o tarjeta).</p>
   </div>
 </section>
 
@@ -686,7 +739,7 @@
 <script>
 /* ---------- almacenamiento ---------- */
 const KEY = 'aegis360_demo_v1';
-let state = { vehiculos: [], citas: [] };
+let state = { vehiculos: [], citas: [], tanqueos: [] };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.vehiculos) state = s; } catch (e) {}
 function guardar(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
 
@@ -885,8 +938,8 @@ document.getElementById('segForm').addEventListener('submit', e => {
 
 /* ---------- mapas ---------- */
 let zoom = 13;
-document.querySelectorAll('.radios button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.radios button').forEach(x => x.classList.remove('on')); b.classList.add('on'); zoom = b.dataset.z;
+document.querySelectorAll('.radios button[data-z]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.radios button[data-z]').forEach(x => x.classList.remove('on')); b.classList.add('on'); zoom = b.dataset.z;
 }));
 function buscarMapa(termino){
   const st = document.getElementById('fuelStatus'), q = encodeURIComponent(termino);
@@ -989,11 +1042,18 @@ const PROD = [
   { id:'p6', ic:'💡', nom:'Kit de luces LED recargables', cat:'bici', d:'Delantera blanca y trasera roja, USB.', p:65000 },
   { id:'p7', ic:'🔒', nom:'Candado en U', cat:'bici', d:'Acero endurecido para bici o scooter.', p:90000 },
   { id:'p8', ic:'🧴', nom:'Lubricante para cadena', cat:'bici', d:'Para clima seco o húmedo, 120 ml.', p:28000 },
-  { id:'p9', ic:'🛢️', nom:'Aceite de motor 10W-40 para moto, 1 L', cat:'moto', d:'Semisintético para motor de 4 tiempos.', p:42000 },
+  { id:'p9', ic:'🛢️', nom:'Aceite de motor 10W-40 para moto, 1 L', cat:'moto', d:'Semisintético para motor de 4 tiempos.', p:42000, est:true },
   { id:'p10', ic:'🧰', nom:'Kit de carretera completo', cat:'carro', d:'Gato, cruceta, señales, botiquín y extintor.', p:150000 },
   { id:'p11', ic:'🔋', nom:'Arrancador portátil de batería', cat:'carro', d:'Arranca carros y motos; funciona como power bank.', p:240000 },
   { id:'p12', ic:'🧽', nom:'Kit de limpieza para vehículo', cat:'carro', d:'Champú, cera, microfibras y silicona.', p:75000 },
   { id:'p13', ic:'🔌', nom:'Cargador para scooter eléctrico', cat:'electrico', d:'Compatible con los modelos más comunes.', p:120000 },
+  { id:'p15', ic:'🛢️', nom:'Aceite de motor 5W-30 sintético para carro, 1 galón', cat:'carro', d:'Para motores a gasolina; revisa la especificación en tu manual.', p:165000, est:true },
+  { id:'p16', ic:'🛢️', nom:'Aceite de motor 20W-50 mineral para carro, 1 galón', cat:'carro', d:'Para motores con más kilometraje; revisa tu manual.', p:110000, est:true },
+  { id:'p17', ic:'🛢️', nom:'Aceite 15W-40 para motor diésel, 1 galón', cat:'carro', d:'Para camiones y vehículos diésel.', p:135000, est:true },
+  { id:'p18', ic:'🧪', nom:'Aditivo limpiador de inyectores', cat:'carro', d:'Para gasolina; se agrega al tanque antes de tanquear.', p:38000, est:true },
+  { id:'p19', ic:'🧪', nom:'Aditivo para combustible diésel', cat:'carro', d:'Ayuda a mantener limpio el sistema de inyección diésel.', p:45000, est:true },
+  { id:'p20', ic:'🧪', nom:'Aditivo limpiador para moto', cat:'moto', d:'Para el tanque de motos a gasolina.', p:24000, est:true },
+  { id:'p21', ic:'💧', nom:'Refrigerante listo para usar, 1 galón', cat:'carro', d:'Para el radiador; usa el tipo que pide tu manual.', p:48000, est:true },
   { id:'p14', ic:'📡', nom:'Dispositivo OBD2 + GPS Aegis', cat:'carro', d:'Conecta tu vehículo al garaje y al asistente.', p:0, plan:true }
 ];
 const CATP = { todas:'Todo', moto:'🏍️ Moto', bici:'🚲 Bicicleta y scooter', carro:'🚗 Carro', electrico:'⚡ Eléctricos' };
@@ -1042,7 +1102,7 @@ function abrirPago(o){
     setTimeout(() => {
       const codigo = 'AEG-' + Math.random().toString(36).slice(2, 7).toUpperCase();
       const msg = o.ok(codigo, vals);
-      b.innerHTML = `<h3 style="font-size:1.1rem">✅ Pago aprobado (simulado)</h3><p style="color:var(--muted);margin-top:8px">${msg}</p><div class="code">${codigo}</div>
+      b.innerHTML = `<h3 style="font-size:1.1rem">✅ Pago aprobado (simulado)</h3><p style="color:var(--muted);margin-top:8px">${msg}</p>${o.qr ? qrHTML(o.qr(codigo)) : ''}<div class="code">${codigo}</div>
         <div class="row"><span>Pagado con ${metodo}</span><b>${cop(o.total)}</b></div><button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="cerrarPago()">Listo</button>`;
       toast('✅ Pago aprobado');
     }, 1300);
@@ -1243,6 +1303,7 @@ function irTab(t, ancla){
   window.scrollTo({top:0});
   if (t === 'analisis') analizar(true);
   if (t === 'demo') demoInit();
+  if (t === 'energia') renderEnergia();
 }
 document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => irTab(b.dataset.go)));
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); const t = TABS.includes(h) ? h : tabDe(h); if (t && !document.querySelector(`[data-tab="${t}"].show`)) irTab(t); });
@@ -1386,6 +1447,261 @@ function actualizarBadge(){
   const n = state.vehiculos.filter(v => evaluar(v).peor === 'bad').length;
   b.textContent = n; b.style.display = n ? '' : 'none';
 }
+/* ---------- combustible: estaciones, comparador y prepago (DEMO, datos ficticios) ---------- */
+const COMB = {
+  corriente:{ nom:'Gasolina corriente', u:'galón', us:'gal', ic:'⛽', cant:10 },
+  extra:{ nom:'Gasolina extra', u:'galón', us:'gal', ic:'⛽', cant:10 },
+  diesel:{ nom:'Diésel (ACPM)', u:'galón', us:'gal', ic:'🛢️', cant:20 },
+  gnv:{ nom:'Gas natural vehicular', u:'m³', us:'m³', ic:'🔵', cant:12 },
+  kwh:{ nom:'Carga eléctrica', u:'kWh', us:'kWh', ic:'⚡', cant:30 }
+};
+const SERV_E = { tienda:'🏪 Tienda', lavado:'🚿 Lavado', banos:'🚻 Baños', aire:'🛞 Aire para llantas', cajero:'🏧 Cajero' };
+/* Estaciones ficticias para la demo: nombres, ubicaciones aproximadas y precios inventados */
+const ESTACIONES = [
+  { id:'e1', nom:'Estación Calle 80 · Boyacá', zona:'Engativá', ll:[4.6955,-74.0862], h:'24 horas', pr:{corriente:16180, extra:21950, diesel:10990, gnv:2890}, sv:['tienda','banos','aire','cajero'] },
+  { id:'e2', nom:'Estación Álamos', zona:'Engativá', ll:[4.6942,-74.1120], h:'5:00 a 23:00', pr:{corriente:15990, extra:21790, diesel:10890}, sv:['tienda','aire'] },
+  { id:'e3', nom:'Estación Normandía', zona:'Engativá', ll:[4.6702,-74.1003], h:'24 horas', pr:{corriente:16250, extra:22100, diesel:11050, gnv:2850}, sv:['tienda','lavado','banos','aire'] },
+  { id:'e4', nom:'Estación Avenida 68', zona:'Barrios Unidos', ll:[4.6758,-74.0754], h:'24 horas', pr:{corriente:16090, extra:21890, diesel:10950, kwh:1890}, sv:['tienda','banos','cajero'] },
+  { id:'e5', nom:'Estación Suba Rincón', zona:'Suba', ll:[4.7350,-74.0905], h:'6:00 a 22:00', pr:{corriente:15950, extra:21700, gnv:2810}, sv:['aire','lavado'] },
+  { id:'e6', nom:'Electrolinera Salitre', zona:'Salitre', ll:[4.6545,-74.0990], h:'24 horas', pr:{kwh:1750}, sv:['tienda','banos'] },
+  { id:'e7', nom:'Estación Chapinero 72', zona:'Chapinero', ll:[4.6580,-74.0590], h:'24 horas', pr:{corriente:16390, extra:22290, diesel:11190, kwh:1990}, sv:['tienda','banos','cajero'] },
+  { id:'e8', nom:'Estación Fontibón Centro', zona:'Fontibón', ll:[4.6740,-74.1450], h:'5:00 a 23:00', pr:{corriente:15890, extra:21650, diesel:10850, gnv:2790}, sv:['tienda','aire','lavado'] },
+  { id:'e9', nom:'Estación Puente Aranda', zona:'Puente Aranda', ll:[4.6160,-74.1080], h:'24 horas', pr:{corriente:15850, extra:21590, diesel:10790, gnv:2760}, sv:['tienda','banos','aire'] },
+  { id:'e10', nom:'Estación Usaquén 134', zona:'Usaquén', ll:[4.7180,-74.0330], h:'24 horas', pr:{corriente:16490, extra:22390, kwh:2050}, sv:['tienda','lavado','banos','cajero'] },
+  { id:'e11', nom:'Estación Kennedy Américas', zona:'Kennedy', ll:[4.6300,-74.1500], h:'6:00 a 22:00', pr:{corriente:15790, extra:21550, diesel:10750, gnv:2740}, sv:['aire','banos'] }
+];
+const PUNTO_REF = { ll:[4.69305,-74.08950], nom:'Calle 80 con Av. Boyacá (punto de referencia)' };
+const E = { fuel:'corriente', radio:5, orden:'precio', pos:PUNTO_REF.ll, posNom:PUNTO_REF.nom, comp:[], map:null, capa:null, hl:null };
+if (!state.tanqueos) state.tanqueos = [];
+
+function distKm(a, b){
+  const R = 6371, rad = x => x * Math.PI / 180;
+  const dLat = rad(b[0] - a[0]), dLon = rad(b[1] - a[1]);
+  const h = Math.sin(dLat/2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(dLon/2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const kmTxt = d => d < 1 ? Math.round(d * 1000) + ' m' : d.toLocaleString('es-CO', { maximumFractionDigits:1 }) + ' km';
+
+function estacionesVisibles(){
+  const conDist = ESTACIONES.map(e => ({ ...e, d: distKm(E.pos, e.ll) })).filter(e => e.d <= E.radio && e.pr[E.fuel]);
+  const orden = E.orden === 'precio' ? (a, b) => a.pr[E.fuel] - b.pr[E.fuel] || a.d - b.d : (a, b) => a.d - b.d;
+  return [...conDist].sort(orden);
+}
+
+function renderEnergia(){
+  document.getElementById('eFuel').innerHTML = Object.entries(COMB).map(([k, c]) => `<button type="button" class="${k === E.fuel ? 'on' : ''}" onclick="E.fuel='${k}';renderEnergia()">${c.ic} ${c.nom}</button>`).join('');
+  document.getElementById('eUbi').textContent = 'Desde: ' + E.posNom;
+  const L2 = estacionesVisibles(), c = COMB[E.fuel];
+  const baratas = L2.length ? Math.min(...L2.map(e => e.pr[E.fuel])) : 0;
+  const cerca = L2.length ? Math.min(...L2.map(e => e.d)) : 0;
+  renderResumen(L2, c, baratas, cerca);
+  document.getElementById('eList').innerHTML = L2.length ? L2.map(e => tarjetaEst(e, c, baratas, cerca)).join('')
+    : `<div class="empty">No hay estaciones con ${c.nom.toLowerCase()} a ${E.radio} km. Amplía el radio.</div>`;
+  renderComparador(); renderCodigos(); pintarMapaE(L2, baratas);
+}
+
+function renderResumen(L2, c, baratas, cerca){
+  const sum = document.getElementById('eSum');
+  if (!L2.length) { sum.innerHTML = ''; return; }
+  const eB = L2.find(e => e.pr[E.fuel] === baratas), eC = L2.find(e => e.d === cerca);
+  const cara = Math.max(...L2.map(e => e.pr[E.fuel]));
+  sum.innerHTML = `<div class="stat"><b style="color:var(--ok)">${cop(baratas)} / ${c.us}</b><span>Más económica: ${esc(eB.nom)} · ${kmTxt(eB.d)}</span></div>
+    <div class="stat"><b style="color:#93c5fd">${kmTxt(cerca)}</b><span>Más cerca: ${esc(eC.nom)} · ${cop(eC.pr[E.fuel])} / ${c.us}</span></div>
+    <div class="stat"><b style="color:var(--accent)">${cop((cara - baratas) * c.cant)}</b><span>Ahorro por ${c.cant} ${c.us} eligiendo la más económica frente a la más cara (${L2.length} estaciones en ${E.radio} km)</span></div>`;
+}
+
+function tarjetaEst(e, c, baratas, cerca){
+  const p = e.pr[E.fuel], marcado = E.comp.includes(e.id);
+  const pills = [p === baratas ? '<span class="pill cheap">Más económica</span>' : '', e.d === cerca ? '<span class="pill near">Más cerca</span>' : ''].join(' ');
+  return `<div class="est ${E.hl === e.id ? 'hl' : ''}" id="est-${e.id}" onmouseenter="resaltarEst('${e.id}')">
+    <div class="est-h"><div><h4>${esc(e.nom)} ${pills}</h4><small>${esc(e.zona)} · a ${kmTxt(e.d)} · ${esc(e.h)}</small><small>${e.sv.map(x => SERV_E[x]).join(' · ')}</small></div>
+      <div class="est-p"><b>${cop(p)}</b><small>por ${c.u}</small>${p > baratas ? `<small style="color:var(--warn)">+${cop(p - baratas)} vs. la más económica</small>` : ''}</div></div>
+    <div class="est-f"><label><input type="checkbox" ${marcado ? 'checked' : ''} onchange="toggleComp('${e.id}')"> Comparar</label>
+      <button class="btn btn-primary btn-sm" onclick="abrirTanqueo('${e.id}')">💳 Prepagar ${c.nom.toLowerCase()}</button></div>
+  </div>`;
+}
+
+function toggleComp(id){
+  if (E.comp.includes(id)) E.comp = E.comp.filter(x => x !== id);
+  else if (E.comp.length >= 3) { toast('Puedes comparar hasta 3 estaciones'); renderEnergia(); return; }
+  else E.comp = [...E.comp, id];
+  renderEnergia();
+}
+
+function renderComparador(){
+  const box = document.getElementById('eComp');
+  const sel = E.comp.map(id => ESTACIONES.find(e => e.id === id)).map(e => ({ ...e, d: distKm(E.pos, e.ll) }));
+  if (sel.length < 2) { box.innerHTML = `<h3 style="font-size:1.02rem">⚖️ Comparador</h3><p class="note" style="margin-top:6px">Marca "Comparar" en 2 o 3 estaciones para verlas lado a lado: precios de todos los combustibles, distancia, horario, servicios y cuánto te cuesta tu tanqueo en cada una.</p>`; return; }
+  const mejor = vals => { const v = vals.filter(x => x != null); return v.length ? Math.min(...v) : null; };
+  const fila = (tit, vals, fmtV) => { const m = mejor(vals); return `<tr><th>${tit}</th>${vals.map(v => `<td class="${v != null && v === m && vals.filter(x => x != null).length > 1 ? 'best' : ''}">${v == null ? '—' : fmtV(v)}</td>`).join('')}</tr>`; };
+  const c = COMB[E.fuel];
+  const filas = [
+    fila('Distancia', sel.map(e => e.d), kmTxt),
+    ...Object.entries(COMB).map(([k, cb]) => fila(`${cb.nom} (por ${cb.u})`, sel.map(e => e.pr[k] ?? null), cop)),
+    fila(`Tu tanqueo: ${c.cant} ${c.us} de ${c.nom.toLowerCase()}`, sel.map(e => e.pr[E.fuel] ? e.pr[E.fuel] * c.cant : null), cop),
+    `<tr><th>Horario</th>${sel.map(e => `<td>${esc(e.h)}</td>`).join('')}</tr>`,
+    `<tr><th>Servicios</th>${sel.map(e => `<td>${e.sv.map(x => SERV_E[x]).join('<br>')}</td>`).join('')}</tr>`,
+    `<tr><th></th>${sel.map(e => `<td>${e.pr[E.fuel] ? `<button class="btn btn-primary btn-sm" onclick="abrirTanqueo('${e.id}')">Prepagar aquí</button>` : '<small style="color:var(--muted)">No vende este combustible</small>'}</td>`).join('')}</tr>`
+  ];
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="font-size:1.02rem">⚖️ Comparador de estaciones</h3><button class="btn btn-ghost btn-sm" onclick="E.comp=[];renderEnergia()">Limpiar</button></div>
+    <div class="ctab-wrap"><table class="ctab"><thead><tr><th></th>${sel.map(e => `<th>${esc(e.nom)}</th>`).join('')}</tr></thead><tbody>${filas.join('')}</tbody></table></div>
+    <p class="note">En verde, el mejor valor de cada fila.</p>`;
+}
+
+async function pintarMapaE(L2, baratas){
+  if (!document.querySelector('[data-tab="energia"].show')) return;
+  const ok = await cargarLeaflet();
+  if (!ok) { document.getElementById('mapaE').innerHTML = '<div class="empty" style="margin:20px">No se pudo cargar el mapa. La lista de estaciones funciona igual.</div>'; return; }
+  if (!E.map) {
+    E.map = L.map('mapaE').setView(E.pos, 12);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, className:'tiles-dark', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(E.map);
+  }
+  setTimeout(() => E.map.invalidateSize(), 60);
+  if (E.capa) E.capa.remove();
+  E.capa = L.layerGroup().addTo(E.map);
+  const circ = L.circle(E.pos, { radius:E.radio * 1000, color:'#ff7a1a', weight:1, fillOpacity:.04 }).addTo(E.capa);
+  L.marker(E.pos, { icon: L.divIcon({ className:'', html:'<div class="mk" style="background:#3b82f6">📍</div>', iconSize:[34,34], iconAnchor:[17,17] }) }).addTo(E.capa).bindPopup('Tú estás aquí');
+  L2.forEach(e => {
+    const p = e.pr[E.fuel], cls = p === baratas ? 'cheap' : '';
+    L.marker(e.ll, { icon: L.divIcon({ className:'', html:`<span class="pmk ${cls}">${cop(p)}</span>`, iconSize:[0,0] }) })
+      .addTo(E.capa).bindPopup(`<b>${esc(e.nom)}</b><br>${COMB[E.fuel].nom}: ${cop(p)} / ${COMB[E.fuel].u}<br>a ${kmTxt(e.d)}`)
+      .on('click', () => resaltarEst(e.id, true));
+  });
+  E.map.fitBounds(circ.getBounds(), { padding:[10,10] });
+}
+
+function resaltarEst(id, scroll){
+  E.hl = id;
+  document.querySelectorAll('.est').forEach(x => x.classList.toggle('hl', x.id === 'est-' + id));
+  if (scroll) { const el = document.getElementById('est-' + id); if (el) el.scrollIntoView({ behavior:'smooth', block:'nearest' }); }
+}
+
+function eUbicar(){
+  const u = document.getElementById('eUbi');
+  if (!navigator.geolocation) { u.textContent = 'Tu navegador no permite ubicación; usamos el punto de referencia.'; return; }
+  u.textContent = 'Obteniendo tu ubicación…';
+  navigator.geolocation.getCurrentPosition(
+    p => { E.pos = [p.coords.latitude, p.coords.longitude]; E.posNom = 'tu ubicación actual'; renderEnergia(); toast('📍 Ubicación actualizada'); },
+    () => { u.textContent = 'Sin permiso de ubicación: usamos el punto de referencia en Bogotá.'; },
+    { enableHighAccuracy:true, timeout:8000 });
+}
+
+/* --- prepago --- */
+const FUEL_VEH = { carro:'corriente', moto:'corriente', camion:'diesel', electrico:'kwh', scooter:'kwh' };
+const ADDONS_VEH = { carro:['p15','p16','p18','p21'], moto:['p9','p20'], camion:['p17','p19','p21'], electrico:['p21'], scooter:[] };
+
+function aceitePendiente(v){
+  const it = evaluar(v).items.find(i => i.nombre === 'Aceite');
+  return it && (it.nivel === 'bad' || it.nivel === 'warn') ? it : null;
+}
+
+function abrirTanqueo(estId){
+  const est = ESTACIONES.find(e => e.id === estId);
+  const vehs = state.vehiculos.map((v, i) => ({ v, i })).filter(x => FUEL_VEH[x.v.tipo]);
+  const b = document.getElementById('cuentaBox');
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.08rem">⛽ Prepagar en ${esc(est.nom)}</h3><button class="btn btn-ghost btn-sm" type="button" onclick="cerrarCuenta()" aria-label="Cerrar">✕</button></div>
+    <p class="note" style="margin-top:4px">${esc(est.zona)} · ${esc(est.h)} · precios ficticios de la demo</p>
+    <div class="fgrid" style="margin-top:12px">
+      <div><label>Vehículo</label><select id="tVeh"><option value="">Sin vehículo del garaje</option>${vehs.map(x => `<option value="${x.i}">${ICON[x.v.tipo]} ${esc(x.v.nombre)}${x.v.placa ? ' · ' + esc(x.v.placa.toUpperCase()) : ''}</option>`).join('')}</select></div>
+      <div><label>Combustible</label><select id="tFuel">${Object.keys(est.pr).map(k => `<option value="${k}" ${k === E.fuel ? 'selected' : ''}>${COMB[k].nom} · ${cop(est.pr[k])}/${COMB[k].us}</option>`).join('')}</select></div>
+      <div><label>Prepagar por</label><select id="tModo"><option value="monto">Monto en pesos</option><option value="cant">Cantidad</option></select></div>
+      <div><label id="tValLbl">Monto</label><input id="tVal" type="number" min="1" step="any"></div>
+    </div>
+    <div class="tq-res" id="tRes"></div>
+    <div class="fsec">Lleva también, para recoger en la estación</div>
+    <div id="tAddons"></div>
+    <div class="ferr" id="tErr" role="alert"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:6px" type="button" id="tGo">Continuar al pago</button>`;
+  const sync = () => tanqueoSync(est);
+  ['tVeh','tFuel','tModo','tVal'].forEach(id => document.getElementById(id).addEventListener('input', sync));
+  document.getElementById('tVeh').addEventListener('change', () => { const v = state.vehiculos[+g('tVeh')]; if (v && est.pr[FUEL_VEH[v.tipo]]) document.getElementById('tFuel').value = FUEL_VEH[v.tipo]; renderAddons(); sync(); });
+  document.getElementById('tModo').addEventListener('change', () => { document.getElementById('tVal').value = ''; sync(); });
+  document.getElementById('tGo').onclick = () => confirmarTanqueo(est);
+  if (vehs.length === 1) { document.getElementById('tVeh').value = vehs[0].i; document.getElementById('tVeh').dispatchEvent(new Event('change')); }
+  renderAddons(); sync();
+  document.getElementById('cuentaModal').classList.add('show');
+}
+
+function renderAddons(){
+  const v = state.vehiculos[+g('tVeh')], box = document.getElementById('tAddons');
+  const ids = v && g('tVeh') !== '' ? ADDONS_VEH[v.tipo] || [] : ['p15','p9','p18','p20'];
+  const ac = v && g('tVeh') !== '' ? aceitePendiente(v) : null;
+  box.innerHTML = (ac ? `<div class="row" style="margin-bottom:8px;border-color:var(--warn)"><span><b>🛢️ Aceite de ${esc(v.nombre)}: ${esc(ac.detalle)}</b><small>Aprovecha y lleva el aceite; revisa en tu manual el tipo y la cantidad.</small></span></div>` : '')
+    + (ids.length ? ids.map(id => { const p = PROD.find(x => x.id === id); return `<label class="addon"><span><input type="checkbox" value="${p.id}">${p.ic} ${esc(p.nom)}<small>${esc(p.d)}</small></span><b>${cop(p.p)}</b></label>`; }).join('') : '<p class="note">No hay productos sugeridos para este vehículo.</p>');
+  box.querySelectorAll('input').forEach(i => i.addEventListener('change', () => tanqueoSync()));
+}
+
+function leerTanqueo(est){
+  const fuel = g('tFuel'), precio = est.pr[fuel], modo = g('tModo'), val = parseFloat(g('tVal')) || 0;
+  const cant = modo === 'monto' ? val / precio : val;
+  const comb = Math.round(modo === 'monto' ? val : val * precio);
+  const extras = [...document.querySelectorAll('#tAddons input:checked')].map(i => PROD.find(p => p.id === i.value));
+  const vi = g('tVeh');
+  return { fuel, precio, modo, val, cant, comb, extras, totalExtras: extras.reduce((s, p) => s + p.p, 0), veh: vi === '' ? null : state.vehiculos[+vi] };
+}
+
+let TQ_EST = null;
+function tanqueoSync(est){
+  if (est) TQ_EST = est;
+  const t = leerTanqueo(TQ_EST), c = COMB[t.fuel];
+  document.getElementById('tValLbl').textContent = t.modo === 'monto' ? 'Monto (COP)' : `Cantidad (${c.u})`;
+  document.getElementById('tVal').placeholder = t.modo === 'monto' ? '100000' : String(c.cant);
+  document.getElementById('tRes').innerHTML = `<div class="row"><span><small>${t.modo === 'monto' ? 'Recibes aprox.' : 'Valor del combustible'}</small><b>${t.modo === 'monto' ? t.cant.toLocaleString('es-CO', { maximumFractionDigits:2 }) + ' ' + c.us : cop(t.comb)}</b></span></div>
+    <div class="row"><span><small>Total a pagar</small><b style="color:var(--accent)">${cop(t.comb + t.totalExtras)}</b></span></div>`;
+}
+
+const TQ_MIN = 5000, TQ_MAX = 2000000;
+function confirmarTanqueo(est){
+  const t = leerTanqueo(est), c = COMB[t.fuel], err = document.getElementById('tErr');
+  if (t.comb < TQ_MIN) { err.textContent = `El prepago mínimo de combustible es ${cop(TQ_MIN)}.`; return; }
+  if (t.comb > TQ_MAX) { err.textContent = `El prepago máximo por código es ${cop(TQ_MAX)}.`; return; }
+  if (t.veh && FUEL_VEH[t.veh.tipo] === 'kwh' && t.fuel !== 'kwh') { err.textContent = 'Ese vehículo es eléctrico: elige carga eléctrica.'; return; }
+  cerrarCuenta();
+  const cantTxt = `${t.cant.toLocaleString('es-CO', { maximumFractionDigits:2 })} ${c.us}`;
+  const extrasTxt = t.extras.map(p => p.nom).join(', ');
+  abrirPago({
+    titulo: `${c.nom} · ${cantTxt}`, sub: est.nom + (t.veh ? ' · ' + t.veh.nombre : ''), total: t.comb + t.totalExtras,
+    extra: t.extras.length ? `<div class="row"><span><small>Incluye para recoger: ${esc(extrasTxt)}</small></span><b>${cop(t.totalExtras)}</b></div>` : '',
+    qr: codigo => `AEGIS360-DEMO|${codigo}|${est.id}|${t.fuel}|${t.cant.toFixed(2)}${c.us}|${t.comb + t.totalExtras}`,
+    ok: codigo => {
+      const reg = { codigo, est: est.id, estNom: est.nom, fuel: t.fuel, cant: t.cant, total: t.comb + t.totalExtras, extras: t.extras.map(p => p.nom), veh: t.veh ? t.veh.nombre : '', fecha: iso(new Date()), vence: sumar(30), estado: 'pendiente' };
+      state = { ...state, tanqueos: [reg, ...state.tanqueos] }; guardar(); renderCodigos();
+      return `Muestra este código QR en <b>${esc(est.nom)}</b> para recibir ${cantTxt} de ${c.nom.toLowerCase()}${t.extras.length ? ' y tus productos' : ''}. Vale por 30 días. También queda guardado en "Mis códigos de tanqueo".`;
+    }
+  });
+}
+
+function qrHTML(texto){
+  if (typeof qrcode !== 'function') return '<p class="note">No se pudo generar la imagen QR; usa el código de abajo.</p>';
+  try { const q = qrcode(0, 'M'); q.addData(texto); q.make(); return `<div class="qrbox" role="img" aria-label="Código QR del prepago">${q.createSvgTag({ cellSize:4, margin:2, scalable:true })}</div>`; }
+  catch (e) { return '<p class="note">No se pudo generar la imagen QR; usa el código de abajo.</p>'; }
+}
+
+function renderCodigos(){
+  const box = document.getElementById('eCodigos'); if (!box) return;
+  if (!state.tanqueos.length) { box.innerHTML = '<div class="empty" style="padding:18px">Aún no tienes códigos. Prepaga en una estación y aquí aparecerá tu QR.</div>'; return; }
+  box.innerHTML = state.tanqueos.map((t, i) => { const c = COMB[t.fuel]; const vencido = t.estado === 'pendiente' && dias(t.vence) < 0;
+    return `<div class="row" style="margin-bottom:8px"><span><b>${c.ic} ${c.nom} · ${(+t.cant).toLocaleString('es-CO', { maximumFractionDigits:2 })} ${c.us}</b><small>${esc(t.estNom)} · ${cop(t.total)} · ${t.codigo}${t.veh ? ' · ' + esc(t.veh) : ''}${t.extras.length ? ' · + ' + t.extras.length + ' producto' + (t.extras.length > 1 ? 's' : '') : ''}</small></span>
+      ${t.estado === 'redimido' ? '<span class="pill ok">Usado</span>' : vencido ? '<span class="pill bad">Vencido</span>' : `<span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-ghost btn-sm" onclick="verQR(${i})">Ver QR</button><button class="btn btn-ghost btn-sm" onclick="redimir(${i})">Simular uso en la estación</button></span>`}</div>`; }).join('');
+}
+
+function verQR(i){
+  const t = state.tanqueos[i], c = COMB[t.fuel], b = document.getElementById('payBox');
+  b.innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px"><h3 style="font-size:1.05rem">🎟️ Tu código de tanqueo</h3><button class="btn btn-ghost btn-sm" onclick="cerrarPago()">✕</button></div>
+    <p style="color:var(--muted);margin-top:6px">${esc(t.estNom)} · ${c.nom} · ${(+t.cant).toLocaleString('es-CO', { maximumFractionDigits:2 })} ${c.us}${t.extras.length ? '<br>Productos: ' + esc(t.extras.join(', ')) : ''}<br>Vence: ${fmt(t.vence)}</p>
+    ${qrHTML(`AEGIS360-DEMO|${t.codigo}|${t.est}|${t.fuel}|${(+t.cant).toFixed(2)}${c.us}|${t.total}`)}<div class="code">${t.codigo}</div>
+    <p class="note">DEMO: este código no es válido en ninguna estación real.</p>`;
+  document.getElementById('payModal').classList.add('show');
+}
+
+function redimir(i){
+  state = { ...state, tanqueos: state.tanqueos.map((t, k) => k === i ? { ...t, estado:'redimido' } : t) };
+  guardar(); renderCodigos(); toast('✅ La estación leyó tu código (simulado)');
+}
+
+document.querySelectorAll('#eRadio button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#eRadio button').forEach(x => x.classList.toggle('on', x === b)); E.radio = +b.dataset.r; renderEnergia(); }));
+document.querySelectorAll('#eOrden button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('#eOrden button').forEach(x => x.classList.toggle('on', x === b)); E.orden = b.dataset.o; renderEnergia(); }));
+
 /* ---------- cuenta de perfil (DEMO: sin backend, sin contraseña) ---------- */
 const MAX_PERSONAL = 4;
 const TAM_FLOTA = { '5-20':'5 a 20 vehículos', '21-50':'21 a 50 vehículos', '51-200':'51 a 200 vehículos', '200+':'Más de 200 vehículos' };
@@ -1481,7 +1797,7 @@ document.getElementById('cuentaModal').addEventListener('click', e => { if (e.ta
 
 function borrarCuenta(){
   if (!confirm('¿Borrar tu cuenta, tus vehículos y tus citas de este navegador?')) return;
-  state = { vehiculos: [], citas: [] }; guardar(); cerrarCuenta(); render(); toast('Cuenta borrada de este navegador');
+  state = { vehiculos: [], citas: [], tanqueos: [], carrito: {} }; guardar(); cerrarCuenta(); render(); toast('Cuenta borrada de este navegador');
 }
 
 function avisoCupo(){
@@ -1516,7 +1832,7 @@ function renderPerfil(){
 const _render = render;
 render = function(){ _render(); renderPerfil(); actualizarBadge(); if (document.querySelector('[data-tab="analisis"].show')) analizar(false); };
 
-renderBiz(); renderBT(); renderTienda();
+renderBiz(); renderBT(); renderTienda(); renderEnergia();
 render();
 document.getElementById('fTipo').dispatchEvent(new Event('change'));
 (function(){ const h = location.hash.slice(1); const t = TABS.includes(h) ? h : (tabDe(h) || 'inicio'); irTab(t); if (h && h !== t) { const el = document.getElementById(h); if (el) el.scrollIntoView(); } })();

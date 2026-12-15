@@ -10,10 +10,11 @@ Aegis 360 es un garaje digital para carros, motos, bicicletas, scooters, eléctr
 - **Cuentas (simuladas):** el visitante crea un perfil en el navegador, sin contraseña: personal (hasta 4 vehículos) o de flota y empresa (más de 4, con razón social, NIT y conductor por vehículo). No son cuentas reales; cuando haya backend, el acceso será con código al correo y aceptación de la política de datos.
 - **Integraciones simuladas:** pagos (PSE, Nequi, Daviplata, tarjeta), aseguradoras, talleres aliados, dispositivo OBD2 + GPS y el envío del reporte de siniestro. Ninguna está conectada.
 - **Mapa:** Leaflet 1.9.4 desde cdnjs, con teselas de OpenStreetMap y un filtro CSS oscuro.
+- **QR:** `vendor/qrcode-generator-1.4.4.js` (Kazuhiko Arase, licencia MIT en la cabecera del archivo), servido desde el mismo sitio.
 
 ## Módulos de la página (pestañas)
 
-Inicio · Demo en vivo (flota simulada en Bogotá, falla OBD2 y siniestro en la Calle 80) · Mi garaje (multi-vehículo con alertas) · Análisis IA (reglas de mantenimiento, no un modelo real) · Talleres y servicios (agendamiento con pago anticipado) · Tienda · Seguros · Combustible y carga · Planes y OBD2 · Siniestro.
+Inicio · Demo en vivo (flota simulada en Bogotá, falla OBD2 y siniestro en la Calle 80) · Mi garaje (multi-vehículo con alertas) · Análisis IA (reglas de mantenimiento, no un modelo real) · Talleres y servicios (agendamiento con pago anticipado) · Tienda · Seguros · Combustible y carga (estaciones y precios ficticios, comparador, prepago con código QR, aceite y aditivos para recoger) · Planes y OBD2 · Siniestro.
 
 ## Reglas del proyecto
 
