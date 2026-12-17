@@ -167,6 +167,12 @@
   .prio .p b{display:block;font-size:.9rem}
   .prio .p span{font-size:.84rem;color:var(--muted)}
   .prio .num{font-family:Sora;font-weight:800;font-size:.85rem;min-width:22px;color:var(--muted)}
+  .imp-stats{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin:6px 0 22px}
+  .imp-stats .stat b{font-size:1.5rem}
+  .imp-stats .stat span{font-size:.8rem}
+  .eco{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.3);font-size:.86rem;color:var(--muted)}
+  .eco b{color:var(--ok)}
+  @media (max-width:900px){.imp-stats{grid-template-columns:1fr 1fr}}
   .vrep{padding:18px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px}
   .vrep h4{font-size:.98rem;display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
   .vrep p{font-size:.88rem;color:var(--muted);margin-top:6px}
@@ -770,17 +776,29 @@
 
 <!-- ============ IMPACTO / RUTA ============ -->
 <section class="alt" id="impacto" data-tab="inicio">
+  <div class="wrap">
+    <div class="kicker">Impacto: seguridad vial y clima</div>
+    <h2>Un vehículo bien mantenido protege vidas y contamina menos</h2>
+    <div class="imp-stats">
+      <div class="stat"><b style="color:var(--bad)">1,16 millones</b><span>de personas murieron en las vías del mundo en 2025: más de 2 por minuto (OMS)</span></div>
+      <div class="stat"><b style="color:var(--bad)">+8.600</b><span>personas fallecieron en siniestros viales en Colombia en 2025 (Fasecolda y Cesvi)</span></div>
+      <div class="stat"><b style="color:var(--warn)">12 %</b><span>de los más de 21 millones de vehículos de Colombia tiene seguro voluntario; en motos, menos del 3 % (Fasecolda)</span></div>
+      <div class="stat"><b style="color:var(--ok)">Hasta 3 %</b><span>menos combustible con las llantas a la presión correcta, y 4 % en promedio al afinar un motor desajustado (Depto. de Energía de EE. UU.)</span></div>
+    </div>
+  </div>
   <div class="wrap two">
     <div>
       <div class="kicker">Impacto ambiental</div>
       <h2>Menos consumo, menos emisiones</h2>
-      <p class="lead" style="margin-bottom:18px">Aegis 360 nace con enfoque de ingeniería ambiental: un vehículo bien mantenido y bien ruteado contamina menos.</p>
+      <p class="lead" style="margin-bottom:18px">Aegis 360 nace con enfoque de ingeniería ambiental: un vehículo bien mantenido y bien ruteado contamina menos. El Análisis IA estima la huella de carbono de cada vehículo y cuánto CO₂ puedes evitar con el mantenimiento al día.</p>
       <div class="list">
         <div class="row"><span>✓ Mantenimiento a tiempo que evita consumos excesivos</span></div>
         <div class="row"><span>✓ Rutas más cortas a la estación o cargador adecuado</span></div>
         <div class="row"><span>✓ Visibilidad de GNV y movilidad eléctrica</span></div>
-        <div class="row"><span>✓ Base para medir la huella de carbono de conductores y flotas</span></div>
+        <div class="row"><span>✓ Huella de carbono estimada por vehículo y por flota</span></div>
+        <div class="row"><span>✓ Recordatorios que previenen fallas: luces, frenos, llantas y documentos</span></div>
       </div>
+      <p class="note">Fuentes: OMS (2026), Fasecolda (2026), fueleconomy.gov (Departamento de Energía de EE. UU.) y EPA para los factores de emisión. Las cifras de huella en la app son estimaciones.</p>
     </div>
     <div>
       <div class="kicker">Hoja de ruta</div>
@@ -1469,6 +1487,35 @@ function eventos(){
   return ev.sort((a, b) => a.d - b.d);
 }
 
+/* ---------- huella de carbono estimada ---------- */
+/* Factores EPA: 8,887 kg CO2 por galón de gasolina y 10,18 por galón de diésel.
+   Ahorros de referencia (fueleconomy.gov, DOE de EE. UU.): llantas a la presión correcta 0,6 % en promedio (hasta 3 %);
+   afinar un motor notoriamente desajustado, 4 % en promedio. Rendimientos de referencia editables en la ficha técnica. */
+const CO2_KG_GAL = { gasolina:8.887, diesel:10.180 };
+const REND_REF = { carro:35, moto:90, camion:25 };
+const AHORRO_LLANTAS = 0.006, AHORRO_MOTOR = 0.04;
+
+function huella(v, e, p){
+  const comb = (v.comb || '').toLowerCase();
+  if (['bici','scooter','electrico'].includes(v.tipo) || comb.startsWith('eléctrico')) return { cero:true };
+  if (comb.startsWith('gas natural')) return { nd:'Para vehículos a GNV la huella se calculará con su factor propio en la versión completa.' };
+  if (!p.ritmo || p.ritmo <= 0) return { nd:'Registra la fecha y el kilometraje del último cambio de aceite o de llantas para estimar tu huella.' };
+  const factor = comb.startsWith('diésel') || (v.tipo === 'camion' && !comb) ? CO2_KG_GAL.diesel : CO2_KG_GAL.gasolina;
+  const rend = +v.rend || REND_REF[v.tipo] || REND_REF.carro;
+  const kmAnio = p.ritmo * 365, galAnio = kmAnio / rend, co2Anio = galAnio * factor;
+  const motorPendiente = e.items.some(i => ['Aceite','Mantenimiento'].includes(i.nombre) && i.nivel === 'bad');
+  const pct = AHORRO_LLANTAS + (motorPendiente ? AHORRO_MOTOR : 0);
+  return { kmAnio, galAnio, co2Anio, pct, ahorroKg: co2Anio * pct, ahorroGal: galAnio * pct, motorPendiente, rendRef: !v.rend, rend };
+}
+const kg = n => Math.round(n).toLocaleString('es-CO');
+
+function huellaHTML(h){
+  if (!h) return '';
+  if (h.cero) return '<div class="eco">🌱 <b>Cero emisiones por el tubo de escape.</b> Mantener llantas y frenos al día alarga su vida útil.</div>';
+  if (h.nd) return `<div class="eco">🌱 ${h.nd}</div>`;
+  return `<div class="eco">🌱 Huella estimada: <b>~${kg(h.co2Anio)} kg de CO₂ al año</b> (${kg(h.galAnio)} galones, ${kg(h.kmAnio)} km/año${h.rendRef ? `, con un rendimiento de referencia de ${h.rend} km/galón que puedes ajustar en la ficha técnica` : `, a ${h.rend} km/galón`}). ${h.motorPendiente ? 'Con el mantenimiento al día y las llantas a la presión correcta' : 'Con las llantas siempre a la presión correcta'} podrías evitar hasta <b>~${kg(h.ahorroKg)} kg de CO₂</b> y ${h.ahorroGal.toLocaleString('es-CO', { maximumFractionDigits:1 })} galones al año.</div>`;
+}
+
 function analizar(animar){
   const out = document.getElementById('anOut'); if (!out) return;
   if (!state.vehiculos.length) {
@@ -1516,6 +1563,7 @@ function analizar(animar){
 
   // informe por vehículo
   const vHTML = data.map(({ v, e, p }) => {
+    const h = huella(v, e, p);
     const [nv, cv] = NIVEL_TXT(e.score);
     const malos = e.items.filter(i => i.nivel === 'bad').map(i => i.nombre), regulares = e.items.filter(i => i.nivel === 'warn').map(i => i.nombre);
     let t = `Está en <strong style="color:${cv}">${nv}</strong>. `;
@@ -1529,7 +1577,7 @@ function analizar(animar){
     const riesgo = malos.some(m => ['Llantas', 'SOAT', 'Técnico-mecánica'].includes(m)) ? '<span class="pill bad">Riesgo alto para circular</span>' : malos.length ? '<span class="pill warn">Riesgo medio</span>' : '<span class="pill ok">Riesgo bajo</span>';
     return `<div class="vrep"><h4><span>${ICON[v.tipo]} ${esc(v.nombre)}${v.placa ? ' · ' + esc(v.placa.toUpperCase()) : ''}</span>${riesgo}</h4>
       <div class="bar"><i style="width:${e.score}%;background:${cv}"></i></div><small style="color:var(--muted)">${e.score}/100</small>
-      <p>${t}</p>${pred ? `<p>📈 ${pred}</p>` : ''}</div>`;
+      <p>${t}</p>${pred ? `<p>📈 ${pred}</p>` : ''}${huellaHTML(h)}</div>`;
   }).join('');
 
   // tabla de flota
@@ -1553,7 +1601,21 @@ function analizar(animar){
       <div class="panel"><h3 style="font-size:1rem;margin-bottom:12px">🗓️ Próximos 90 días</h3><div class="tl">${tlHTML}</div></div>
     </div>
     ${tabla}
+    ${impactoHTML(data)}
     <div class="panel" style="margin-top:22px"><h3 style="font-size:1rem;margin-bottom:12px">🔎 Informe por vehículo</h3>${vHTML}</div>`;
+}
+
+function impactoHTML(data){
+  const hs = data.map(x => huella(x.v, x.e, x.p)).filter(h => h && h.co2Anio);
+  const total = hs.reduce((a, h) => a + h.co2Anio, 0), evitable = hs.reduce((a, h) => a + h.ahorroKg, 0);
+  const riesgo = data.filter(x => x.e.items.some(i => ['SOAT','Técnico-mecánica','Llantas'].includes(i.nombre) && i.nivel === 'bad')).length;
+  return `<div class="panel" style="margin-top:22px"><h3 style="font-size:1rem;margin-bottom:12px">🌍 Impacto de tu garaje: seguridad y clima</h3>
+    <div class="summary" style="grid-template-columns:repeat(3,1fr);margin:0">
+      <div class="stat"><b style="color:var(--ok)">${hs.length ? (total / 1000).toLocaleString('es-CO', { maximumFractionDigits:1 }) + ' t' : '—'}</b><span>CO₂ estimado al año${hs.length < data.length ? ` (${hs.length} de ${data.length} vehículos con datos)` : ''}</span></div>
+      <div class="stat"><b style="color:var(--ok)">${hs.length ? '~' + kg(evitable) + ' kg' : '—'}</b><span>de CO₂ que podrías evitar al año con mantenimiento y presión de llantas al día</span></div>
+      <div class="stat"><b style="color:${riesgo ? 'var(--bad)' : 'var(--ok)'}">${riesgo}</b><span>vehículo${riesgo === 1 ? '' : 's'} con SOAT, técnico-mecánica o llantas vencidos: riesgo para tu vida y la de otros</span></div>
+    </div>
+    <p class="note">Estimación con los factores de emisión de la EPA y los ahorros de referencia del Departamento de Energía de EE. UU. Con el dispositivo OBD2 se calculará con el consumo real.</p></div>`;
 }
 
 function actualizarBadge(){
@@ -2166,6 +2228,7 @@ function abrirFicha(i){
       <div><label>Ciudad de matrícula</label><input id="xCiudad" maxlength="40" value="${esc(v.ciudad)}"></div>
       <div><label>Potencia (hp)</label><input id="xHp" type="number" min="0" value="${esc(v.hp)}" placeholder="Según ficha del fabricante"></div>
       <div><label>Número de dueños</label><input id="xDuenos" type="number" min="1" max="20" value="${esc(v.duenos)}"></div>
+      <div><label>Rendimiento (km/galón)</label><input id="xRend" type="number" min="1" max="200" value="${esc(v.rend)}" placeholder="${REND_REF[v.tipo] ? 'Ref. ' + REND_REF[v.tipo] : 'No aplica'}"></div>
     </div>
     <div class="fsec">Checklist de seguridad y documentos</div>
     <div class="chk-sum"><span>${okN} de ${lista.length} verificados</span><div class="bar"><i style="width:${Math.round(okN / lista.length * 100)}%"></i></div></div>
@@ -2197,7 +2260,7 @@ function guardarFicha(cerrar){
   const x = id => document.getElementById(id).value.trim();
   const v = state.vehiculos[FX], check = { ...(v.check || {}) };
   document.querySelectorAll('#fichaBox [data-ck]').forEach(c => { check[c.dataset.ck] = c.checked; });
-  const ok = actualizarVeh(FX, { anio:x('xAnio'), color:x('xColor'), cc:x('xCc'), km:x('xKm') || v.km, trans:x('xTrans'), comb:x('xComb'), serv:x('xServ'), ciudad:x('xCiudad'), hp:x('xHp'), duenos:x('xDuenos'), check,
+  const ok = actualizarVeh(FX, { anio:x('xAnio'), color:x('xColor'), cc:x('xCc'), km:x('xKm') || v.km, trans:x('xTrans'), comb:x('xComb'), serv:x('xServ'), ciudad:x('xCiudad'), hp:x('xHp'), duenos:x('xDuenos'), rend:x('xRend'), check,
     venta:{ precio:x('xPrecio'), placa:x('xPlaca'), desc:x('xDesc'), contacto: document.getElementById('xContacto').checked } });
   if (ok && cerrar) { cerrarFicha(); render(); toast('✅ Ficha guardada'); }
   return ok;
@@ -2224,6 +2287,7 @@ function fichaTexto(v){
     '',
     'Checklist:',
     ...lista.map(x => `${x.ok ? '✅' : x.auto ? '⚠️' : '⬜'} ${x.tit}${x.auto && x.det ? ' (' + x.det + ')' : ''}`),
+    (() => { const e = evaluar(v), h = huella(v, e, predecir(v)); return h && h.co2Anio ? `🌱 Huella estimada: ~${kg(h.co2Anio)} kg de CO₂ al año` : h && h.cero ? '🌱 Cero emisiones por el tubo de escape' : ''; })(),
     vt.desc ? '\n' + vt.desc : '',
     p.nombre && !p.ejemplo ? `\nContacto: ${p.nombre}${p.celular ? ' · ' + p.celular : ''}` : '',
     '\nVer ficha: ' + urlCarta(v),
