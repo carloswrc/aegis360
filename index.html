@@ -5,9 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aegis 360 | Ecosistema para vehículos en Colombia</title>
 <link rel="icon" type="image/png" href="icono-aegis360.png">
-<meta property="og:image" content="logo-aegis360.png">
-<meta name="description" content="Aegis 360: tu garaje digital para carros, motos y scooters. Alertas inteligentes de mantenimiento, SOAT y seguros, agendamiento de servicios, combustibles y carga eléctrica, OBD2 + GPS y botón de siniestro conectado con tu aseguradora.">
+<meta property="og:image" content="https://carloswrc.github.io/aegis360/logo-aegis360.png">
+<meta name="description" content="Aegis 360: prevenir sale más barato. Garaje digital para carros, motos, bicicletas y flotas en Colombia: alertas de mantenimiento con IA, SOAT y técnico-mecánica, talleres aliados, seguros y huella de carbono. Demo con datos simulados.">
+<link rel="canonical" href="https://carloswrc.github.io/aegis360/">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Aegis 360">
+<meta property="og:title" content="Aegis 360 · Prevenir sale más barato">
+<meta property="og:description" content="Garaje digital para todos tus vehículos: alertas de mantenimiento con IA, documentos, talleres aliados, seguros y huella de carbono. Demo de Prestige Service Group S.A.S.">
+<meta property="og:url" content="https://carloswrc.github.io/aegis360/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aegis 360 · Prevenir sale más barato">
+<meta name="twitter:description" content="Garaje digital para carros, motos, bicicletas y flotas en Colombia.">
+<meta name="twitter:image" content="https://carloswrc.github.io/aegis360/logo-aegis360.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -15,7 +28,11 @@
     --text:#e8edf7; --muted:#9aa8c3; --accent:#ff7a1a; --ok:#22c55e; --warn:#f5b301; --bad:#ef4444; --blue:#3b82f6;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--accent);color:#0b1220;padding:10px 16px;border-radius:8px;font-weight:700}
+  .skip:focus{left:12px}
   body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
   h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;line-height:1.2}
   a{color:inherit;text-decoration:none}
@@ -27,7 +44,7 @@
   .links{display:flex;gap:20px;font-size:.88rem;color:var(--muted)}
   .links a:hover{color:var(--text)}
   .btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.93rem;border:none;cursor:pointer;transition:.2s;text-align:center;font-family:inherit}
-  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary{background:var(--accent);color:#0b1220}
   .btn-primary:hover{filter:brightness(1.1)}
   .btn-ghost{border:1px solid var(--line);color:var(--text);background:transparent}
   .btn-ghost:hover{border-color:var(--muted)}
@@ -37,6 +54,24 @@
   .tag{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:var(--muted);margin-bottom:22px}
   .tag b{color:var(--ok)}
   .hero h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800;max-width:820px;letter-spacing:-1px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:48px;align-items:center}
+  .hero .hero-links{font-size:.92rem;color:var(--muted);margin:-12px 0 24px}
+  .hero-links a{color:var(--text);border-bottom:1px solid var(--line);margin:0 4px}
+  .hero-links a:hover{border-color:var(--accent)}
+  .phone{width:300px;margin-left:auto;border-radius:38px;background:#070c17;border:1px solid #2a3654;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 6px #121a2c}
+  .phone .scr{border-radius:28px;background:var(--bg2);padding:18px 16px 16px;overflow:hidden}
+  .phone .notch{width:90px;height:20px;border-radius:12px;background:#070c17;margin:-6px auto 12px}
+  .phone .ph-h{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:10px}
+  .phone .ph-h b{font-family:Sora;color:var(--text);font-size:1rem}
+  .phone .vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+  .phone .ring{width:62px;height:62px;flex:none;border-radius:50%;background:conic-gradient(var(--ok) 0 82%,#24304d 82% 100%);display:grid;place-items:center}
+  .phone .ring span{width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:800 1.05rem Sora;color:var(--text)}
+  .phone .al{display:flex;gap:8px;align-items:flex-start;font-size:.76rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin-top:8px}
+  .phone .al i{font-style:normal}
+  .phone .al b{color:var(--text);font-weight:600}
+  .phone .cta-ph{margin-top:10px;background:var(--accent);color:#0b1220;font-weight:700;font-size:.78rem;text-align:center;border-radius:10px;padding:9px}
+  .phone-cap{text-align:right;font-size:.72rem;color:var(--muted);margin-top:10px}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-phone{display:none}}
   .hero h1 em{font-style:normal;color:var(--accent)}
   .hero p{font-size:1.12rem;color:var(--muted);max-width:680px;margin:22px 0 32px}
   .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -405,6 +440,7 @@
 </head>
 <body>
 
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <nav>
   <div class="wrap">
     <a href="#" class="logo">Aegis<span>360</span></a>
@@ -428,23 +464,35 @@
   <button data-go="planes">💳 Planes y OBD2</button>
   <button data-go="siniestro">🚨 Siniestro</button>
 </div></div>
+<main id="contenido">
 
 <header class="hero" data-tab="inicio">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div>
     <span class="tag"><b>●</b> Versión beta · Bogotá, Colombia</span>
     <h1>Prevenir sale más barato. <em>Cuida tu vehículo, tu bolsillo y tu vida.</em></h1>
     <p><b style="color:var(--text)">Tu garaje digital para todos tus vehículos:</b> mantenimiento al día hoy, mejor precio de venta mañana. Registra tus carros, motos y scooters, y Aegis 360 te avisa cuándo cambiar el aceite o las llantas, cuándo vence el SOAT o la póliza, agenda tus servicios, te ofrece seguros a tu medida y, si tienes un siniestro, te conecta con tu aseguradora en un toque.</p>
     <div class="cta">
       <a href="#demo" class="btn btn-primary">🎬 Ver demo de 2 minutos</a>
       <button class="btn btn-ghost" onclick="abrirCuenta()">👤 Crear mi cuenta</button>
-      <a href="#garaje" class="btn btn-ghost">🚗 Armar mi garaje</a>
-      <a href="#analisis" class="btn btn-ghost">🤖 Ver análisis IA</a>
-      <a href="#siniestro" class="btn btn-ghost">🚨 Ver botón de siniestro</a>
     </div>
+    <p class="hero-links">O ve directo a: <a href="#garaje">Mi garaje</a> · <a href="#analisis">Análisis IA</a> · <a href="#planes">Planes y OBD2</a> · <a href="#siniestro">Botón de siniestro</a></p>
     <div class="chips-hero">
       <span>Carros</span><span>Motos</span><span>Bicicletas</span><span>Scooters</span><span>Eléctricos e híbridos</span><span>Camiones</span><span>Flotas</span>
     </div>
-  </div>
+     </div>
+   <div class="hero-phone" aria-hidden="true">
+    <div class="phone"><div class="scr"><div class="notch"></div>
+      <div class="ph-h"><b>Mi garaje</b><span>3 vehículos</span></div>
+      <div class="vcard"><div class="ring"><span>82</span></div><div><div style="font:700 .92rem Sora">🚗 Mazda 2 · 2020</div><div style="font-size:.74rem;color:var(--muted)">Salud del vehículo · buen estado</div></div></div>
+      <div class="al"><i>🟡</i><span><b>SOAT vence en 18 días.</b> Renuévalo con una aseguradora aliada.</span></div>
+      <div class="al"><i>🔧</i><span><b>Aceite en 600 km.</b> Te sugerimos agendar esta semana.</span></div>
+      <div class="al"><i>🌱</i><span><b>−18 kg de CO₂ al año</b> con las llantas a la presión correcta.</span></div>
+      <div class="cta-ph">Agendar en taller aliado · pago anticipado</div>
+    </div></div>
+    <div class="phone-cap">Vista de ejemplo con datos simulados</div>
+   </div>
+</div>
 </header>
 
 <section class="alt" id="problema" data-tab="inicio">
@@ -452,6 +500,12 @@
     <div class="kicker">El problema</div>
     <h2>Cuidar un vehículo en Colombia es fragmentado</h2>
     <p class="lead">Fechas en la cabeza, papeles en la guantera, una app para cada cosa y la aseguradora difícil de contactar justo cuando más se necesita.</p>
+    <div class="imp-stats" style="margin-bottom:22px">
+      <div class="stat"><b style="color:var(--bad)">47 %</b><span>del parque tiene el SOAT vencido: 9,9 millones de vehículos (RUNT, dic 2025)</span></div>
+      <div class="stat"><b style="color:var(--bad)">56 %</b><span>no tiene la revisión técnico-mecánica al día: 10,0 millones (RUNT, dic 2025)</span></div>
+      <div class="stat"><b style="color:var(--warn)">+10,3 %</b><span>subió en un año el costo de mantenimiento y reparación en talleres (Asopartes, jul 2026)</span></div>
+      <div class="stat"><b>63 %</b><span>de los 21,3 millones de vehículos del país son motos (RUNT, dic 2025)</span></div>
+    </div>
     <div class="grid">
       <div class="card"><div class="ico">📅</div><h3>Vencimientos olvidados</h3><p>SOAT, revisión técnico-mecánica y pólizas que se vencen sin aviso y traen multas o dejan al conductor desprotegido.</p></div>
       <div class="card"><div class="ico">🔧</div><h3>Mantenimiento tardío</h3><p>Aceite y llantas se cambian tarde: más consumo, más emisiones y más riesgo en la vía.</p></div>
@@ -479,7 +533,7 @@
     </div>
     <div class="live">
       <div id="mapa"></div>
-      <div class="rp" id="rolPanel"></div>
+      <div class="rp" id="rolPanel" tabindex="0" aria-label="Registro de eventos de la demo"></div>
     </div>
     <div class="feed"><h4 style="font-size:.9rem;margin-bottom:6px">📡 Actividad en vivo</h4><div id="feed" style="display:block;border:none;padding:0"></div></div>
   </div>
@@ -908,6 +962,8 @@
     <p class="note" style="margin-top:24px">Fundador: Carlos Walther Rodríguez Celis, Ingeniero Ambiental y Sanitario</p>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -1731,6 +1787,22 @@ function simFlota(){
 document.addEventListener('input', e => { if (e.target.closest && e.target.closest('#flotaSim')) simFlota(); });
 document.addEventListener('DOMContentLoaded', simFlota);
 
+/* ---------- accesibilidad: nombre accesible para cada campo de formulario ---------- */
+function nombrarCampos(root){
+  (root || document).querySelectorAll('input:not([type=hidden]),select,textarea').forEach(el => {
+    if (el.getAttribute('aria-label') || el.closest('label') || (el.id && document.querySelector('label[for="' + el.id + '"]'))) return;
+    let lab = el.previousElementSibling;
+    while (lab && lab.tagName !== 'LABEL' && !lab.matches('input,select,textarea')) lab = lab.previousElementSibling;
+    if (!lab || lab.tagName !== 'LABEL') { const p = el.parentElement; const ls = p ? p.querySelectorAll(':scope > label') : []; lab = ls.length === 1 && p.querySelectorAll(':scope > input,:scope > select,:scope > textarea').length === 1 ? ls[0] : null; }
+    const txt = (lab ? lab.textContent : (el.placeholder || el.title || '')).replace(/\s+/g, ' ').trim();
+    if (txt) el.setAttribute('aria-label', txt);
+  });
+}
+document.addEventListener('DOMContentLoaded', () => {
+  nombrarCampos();
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) nombrarCampos(n); }))).observe(document.body, { childList:true, subtree:true });
+});
+
 function actualizarBadge(){
   const b = document.getElementById('tabBadge'); if (!b) return;
   const n = state.vehiculos.filter(v => evaluar(v).peor === 'bad').length;
@@ -2070,10 +2142,10 @@ function renderBilletera(){
       <div class="fgrid" style="margin-top:14px">
         <div class="regla"><b>🔄 Recarga automática</b>
           <label style="display:flex;gap:6px;align-items:center;margin:6px 0"><input type="checkbox" style="width:auto" ${W.auto.on ? 'checked' : ''} onchange="setAuto({on:this.checked})"> Activada</label>
-          Si el saldo no alcanza, recargar <select onchange="setAuto({monto:+this.value})" style="margin-top:4px">${[50000,100000,200000,300000].map(v => `<option value="${v}" ${v === W.auto.monto ? 'selected' : ''}>${cop(v)}</option>`).join('')}</select>
-          con <select onchange="setAuto({medio:this.value})" style="margin-top:4px">${MEDIOS_RECARGA.map(x => `<option value="${x.id}" ${x.id === W.auto.medio ? 'selected' : ''}>${x.nom}</option>`).join('')}</select></div>
+          Si el saldo no alcanza, recargar <select aria-label="Monto de la recarga automática" onchange="setAuto({monto:+this.value})" style="margin-top:4px">${[50000,100000,200000,300000].map(v => `<option value="${v}" ${v === W.auto.monto ? 'selected' : ''}>${cop(v)}</option>`).join('')}</select>
+          con <select aria-label="Medio de pago de la recarga automática" onchange="setAuto({medio:this.value})" style="margin-top:4px">${MEDIOS_RECARGA.map(x => `<option value="${x.id}" ${x.id === W.auto.medio ? 'selected' : ''}>${x.nom}</option>`).join('')}</select></div>
         <div class="regla"><b>🚦 Límite diario de combustible</b>Útil para flotas y conductores.
-          <select onchange="setB({limiteDia:+this.value});renderBilletera()" style="margin-top:6px">${[0,100000,200000,400000,1000000].map(v => `<option value="${v}" ${v === W.limiteDia ? 'selected' : ''}>${v ? cop(v) + ' por día' : 'Sin límite'}</option>`).join('')}</select>
+          <select aria-label="Límite diario de combustible" onchange="setB({limiteDia:+this.value});renderBilletera()" style="margin-top:6px">${[0,100000,200000,400000,1000000].map(v => `<option value="${v}" ${v === W.limiteDia ? 'selected' : ''}>${v ? cop(v) + ' por día' : 'Sin límite'}</option>`).join('')}</select>
           <small style="display:block;margin-top:6px">Hoy: ${cop(consumoHoy())} en combustible</small></div>
       </div>
       <p class="note">Porcentajes, bonos y límites de ejemplo: los reales se definirán con las estaciones, talleres y aseguradoras aliadas y con la entidad emisora de la tarjeta.</p>
